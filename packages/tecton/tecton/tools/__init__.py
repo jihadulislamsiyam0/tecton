@@ -7,7 +7,7 @@ from tecton.tools.bash import (
     bash_status,
 )
 from tecton.tools.browser import BROWSER_TOOLS
-from tecton.tools.c2 import C2_HAVOC_TOOLS
+from tecton.tools.c2 import C2_HAVOC_TOOLS, C2_SLIVER_TOOLS
 from tecton.tools.cloud.tools import CLOUD_TOOLS
 from tecton.tools.contracts.tools import CONTRACT_TOOLS
 from tecton.tools.defense import DEFENSE_TOOLS
@@ -53,6 +53,7 @@ __all__ = [
     "SCANNER_TOOLS",
     "BROWSER_TOOLS",
     "C2_HAVOC_TOOLS",
+    "C2_SLIVER_TOOLS",
     "EXPORT_TOOLS",
     "PARALLEL_TOOLS",
     "WEB_TOOLS",
