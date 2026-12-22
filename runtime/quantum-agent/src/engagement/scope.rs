@@ -52,7 +52,7 @@ fn normalize_list(inputs: &[String]) -> Result<(Vec<String>, Vec<String>), Strin
     Ok((result, dropped))
 }
 
-fn normalize_target(raw: &str) -> Result<String, String> {
+pub(crate) fn normalize_target(raw: &str) -> Result<String, String> {
     let raw = raw.trim();
     if raw.is_empty() {
         return Ok(String::new());

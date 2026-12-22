@@ -52,6 +52,7 @@ jobs:
       telemetry: ${{ steps.app.outputs.telemetry }}
       rust: ${{ steps.app.outputs.rust }}
       scanner: ${{ steps.app.outputs.scanner }}
+      web: ${{ steps.app.outputs.web }}
       docker-images: ${{ steps.docker.outputs.changes }}
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
@@ -69,6 +70,10 @@ jobs:
               - '.github/workflows/ci.yml'
             scanner:
               - 'runtime/sandbox-scanner/**'
+              - '.github/workflows/ci.yml'
+            web:
+              - 'runtime/sandbox-web/**'
+              - 'containers/public-web.Dockerfile'
               - '.github/workflows/ci.yml'
             python:
               - 'packages/tecton/**'
@@ -201,6 +206,28 @@ jobs:
     defaults:
       run:
         working-directory: runtime/sandbox-scanner
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.100 --profile minimal --component rustfmt,clippy
+      - name: Check formatting
+        run: cargo +1.100 fmt --all --check
+      - name: Check all targets
+        run: cargo +1.100 check --locked --all-targets
+      - name: Test all targets
+        run: cargo +1.100 test --locked --all-targets
+      - name: Lint all targets
+        run: cargo +1.100 clippy --locked --all-targets -- -D warnings
+
+  sandbox-web:
+    name: Sandbox web (fmt + check + test + clippy)
+    needs: changes
+    if: needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: runtime/sandbox-web
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       - name: Install pinned Rust toolchain
@@ -754,6 +781,7 @@ jobs:
       - changes
       - rust
       - sandbox-scanner
+      - sandbox-web
       - compose-validate
       - python
       - cli

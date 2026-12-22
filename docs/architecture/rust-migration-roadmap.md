@@ -8,7 +8,7 @@ Tecton already has a substantial, CI-verified Rust codebase (pinned to Rust `1.1
 | --- | --- | --- | --- |
 | Quantum Agent Runtime | `runtime/quantum-agent` | Active (176+ modules: agent loop, opplan, work store, artifact registry, budget proxy, sandbox backend, reporting/CVSS, research/KG, search, workflow, verification, `skill_audit`) | `ci.yml` `rust` job (`fmt`, `check`, `test`, `clippy -D warnings`) |
 | Sandbox Scanner | `runtime/sandbox-scanner` | Active native CLI binary | `ci.yml` `sandbox-scanner` job (`fmt`, `check`, `test`, `clippy -D warnings`) |
-| Sandbox Web Fetcher | `runtime/sandbox-web` | Active native CLI + library (`wreq`/BoringSSL, WAF detector, session pool, scheduler) | Docker build only (`public-web`); **missing dedicated `fmt/test/clippy` CI lane** |
+| Sandbox Web Fetcher | `runtime/sandbox-web` | Active native CLI + library (`wreq`/BoringSSL, WAF detector, session pool, scheduler) | `ci.yml` `sandbox-web` job (`fmt`, `check`, `test`, `clippy -D warnings`) |
 | Desktop Shell (Tauri) | `clients/desktop/src-tauri` | Active Tauri Rust backend | Partial Windows packaging test only |
 | Runtime Benchmarks & Parity Harnesses | `benchmark/agent-runtime`, `tests/llm_http/rust`, `tests/agent_parity/rust` | Active parity & benchmark harnesses | Manual / benchmark runs |
 
@@ -36,13 +36,13 @@ Tecton already has a substantial, CI-verified Rust codebase (pinned to Rust `1.1
 ## Recommended Next Phases
 
 ### Phase 2 — CI & Security Parity for Rust Crates
-1. Add a dedicated `sandbox-web` job in `.github/workflows/ci.yml` (`cargo +1.100 fmt --all --check`, `check`, `test`, `clippy -- -D warnings`) gated on `runtime/sandbox-web/**`.
+1. ~~Add a dedicated `sandbox-web` job in `.github/workflows/ci.yml` (`cargo +1.100 fmt --all --check`, `check`, `test`, `clippy -- -D warnings`) gated on `runtime/sandbox-web/**`.~~ Done; `sandbox-web` is wired into the CI aggregate required check.
 2. Add `rust` to the CodeQL matrix in `.github/workflows/security.yml` (with pinned Rust `1.100` setup) and add `cargo-audit` / `cargo-deny` advisory checks for `runtime/*` lockfiles.
-3. Add a `Makefile` target (`make skill-audit-rust`) and cut over CI skill auditing to the native `skill_audit` binary once validated in parallel.
+3. ~~Add a `Makefile` target (`make skill-audit-rust`) and cut over CI skill auditing to the native `skill_audit` binary once validated in parallel.~~ `make audit-skills-rust` added; CI cutover remains.
 
 ### Phase 3 — Core Engagement & Scope Utilities (`tecton-core` + `tecton`)
-1. Port `passive_discovery.py` (CT-log `crt.sh` subdomain expansion with bounded host cap and strict root-suffix filtering) into `runtime/quantum-agent/src/engagement/passive_discovery.rs`.
-2. Port `authorization.py` (`validate_operator_roe` 1 MiB byte-identity check + required field checks) and `roe_materialization.py` into `runtime/quantum-agent/src/engagement/`.
+1. ~~Port `passive_discovery.py` (CT-log `crt.sh` subdomain expansion with bounded host cap and strict root-suffix filtering) into `runtime/quantum-agent/src/engagement/passive_discovery.rs`.~~ Done with root-filtered parser and async `reqwest` wrapper + tests.
+2. ~~Port `authorization.py` (`validate_operator_roe` 1 MiB byte-identity check + required field checks) and `roe_materialization.py` into `runtime/quantum-agent/src/engagement/`.~~ Done; both modules and atomic no-overwrite RoE writes have parity tests.
 3. Port `diagnostics.py` into a native `quantum_diagnostics` subcommand/endpoint so operator health checks do not depend on the Python runtime.
 
 ### Phase 4 — Skillogy Graph Builder & Defense Tooling

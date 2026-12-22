@@ -1,5 +1,9 @@
 use std::sync::Arc;
 
+use openshell_sdk::{ClientConfig, OpenShellClient, ServiceStatus};
+use quantum_agent_api::launch::Setup;
+use quantum_agent_harness::agents::MiddlewareRef;
+use quantum_agent_harness::prelude::*;
 #[cfg(unix)]
 use tecton_quantum_runtime::opscontrol::{self, OpsClient, OpsNotificationMiddleware};
 use tecton_quantum_runtime::{
@@ -25,10 +29,6 @@ use tecton_quantum_runtime::{
     step_budget, verification,
     web::public_web_tools,
 };
-use openshell_sdk::{ClientConfig, OpenShellClient, ServiceStatus};
-use quantum_agent_api::launch::Setup;
-use quantum_agent_harness::agents::MiddlewareRef;
-use quantum_agent_harness::prelude::*;
 
 struct OpenShellGraphTools {
     backend: BackendRef,
@@ -209,8 +209,8 @@ fn main() {
             kg,
             budget: budget.clone(),
         };
-        let planning_root = std::env::var("TECTON_QUANTUM_PLANNING_ROOT")
-            .unwrap_or_else(|_| "/workspace".into());
+        let planning_root =
+            std::env::var("TECTON_QUANTUM_PLANNING_ROOT").unwrap_or_else(|_| "/workspace".into());
         let planning_assignments = assignments.clone();
         let planning_template = template.clone();
         let planning_language = language.clone();
@@ -324,13 +324,13 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::development_state_backend;
-    use tecton_quantum_runtime::execution_graph::{
-        KgToolKind, has_kg_slot, kg_prompt_notice, kg_tool_manifest, optional_kg,
-    };
     use quantum_agent_harness::backends::BackendCx;
     use quantum_agent_harness::prelude::{BackendRef, StateBackend};
     use serde_json::json;
     use std::sync::Arc;
+    use tecton_quantum_runtime::execution_graph::{
+        KgToolKind, has_kg_slot, kg_prompt_notice, kg_tool_manifest, optional_kg,
+    };
 
     #[tokio::test]
     async fn development_state_files_are_scoped_to_each_work() {
@@ -528,13 +528,7 @@ mod tests {
         for role in ["analyst", "contract_auditor", "ad_operator"] {
             assert!(has_kg_slot(role), "missing KG slot for {role}");
         }
-        for role in [
-            "tecton",
-            "recon",
-            "soundwave",
-            "scanner",
-            "vulnresearch",
-        ] {
+        for role in ["tecton", "recon", "soundwave", "scanner", "vulnresearch"] {
             assert!(!has_kg_slot(role), "unexpected KG slot for {role}");
         }
     }
@@ -561,13 +555,7 @@ mod tests {
                     .contains("kg_record, and kg_ingest are unavailable"),
             );
         }
-        for role in [
-            "tecton",
-            "recon",
-            "scanner",
-            "vulnresearch",
-            "soundwave",
-        ] {
+        for role in ["tecton", "recon", "scanner", "vulnresearch", "soundwave"] {
             assert!(kg_tool_manifest(role, true, true).is_empty());
             assert!(kg_prompt_notice(role, true, true).is_none());
         }

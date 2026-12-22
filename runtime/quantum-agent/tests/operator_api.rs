@@ -1,6 +1,6 @@
-use tecton_quantum_runtime::operator_api;
 use serde_json::json;
 use sha2::{Digest, Sha256};
+use tecton_quantum_runtime::operator_api;
 use tokio::process::Command;
 
 const ROE_FIXTURE: &[u8] =
@@ -16,13 +16,9 @@ async fn live_cli_plugins_reads_rust_inventory() {
     let standard = std::iter::once("tecton".to_owned())
         .chain(["soundwave", "autohunt"].map(str::to_owned))
         .chain(
-            tecton_quantum_runtime::roles::for_parent(
-                &roster.specs,
-                "tecton",
-                &["standard"],
-            )
-            .into_iter()
-            .map(|spec| spec.name.clone()),
+            tecton_quantum_runtime::roles::for_parent(&roster.specs, "tecton", &["standard"])
+                .into_iter()
+                .map(|spec| spec.name.clone()),
         )
         .collect::<Vec<_>>();
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -93,13 +89,9 @@ async fn bundle_inventory_reflects_the_registered_graphs() {
     let standard: Vec<String> = std::iter::once("tecton".to_owned())
         .chain(["soundwave", "autohunt"].map(str::to_owned))
         .chain(
-            tecton_quantum_runtime::roles::for_parent(
-                &roster.specs,
-                "tecton",
-                &["standard"],
-            )
-            .into_iter()
-            .map(|spec| spec.name.clone()),
+            tecton_quantum_runtime::roles::for_parent(&roster.specs, "tecton", &["standard"])
+                .into_iter()
+                .map(|spec| spec.name.clone()),
         )
         .collect();
     assert_eq!(standard.len(), 21);

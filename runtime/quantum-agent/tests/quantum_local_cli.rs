@@ -1,7 +1,7 @@
 use std::process::Command;
 
-use tecton_quantum_runtime::operator_api;
 use serde_json::{Value, json};
+use tecton_quantum_runtime::operator_api;
 
 #[tokio::test(flavor = "multi_thread")]
 async fn binary_reads_the_real_quantum_operator_contract() {

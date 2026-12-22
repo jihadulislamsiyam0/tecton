@@ -273,11 +273,10 @@ mod tests {
     #[test]
     fn graph_manifests_match_the_builtin_roster() {
         let roster = crate::roles::builtin_roster();
-        let mut standard: Vec<_> =
-            crate::roles::for_parent(&roster.specs, "tecton", &["standard"])
-                .into_iter()
-                .map(|spec| spec.name.as_str())
-                .collect();
+        let mut standard: Vec<_> = crate::roles::for_parent(&roster.specs, "tecton", &["standard"])
+            .into_iter()
+            .map(|spec| spec.name.as_str())
+            .collect();
         standard.extend(["tecton", "soundwave", "autohunt"]);
         standard.sort_unstable();
         let mut expected = STANDARD_GRAPH_IDS.to_vec();

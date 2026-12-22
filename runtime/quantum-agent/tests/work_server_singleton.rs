@@ -7,12 +7,12 @@ use std::{
 };
 
 use chrono::{Duration as ChronoDuration, Utc};
+use sqlx::{SqlitePool, sqlite::SqliteConnectOptions};
 use tecton_quantum_runtime::work_store::{
     BoundSandboxAuthorization, ClaimDecision, ClaimOperation, ExecutionIntent, PinnedSandboxImage,
     ProcessInstanceId, QuantumRunId, QuantumRunState, RunGraphPin, RunRequestId, SandboxBinding,
     Sha256Digest, WorkStore,
 };
-use sqlx::{SqlitePool, sqlite::SqliteConnectOptions};
 use uuid::Uuid;
 
 const SECRET: [u8; 32] = [0x57; 32];

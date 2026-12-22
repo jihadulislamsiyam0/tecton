@@ -1,9 +1,9 @@
+use serde::Deserialize;
+use serde_json::{Value, json};
 use tecton_sandbox_web::reporting::{
     Attempt, ObservedResponse, ReportProgress, ResponseSnapshot, ResponseUrl, build_result,
     format_summary, give_up, untried_routes, winning_route,
 };
-use serde::Deserialize;
-use serde_json::{Value, json};
 
 #[derive(Deserialize)]
 struct FixtureFile {

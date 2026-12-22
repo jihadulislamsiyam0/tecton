@@ -12,6 +12,9 @@ use std::{
 };
 
 use chrono::{Duration as ChronoDuration, Utc};
+use futures::future::BoxFuture;
+use reqwest::{Client, StatusCode};
+use serde_json::json;
 use tecton_quantum_runtime::{
     sandbox::work_reconciliation::{ReconcileOutcome, ReconcileRetryReason},
     work_service::{
@@ -24,9 +27,6 @@ use tecton_quantum_runtime::{
         SandboxBindingInput, ScopeDraft, StartExecution, WorkId, WorkStore, WorkStoreError,
     },
 };
-use futures::future::BoxFuture;
-use reqwest::{Client, StatusCode};
-use serde_json::json;
 use tokio::task::JoinHandle;
 
 #[cfg(unix)]

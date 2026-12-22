@@ -273,6 +273,11 @@ audit-skills:
 audit-skills-strict:
 	uv run python -m tecton.skill_audit --mode strict
 
+## Native Rust SKILL.md validator (Phase 1 migration parity).
+.PHONY: audit-skills-rust
+audit-skills-rust:
+	cargo +1.100 run --manifest-path runtime/quantum-agent/Cargo.toml --locked --bin skill_audit -- --mode warn
+
 ## Download and verify the immutable MITRE STIX bundle required by the
 ## Skillogy graph builder. The builder itself remains offline-only.
 .PHONY: bootstrap-skill-graph

@@ -1,6 +1,6 @@
-use tecton_quantum_runtime::work_store::{Work, WorkId, WorkState, WorkStore, WorkStoreError};
 use sqlx::{Connection, SqliteConnection, SqlitePool, sqlite::SqliteConnectOptions};
 use std::{fs, path::Path};
+use tecton_quantum_runtime::work_store::{Work, WorkId, WorkState, WorkStore, WorkStoreError};
 
 async fn remove_v8_tables(connection: &mut SqliteConnection) {
     remove_v9_tables(connection).await;

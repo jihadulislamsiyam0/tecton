@@ -13,8 +13,7 @@ use super::roe::{WorkspacePolicy, sandbox_binding_digest, sandbox_name};
 use super::transport::OpenShellTransport;
 use crate::work_store::{RuntimeAttachError, RuntimeConflict};
 
-const MANAGED_START: &str =
-    "/usr/local/lib/tecton-sandbox/tecton_sandbox/server/managed_start.py";
+const MANAGED_START: &str = "/usr/local/lib/tecton-sandbox/tecton_sandbox/server/managed_start.py";
 const MANAGED_BRIDGE: &str =
     "/usr/local/lib/tecton-sandbox/tecton_sandbox/server/session_client.py";
 const MAX_MESSAGE_BYTES: usize = 8 * 1024 * 1024;

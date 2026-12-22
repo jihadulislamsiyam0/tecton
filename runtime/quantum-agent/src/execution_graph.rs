@@ -189,9 +189,7 @@ pub fn optional_kg<T>(result: Result<Option<T>, String>) -> Option<T> {
             let reason = match error.as_str() {
                 "missing required TECTON_NEO4J_URI" => "TECTON_NEO4J_URI is missing",
                 "missing required TECTON_NEO4J_USER" => "TECTON_NEO4J_USER is missing",
-                "missing required TECTON_NEO4J_PASSWORD" => {
-                    "TECTON_NEO4J_PASSWORD is missing"
-                }
+                "missing required TECTON_NEO4J_PASSWORD" => "TECTON_NEO4J_PASSWORD is missing",
                 _ => "Neo4j initialization failed",
             };
             eprintln!("KG slot skipped: {reason}");

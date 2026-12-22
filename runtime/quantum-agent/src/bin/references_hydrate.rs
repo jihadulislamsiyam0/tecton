@@ -4,8 +4,8 @@ use std::ffi::OsString;
 use std::path::PathBuf;
 use std::process::ExitCode;
 
-use tecton_quantum_runtime::references::hydrate;
 use serde_json::json;
+use tecton_quantum_runtime::references::hydrate;
 
 #[derive(Debug, Default, PartialEq, Eq)]
 struct Args {

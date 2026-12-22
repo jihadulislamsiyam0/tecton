@@ -200,9 +200,9 @@ fn build_agent_named(
                     middleware.push(run_controls.clone());
                 }
             }
-            "filesystem" => middleware.push(Arc::new(
-                filesystem::TectonFilesystemMiddleware::new(backend.clone()),
-            )),
+            "filesystem" => middleware.push(Arc::new(filesystem::TectonFilesystemMiddleware::new(
+                backend.clone(),
+            ))),
             "subagent" => {
                 let selected = subagents.take().unwrap_or_default();
                 let selected = if execution_workflow {

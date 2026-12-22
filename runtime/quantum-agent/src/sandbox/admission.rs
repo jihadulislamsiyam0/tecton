@@ -1106,10 +1106,10 @@ mod tests {
 
         let endpoint = std::env::var("TECTON_OPENSHELL_LIVE_ENDPOINT")
             .expect("TECTON_OPENSHELL_LIVE_ENDPOINT");
-        let name = std::env::var("TECTON_OPENSHELL_LIVE_SANDBOX")
-            .expect("TECTON_OPENSHELL_LIVE_SANDBOX");
-        let binding = std::env::var("TECTON_OPENSHELL_LIVE_BINDING")
-            .expect("TECTON_OPENSHELL_LIVE_BINDING");
+        let name =
+            std::env::var("TECTON_OPENSHELL_LIVE_SANDBOX").expect("TECTON_OPENSHELL_LIVE_SANDBOX");
+        let binding =
+            std::env::var("TECTON_OPENSHELL_LIVE_BINDING").expect("TECTON_OPENSHELL_LIVE_BINDING");
         let client = OpenShellClient::connect(ClientConfig::new(endpoint))
             .await
             .expect("live gateway");

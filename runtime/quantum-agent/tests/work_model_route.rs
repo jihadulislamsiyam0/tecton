@@ -1,5 +1,5 @@
-use tecton_quantum_runtime::model_route::resolve;
 use std::collections::BTreeMap;
+use tecton_quantum_runtime::model_route::resolve;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
 fn environment(values: &[(&str, String)]) -> impl Fn(&str) -> Option<String> + use<> {
@@ -27,10 +27,7 @@ async fn direct_route_needs_no_proxy_inventory() {
         ("TECTON_FORCED_MODEL", "direct/model".into()),
     ]);
     let route = resolve(&env, false).await.unwrap();
-    assert_eq!(
-        route.assignment("tecton").unwrap().primary,
-        "direct/model"
-    );
+    assert_eq!(route.assignment("tecton").unwrap().primary, "direct/model");
 }
 
 #[tokio::test]

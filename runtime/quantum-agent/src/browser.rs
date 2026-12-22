@@ -289,10 +289,9 @@ mod tests {
 
         use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient};
 
-        let endpoint = std::env::var("TECTON_OPENSHELL_ENDPOINT")
-            .expect("set TECTON_OPENSHELL_ENDPOINT");
-        let image =
-            std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
+        let endpoint =
+            std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
+        let image = std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
         let client = OpenShellClient::connect(ClientConfig::new(endpoint))
             .await
             .expect("connect to isolated OpenShell gateway");

@@ -4,9 +4,7 @@ mod support;
 
 use tecton_sandbox_web::phase0::{HttpRequest, Phase0Client, YtDlpError, YtDlpRequest};
 use tecton_sandbox_web::pooled_phase0::PooledPhase0Client;
-use tecton_sandbox_web::safety::{
-    DnsResolver, SafetyPolicy, kernel_enforced, public_web_session,
-};
+use tecton_sandbox_web::safety::{DnsResolver, SafetyPolicy, kernel_enforced, public_web_session};
 use tecton_sandbox_web::session_pool::SessionPool;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::{TcpListener, TcpStream};

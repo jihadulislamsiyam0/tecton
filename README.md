@@ -17,7 +17,7 @@
 
 <h1 align="center">Tecton — Autonomous Red Team Agent</h1>
 
-> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Tecton/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.
+> **Current status:** Tecton is a Rust-first, autonomous red-team platform in active migration. The full source lives at [ziacom/tecton](https://github.com/ziacom/tecton). Until the Rust cutover completes, run the complete local stack from source with `./tecton.sh`; the legacy Python/Go/TypeScript surfaces remain in-tree while each subsystem moves to Rust. See the [Rust migration roadmap](docs/architecture/rust-migration-roadmap.md).
 
 <p align="center"><i>"Another AI hacker? Let us guess — it runs nmap and writes a report."</i></p>
 
@@ -26,40 +26,40 @@
 <a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/15987?theme=dark"/>
-    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Tecton | Trendshift repository" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/repositories/15987" alt="ziacom/tecton | Trendshift repository" width="250" height="55"/>
   </picture>
 </a>
 <a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity/Tecton | Trendshift daily" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="ziacom/tecton | Trendshift daily" width="250" height="55"/>
   </picture>
 </a>
 <a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FTecton | Trendshift" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="ziacom%2Ftecton | Trendshift" width="250" height="55"/>
   </picture>
 </a>
 
 <br/>
 
-<a href="https://github.com/BitterSecurity/Tecton/blob/main/LICENSE">
+<a href="https://github.com/ziacom/tecton/blob/main/LICENSE">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/BitterSecurity/Tecton?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/license/BitterSecurity/Tecton?style=for-the-badge&amp;color=blue" alt="License: Apache 2.0"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/ziacom/tecton?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/license/ziacom/tecton?style=for-the-badge&amp;color=blue" alt="License: Apache 2.0"/>
   </picture>
 </a>
-<a href="https://github.com/BitterSecurity/Tecton/stargazers">
+<a href="https://github.com/ziacom/tecton/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/BitterSecurity/Tecton?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/stars/BitterSecurity/Tecton?style=for-the-badge&amp;color=yellow" alt="Stargazers"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/ziacom/tecton?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/stars/ziacom/tecton?style=for-the-badge&amp;color=yellow" alt="Stargazers"/>
   </picture>
 </a>
-<a href="https://github.com/BitterSecurity/Tecton/graphs/contributors">
+<a href="https://github.com/ziacom/tecton/graphs/contributors">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/BitterSecurity/Tecton?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/contributors/BitterSecurity/Tecton?style=for-the-badge&amp;color=orange" alt="Contributors"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/ziacom/tecton?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/contributors/ziacom/tecton?style=for-the-badge&amp;color=orange" alt="Contributors"/>
   </picture>
 </a>
 
@@ -98,11 +98,11 @@
 
 Product priority, in order. A later item does not ship ahead of an earlier one. Status is the public source state, not a release date.
 
-1. **Port Tecton to Rust.** In progress. The installable release is still the Python CLI and Compose stack. The Rust runtime is an opt-in source preview.
-2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/BitterSecurity/Tecton/issues/1254). Default Compose still uses Python LangGraph. The [public scoreboard](docs/v3-parity.md) stays open until every gate is met.
+1. **Port Tecton to Rust.** Active migration. The existing Rust Quantum runtime already owns the core engagement, sandbox, OPPLAN, evidence, reporting, research and skill-audit paths; CI now covers all three runtime crates and Phase 3 core engagement utilities are landing in Rust. The Python CLI/Compose release remains as the transition surface until the native Rust CLI and full parity gates land. See [the roadmap](docs/architecture/rust-migration-roadmap.md).
+2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/ziacom/tecton/issues/1254). Default Compose still uses Python LangGraph. The [public scoreboard](docs/v3-parity.md) stays open until every gate is met.
 3. **Release the desktop app.** The Tauri work shell in `clients/desktop` attaches to the Rust `work_server`. It is not in the installer. The current OSS runtime does not yet answer intake turns or authorize a run from that shell.
 4. **Release the mobile app.** Not started in the public tree. There is no `clients/mobile` directory and no mobile repository.
-5. **Integrate Tecton and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Rust Quantum server does not yet register `autobot` ([#1301](https://github.com/BitterSecurity/Tecton/issues/1301)).
+5. **Integrate Tecton and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Rust Quantum server does not yet register `autobot` ([#1301](https://github.com/ziacom/tecton/issues/1301)).
 
 The interactive preview below is a site preview. It is not the OSS installer, and it is not a release ahead of the desktop app.
 
@@ -122,10 +122,38 @@ The interactive preview below is a site preview. It is not the OSS installer, an
 
 ---
 
-## Install
+## Run Tecton
 
-These commands install the current OSS release. The launcher starts the
-services on your machine with Docker Compose and opens the terminal CLI.
+### From source (current)
+
+```bash
+git clone https://github.com/ziacom/tecton.git
+cd tecton
+./tecton.sh
+```
+
+`./tecton.sh` builds the Go launcher and local images, starts the full Docker
+Compose stack, opens the onboarding wizard, and launches the terminal CLI.
+Use `./tecton.sh smoke`, `./tecton.sh status`, `./tecton.sh stop`, and
+`./tecton.sh clean` for the individual lifecycle commands.
+
+### Rust migration status
+
+The Rust workspace is under `runtime/`:
+
+- `runtime/quantum-agent` — Rust Quantum runtime (agent, OPPLAN, artifacts, engagement, sandbox, evidence, reporting, research, search, workflows, `skill_audit`).
+- `runtime/sandbox-scanner` — native Rust scanning binary.
+- `runtime/sandbox-web` — native Rust web fetcher (`wreq`/BoringSSL, WAF detection, session pool).
+- `packages/tecton`, `packages/tecton-core`, `packages/tecton-sdk` — transitional Python surfaces being retired at parity.
+
+Phase 1 (`skill_audit` / capability contracts), the CI lanes for all Rust crates,
+and the first Phase 3 engagement utilities (`authorization`, `passive_discovery`,
+`roe_materialization`) are implemented. Remaining work is tracked in
+[docs/architecture/rust-migration-roadmap.md](docs/architecture/rust-migration-roadmap.md).
+
+### Published installer (legacy transition)
+
+These commands install the legacy Python/Compose release once the installer host is published. The launcher starts the services on your machine with Docker Compose and opens the terminal CLI.
 
 **Prerequisites**: [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2.
 Supported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (amd64 + arm64) — native via PowerShell or via WSL2 (Ubuntu / Kali).
@@ -338,12 +366,12 @@ Configure via `tecton onboard`. → **[Full model reference & fallback examples]
 
 ## Contributing
 
-First PR? [Request a vouch](https://github.com/BitterSecurity/Tecton/discussions/new?category=vouch-request)
+First PR? [Request a vouch](https://github.com/ziacom/tecton/discussions/new?category=vouch-request)
 in your own words before investing time. [Wait for approval](CONTRIBUTING.md#first-time-contributors)
 before opening a PR, including a draft.
 
 ```bash
-git clone https://github.com/BitterSecurity/Tecton.git
+git clone https://github.com/ziacom/tecton.git
 cd Tecton
 make dogfood  # Full OSS UX (launcher → onboard → CLI) on local code
 make dev      # Backend hot-reload (compose watch) — daily dev loop

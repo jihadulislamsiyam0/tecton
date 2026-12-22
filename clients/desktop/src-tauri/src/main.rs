@@ -41,11 +41,7 @@ fn main() {
             };
             let home = std::env::var_os("TECTON_HOME")
                 .map(std::path::PathBuf::from)
-                .unwrap_or_else(|| {
-                    dirs::home_dir()
-                        .expect("home directory")
-                        .join(".tecton")
-                });
+                .unwrap_or_else(|| dirs::home_dir().expect("home directory").join(".tecton"));
             if !home.is_absolute() {
                 return Err("TECTON_HOME must be absolute".into());
             }

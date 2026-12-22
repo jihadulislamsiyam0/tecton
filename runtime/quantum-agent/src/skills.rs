@@ -59,8 +59,7 @@ fn default_root() -> PathBuf {
     std::env::var_os("TECTON_SKILLS_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| {
-            Path::new(env!("CARGO_MANIFEST_DIR"))
-                .join("../../packages/tecton/tecton/skills")
+            Path::new(env!("CARGO_MANIFEST_DIR")).join("../../packages/tecton/tecton/skills")
         })
 }
 

@@ -2,8 +2,8 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use tecton_sandbox_scanner::{ScanOptions, scan_shard};
 use serde_json::{Value, json};
+use tecton_sandbox_scanner::{ScanOptions, scan_shard};
 use tempfile::TempDir;
 
 fn write(root: &Path, name: &str, bytes: impl AsRef<[u8]>) {

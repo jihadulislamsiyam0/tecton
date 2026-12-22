@@ -1,8 +1,8 @@
 use std::path::PathBuf;
 
 use clap::Parser;
-use tecton_sandbox_scanner::{ScanOptions, scan_shard};
 use serde_json::json;
+use tecton_sandbox_scanner::{ScanOptions, scan_shard};
 
 #[derive(Parser)]
 #[command(name = "tecton-sandbox-scanner")]

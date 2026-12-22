@@ -6,6 +6,7 @@ use std::{
     path::PathBuf,
 };
 
+use openshell_sdk::{ClientConfig, OpenShellClient, ServiceStatus};
 #[cfg(any(target_os = "linux", windows))]
 use tecton_quantum_runtime::local_attach::{LocalListener, serve_local_with_execution_runtime};
 use tecton_quantum_runtime::{
@@ -14,7 +15,6 @@ use tecton_quantum_runtime::{
     work_service::{self, WorkExecutionRuntime, WorkRuntimeRegistry},
     work_store::{PinnedSandboxImage, ProcessInstanceId, WorkStore},
 };
-use openshell_sdk::{ClientConfig, OpenShellClient, ServiceStatus};
 
 fn sandbox_image_from_env() -> Result<Option<PinnedSandboxImage>, Box<dyn std::error::Error>> {
     match std::env::var("TECTON_OPENSHELL_IMAGE") {

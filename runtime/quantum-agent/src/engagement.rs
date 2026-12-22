@@ -1,7 +1,10 @@
 //! Launcher engagement state and request binding for the local graph.
 
+pub mod authorization;
 mod binding;
 mod injection;
+pub mod passive_discovery;
+pub mod roe_materialization;
 pub mod scope;
 
 use std::sync::Arc;

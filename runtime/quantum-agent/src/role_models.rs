@@ -322,8 +322,7 @@ impl RoleModelCatalog {
                 })
                 .collect());
         }
-        let profile =
-            Profile::parse(&env("TECTON_MODEL_PROFILE").unwrap_or_else(|| "eco".into()))?;
+        let profile = Profile::parse(&env("TECTON_MODEL_PROFILE").unwrap_or_else(|| "eco".into()))?;
         let priority = match configured(env("TECTON_AUTH_PRIORITY")) {
             Some(raw) => raw
                 .split(',')
@@ -354,10 +353,9 @@ impl RoleModelCatalog {
                 .filter_map(|name| self.model_for(name, tier, env))
                 .filter(|model| routes.is_none_or(|available| available.contains(model)))
                 .collect::<Vec<_>>();
-            if let Some(model) = configured_model(env(&format!(
-                "TECTON_MODEL_{}",
-                role.to_ascii_uppercase()
-            ))) {
+            if let Some(model) =
+                configured_model(env(&format!("TECTON_MODEL_{}", role.to_ascii_uppercase())))
+            {
                 if routes.is_some_and(|available| !available.contains(&model)) {
                     return Err(format!(
                         "model override for role {role} is not registered by LiteLLM: {model}"
@@ -691,9 +689,7 @@ mod tests {
                 })
                 .collect::<BTreeSet<_>>();
             let env = |key: &str| match key {
-                "TECTON_MODEL_PROFILE" | "TECTON_AUTH_PRIORITY" => {
-                    case.env.get(key).cloned()
-                }
+                "TECTON_MODEL_PROFILE" | "TECTON_AUTH_PRIORITY" => case.env.get(key).cloned(),
                 _ => None,
             };
             let assignments = RoleModelCatalog::builtin()

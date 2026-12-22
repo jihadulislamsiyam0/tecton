@@ -3,11 +3,9 @@
 use std::collections::HashMap;
 use std::time::Duration;
 
-use tecton_quantum_runtime::sandbox::local::LocalBindingResolver;
-use tecton_quantum_runtime::sandbox::roe::{
-    PolicyOptions, read_workspace_policy, sandbox_name,
-};
 use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient};
+use tecton_quantum_runtime::sandbox::local::LocalBindingResolver;
+use tecton_quantum_runtime::sandbox::roe::{PolicyOptions, read_workspace_policy, sandbox_name};
 
 /// Run with an isolated OpenShell gateway and a current-source sandbox image.
 /// The artifact is larger than the ordinary 8 MiB JSON response ceiling after
@@ -18,8 +16,7 @@ async fn live_openshell_downloads_seven_mib_artifact() {
     const ARTIFACT_BYTES: usize = 7 * 1024 * 1024;
     let endpoint =
         std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
-    let image =
-        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
+    let image = std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect to isolated OpenShell gateway");

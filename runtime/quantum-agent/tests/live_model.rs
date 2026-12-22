@@ -1,10 +1,10 @@
 use std::{collections::BTreeSet, env, fs, time::Duration};
 
-use tecton_quantum_runtime::model_inventory::fetch_proxy_routes;
-use tecton_quantum_runtime::role_models::RoleModelCatalog;
 use quantum_agent_harness::prelude::{ChatModel, ChatOpenAi, OpenAiConfig};
 use quantum_agent_harness::quantum_agent_llm::chat_model::ModelRequest;
 use serde_json::{Value, json};
+use tecton_quantum_runtime::model_inventory::fetch_proxy_routes;
+use tecton_quantum_runtime::role_models::RoleModelCatalog;
 
 fn required(name: &str) -> String {
     env::var(name)
@@ -78,17 +78,16 @@ async fn configured_role_completes_with_real_model() {
         _ => env::var(key).ok(),
     };
     let catalog = RoleModelCatalog::builtin();
-    let assignments =
-        if env::var("TECTON_QUANTUM_MODEL_ROUTE_MODE").as_deref() == Ok("litellm") {
-            let key = fs::read_to_string(&key_file).expect("read proxy key");
-            let routes = fetch_proxy_routes(&base_url, &key)
-                .await
-                .expect("proxy inventory");
-            catalog.resolve_with_routes(&env, &routes)
-        } else {
-            catalog.resolve(&env)
-        }
-        .expect("role model assignment must resolve");
+    let assignments = if env::var("TECTON_QUANTUM_MODEL_ROUTE_MODE").as_deref() == Ok("litellm") {
+        let key = fs::read_to_string(&key_file).expect("read proxy key");
+        let routes = fetch_proxy_routes(&base_url, &key)
+            .await
+            .expect("proxy inventory");
+        catalog.resolve_with_routes(&env, &routes)
+    } else {
+        catalog.resolve(&env)
+    }
+    .expect("role model assignment must resolve");
     let assignment = assignments
         .get(&role)
         .unwrap_or_else(|| panic!("unknown TECTON_LIVE_MODEL_ROLE: {role}"));

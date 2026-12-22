@@ -1,4 +1,15 @@
 use chrono::{Duration, Utc};
+use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient, raw};
+use reqwest::StatusCode;
+use sqlx::SqlitePool;
+use std::collections::{HashMap, VecDeque};
+#[cfg(target_os = "linux")]
+use std::io::{BufRead, BufReader, Write};
+use std::net::Ipv4Addr;
+#[cfg(target_os = "linux")]
+use std::process::{Child, ChildStdout, Command, Stdio};
+use std::sync::Arc;
+use std::time::{Duration as StdDuration, Instant};
 use tecton_quantum_runtime::sandbox::admission::VerifiedRuntime;
 use tecton_quantum_runtime::sandbox::work_reconciliation::{
     ObservedSandbox, ObservedWorkspace, OpenShellWorkBoundary, ReconcileFailure, ReconcileOutcome,
@@ -14,17 +25,6 @@ use tecton_quantum_runtime::work_store::{
     SandboxBindingInput, SandboxReconciliationClaimOutcome, SandboxReconciliationState, ScopeDraft,
     StartExecution, WorkId, WorkStore, WorkStoreError,
 };
-use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient, raw};
-use reqwest::StatusCode;
-use sqlx::SqlitePool;
-use std::collections::{HashMap, VecDeque};
-#[cfg(target_os = "linux")]
-use std::io::{BufRead, BufReader, Write};
-use std::net::Ipv4Addr;
-#[cfg(target_os = "linux")]
-use std::process::{Child, ChildStdout, Command, Stdio};
-use std::sync::Arc;
-use std::time::{Duration as StdDuration, Instant};
 use tokio::task::JoinHandle;
 
 const IMAGE: &str = "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
@@ -769,8 +769,7 @@ async fn live_reconciliation_creates_binds_replays_and_cleans_owned_resources() 
     );
     let endpoint =
         std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
-    let image =
-        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
+    let image = std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect retained OpenShell gateway");
@@ -920,8 +919,7 @@ async fn live_http_admission_restarts_replays_and_cleans_owned_resources() {
     );
     let endpoint =
         std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
-    let image =
-        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
+    let image = std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect retained OpenShell gateway");
@@ -1096,8 +1094,7 @@ async fn live_http_runtime_reattaches_the_same_managed_daemon_and_cleans_owned_r
     );
     let endpoint =
         std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
-    let image =
-        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
+    let image = std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect retained OpenShell gateway");
@@ -1357,8 +1354,7 @@ async fn live_work_server_process_restart_reopens_store_and_reattaches_runtime()
     );
     let endpoint =
         std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
-    let image =
-        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
+    let image = std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let cleanup_client = OpenShellClient::connect(ClientConfig::new(endpoint.clone()))
         .await
         .expect("connect retained OpenShell gateway");

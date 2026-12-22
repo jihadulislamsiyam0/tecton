@@ -252,8 +252,8 @@ fn corpus_scanner_detects_duplicate_names_and_formats_report() {
 
 #[test]
 fn shipped_specialist_contracts_cover_every_supported_lane() {
-    let skills_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../packages/tecton/tecton/skills");
+    let skills_root =
+        PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("../../packages/tecton/tecton/skills");
     if !skills_root.exists() {
         return;
     }

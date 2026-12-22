@@ -1,9 +1,9 @@
 use std::env;
 use std::process::Command;
 
+use std::time::Duration;
 use tecton_sandbox_web::safety::{SafetyPolicy, allow_private_default, resolve_fail_open};
 use tecton_sandbox_web::transport::{HttpGet, WreqHttpGet};
-use std::time::Duration;
 
 #[test]
 fn public_web_session_overrides_private_and_resolver_opt_ins() {

@@ -1,7 +1,7 @@
-use tecton_sandbox_web::planner::{Candidate, DeviceClass, PriorityRoute, build_plan};
-use tecton_sandbox_web::waf_detector::{DetectionHit, ProfileCatalog};
 use serde::Deserialize;
 use std::collections::HashMap;
+use tecton_sandbox_web::planner::{Candidate, DeviceClass, PriorityRoute, build_plan};
+use tecton_sandbox_web::waf_detector::{DetectionHit, ProfileCatalog};
 
 #[derive(Deserialize)]
 struct Fixture {

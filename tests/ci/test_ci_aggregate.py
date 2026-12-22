@@ -23,6 +23,7 @@ JOBS = (
     "changes",
     "rust",
     "sandbox-scanner",
+    "sandbox-web",
     "compose-validate",
     "python",
     "cli",

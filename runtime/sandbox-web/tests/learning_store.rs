@@ -1,6 +1,6 @@
 use chrono::{TimeZone, Utc};
-use tecton_sandbox_web::learning::{LearningStore, is_real_failure, key_for};
 use serde_json::{Value, json};
+use tecton_sandbox_web::learning::{LearningStore, is_real_failure, key_for};
 use tempfile::tempdir;
 
 #[test]
