@@ -1,6 +1,6 @@
 # v3.0.0 parity scoreboard
 
-Status date: 2026-12-22. Source of record: [#1254](https://github.com/BitterSecurity/Decepticon/issues/1254). This page does not close the gate and does not authorize a v3.0.0 tag.
+Status date: 2026-12-22. Source of record: [#1254](https://github.com/BitterSecurity/Tecton/issues/1254). This page does not close the gate and does not authorize a v3.0.0 tag.
 
 The default Compose service is still Python LangGraph. Merged Rust preview work is not parity.
 

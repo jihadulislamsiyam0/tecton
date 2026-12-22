@@ -33,14 +33,14 @@ def _render_plugins(value: str | None) -> str:
         pytest.skip("docker CLI not available")
     env = {
         **os.environ,
-        "DECEPTICON_QUANTUM_UID": "1000",
-        "DECEPTICON_QUANTUM_GID": "1000",
-        "DECEPTICON_QUANTUM_MODEL": "compose-contract",
+        "TECTON_QUANTUM_UID": "1000",
+        "TECTON_QUANTUM_GID": "1000",
+        "TECTON_QUANTUM_MODEL": "compose-contract",
     }
     if value is None:
-        env.pop("DECEPTICON_PLUGINS", None)
+        env.pop("TECTON_PLUGINS", None)
     else:
-        env["DECEPTICON_PLUGINS"] = value
+        env["TECTON_PLUGINS"] = value
     result = subprocess.run(
         ["docker", "compose", "-f", str(BASE), "-f", str(QUANTUM), "config"],
         cwd=ROOT,
@@ -51,7 +51,7 @@ def _render_plugins(value: str | None) -> str:
     )
     assert result.returncode == 0, result.stderr
     rendered = yaml.safe_load(result.stdout)
-    return rendered["services"]["langgraph"]["environment"]["DECEPTICON_PLUGINS"]
+    return rendered["services"]["langgraph"]["environment"]["TECTON_PLUGINS"]
 
 
 def test_quantum_plugins_default_to_standard() -> None:

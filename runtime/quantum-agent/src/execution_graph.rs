@@ -76,17 +76,17 @@ impl CoordinatorEnvironment {
     pub fn build(&self) -> Result<Graph, Fail> {
         let subagents =
             roles::compile_standard_subagents(|spec| self.specialists.build_delegated(&spec.name))?;
-        let mut tools = attack_lookup::tools_for_role("decepticon");
+        let mut tools = attack_lookup::tools_for_role("tecton");
         tools.extend(self.ops_tools.clone());
         let budget = self.specialists.budget.for_role(
-            "decepticon",
+            "tecton",
             self.assignment.primary.clone(),
             self.assignment.fallbacks.clone(),
         );
         build_agent_with_ops(
             AgentBuild {
                 model: self.model.clone(),
-                role: "decepticon".into(),
+                role: "tecton".into(),
                 system_prompt: self.prompt.clone(),
                 backend: self.specialists.backend.backend(),
                 subagents,
@@ -96,11 +96,11 @@ impl CoordinatorEnvironment {
                 budget,
                 sandbox_notification: self.specialists.sandbox_notification.clone(),
                 model_override: Some(Arc::new(ModelOverrideMiddleware::openai(
-                    "decepticon".into(),
+                    "tecton".into(),
                     self.model_config.clone(),
                 ))),
                 run_controls: Some(Arc::new(RunControlsMiddleware::openai_with_defaults(
-                    "decepticon".into(),
+                    "tecton".into(),
                     self.model_config.clone(),
                     self.assignment.fallbacks.clone(),
                 ))),
@@ -163,10 +163,10 @@ pub fn kg_prompt_notice(
 
 pub fn kg_graph_services() -> Result<Option<Arc<KgGraphServices>>, String> {
     let configured = [
-        "DECEPTICON_NEO4J_URI",
-        "DECEPTICON_NEO4J_USER",
-        "DECEPTICON_NEO4J_PASSWORD",
-        "DECEPTICON_NEO4J_DATABASE",
+        "TECTON_NEO4J_URI",
+        "TECTON_NEO4J_USER",
+        "TECTON_NEO4J_PASSWORD",
+        "TECTON_NEO4J_DATABASE",
     ]
     .iter()
     .any(|name| std::env::var_os(name).is_some());
@@ -187,10 +187,10 @@ pub fn optional_kg<T>(result: Result<Option<T>, String>) -> Option<T> {
         Ok(kg) => kg,
         Err(error) => {
             let reason = match error.as_str() {
-                "missing required DECEPTICON_NEO4J_URI" => "DECEPTICON_NEO4J_URI is missing",
-                "missing required DECEPTICON_NEO4J_USER" => "DECEPTICON_NEO4J_USER is missing",
-                "missing required DECEPTICON_NEO4J_PASSWORD" => {
-                    "DECEPTICON_NEO4J_PASSWORD is missing"
+                "missing required TECTON_NEO4J_URI" => "TECTON_NEO4J_URI is missing",
+                "missing required TECTON_NEO4J_USER" => "TECTON_NEO4J_USER is missing",
+                "missing required TECTON_NEO4J_PASSWORD" => {
+                    "TECTON_NEO4J_PASSWORD is missing"
                 }
                 _ => "Neo4j initialization failed",
             };
@@ -436,7 +436,7 @@ impl SpecialistEnvironment {
 }
 
 pub fn claude_compat_enabled() -> bool {
-    !std::env::var("DECEPTICON_CLAUDE4_COMPAT")
+    !std::env::var("TECTON_CLAUDE4_COMPAT")
         .ok()
         .is_some_and(|value| {
             matches!(
@@ -447,16 +447,16 @@ pub fn claude_compat_enabled() -> bool {
 }
 
 pub fn system_prompt(model_name: &str) -> Result<String, String> {
-    if let Some(path) = std::env::var("DECEPTICON_QUANTUM_PROMPT_FILE")
+    if let Some(path) = std::env::var("TECTON_QUANTUM_PROMPT_FILE")
         .ok()
         .filter(|value| !value.trim().is_empty())
     {
         return std::fs::read_to_string(&path)
             .map_err(|error| format!("cannot read {path}: {error}"));
     }
-    let language = std::env::var("DECEPTICON_LANGUAGE").unwrap_or_default();
+    let language = std::env::var("TECTON_LANGUAGE").unwrap_or_default();
     prompt::render_at(
-        "decepticon",
+        "tecton",
         false,
         chrono::Utc::now(),
         &language,

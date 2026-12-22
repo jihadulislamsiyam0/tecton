@@ -1,4 +1,4 @@
-use decepticon_quantum_runtime::model_route::resolve;
+use tecton_quantum_runtime::model_route::resolve;
 use std::collections::BTreeMap;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
@@ -15,20 +15,20 @@ async fn direct_route_needs_no_proxy_inventory() {
     let key = tempfile::NamedTempFile::new().unwrap();
     std::fs::write(key.path(), "private-test-key").unwrap();
     let env = environment(&[
-        ("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE", "direct".into()),
+        ("TECTON_QUANTUM_MODEL_ROUTE_MODE", "direct".into()),
         (
-            "DECEPTICON_QUANTUM_MODEL_BASE_URL",
+            "TECTON_QUANTUM_MODEL_BASE_URL",
             "http://127.0.0.1:1/v1".into(),
         ),
         (
-            "DECEPTICON_QUANTUM_MODEL_KEY_FILE",
+            "TECTON_QUANTUM_MODEL_KEY_FILE",
             key.path().display().to_string(),
         ),
-        ("DECEPTICON_FORCED_MODEL", "direct/model".into()),
+        ("TECTON_FORCED_MODEL", "direct/model".into()),
     ]);
     let route = resolve(&env, false).await.unwrap();
     assert_eq!(
-        route.assignment("decepticon").unwrap().primary,
+        route.assignment("tecton").unwrap().primary,
         "direct/model"
     );
 }
@@ -36,13 +36,13 @@ async fn direct_route_needs_no_proxy_inventory() {
 #[tokio::test]
 async fn remote_plaintext_is_rejected_before_key_file_access() {
     let env = environment(&[
-        ("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE", "direct".into()),
+        ("TECTON_QUANTUM_MODEL_ROUTE_MODE", "direct".into()),
         (
-            "DECEPTICON_QUANTUM_MODEL_BASE_URL",
+            "TECTON_QUANTUM_MODEL_BASE_URL",
             "http://203.0.113.1/v1".into(),
         ),
-        ("DECEPTICON_QUANTUM_MODEL_KEY_FILE", "/missing/key".into()),
-        ("DECEPTICON_FORCED_MODEL", "direct/model".into()),
+        ("TECTON_QUANTUM_MODEL_KEY_FILE", "/missing/key".into()),
+        ("TECTON_FORCED_MODEL", "direct/model".into()),
     ]);
     assert!(
         resolve(&env, false)
@@ -58,16 +58,16 @@ async fn direct_remote_tls_is_allowed_without_inventory() {
     let key = tempfile::NamedTempFile::new().unwrap();
     std::fs::write(key.path(), "private-test-key").unwrap();
     let env = environment(&[
-        ("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE", "direct".into()),
+        ("TECTON_QUANTUM_MODEL_ROUTE_MODE", "direct".into()),
         (
-            "DECEPTICON_QUANTUM_MODEL_BASE_URL",
+            "TECTON_QUANTUM_MODEL_BASE_URL",
             "https://models.example.test/v1".into(),
         ),
         (
-            "DECEPTICON_QUANTUM_MODEL_KEY_FILE",
+            "TECTON_QUANTUM_MODEL_KEY_FILE",
             key.path().display().to_string(),
         ),
-        ("DECEPTICON_FORCED_MODEL", "direct/model".into()),
+        ("TECTON_FORCED_MODEL", "direct/model".into()),
     ]);
     assert_eq!(
         resolve(&env, false).await.unwrap().base_url,
@@ -80,20 +80,20 @@ async fn compose_proxy_http_and_healthcheck_inventory_exemption() {
     let key = tempfile::NamedTempFile::new().unwrap();
     std::fs::write(key.path(), "private-test-key").unwrap();
     let env = environment(&[
-        ("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE", "litellm".into()),
+        ("TECTON_QUANTUM_MODEL_ROUTE_MODE", "litellm".into()),
         (
-            "DECEPTICON_QUANTUM_MODEL_BASE_URL",
+            "TECTON_QUANTUM_MODEL_BASE_URL",
             "http://litellm:4000/v1".into(),
         ),
         (
-            "DECEPTICON_QUANTUM_MODEL_KEY_FILE",
+            "TECTON_QUANTUM_MODEL_KEY_FILE",
             key.path().display().to_string(),
         ),
-        ("DECEPTICON_FORCED_MODEL", "registered/model".into()),
+        ("TECTON_FORCED_MODEL", "registered/model".into()),
     ]);
     let route = resolve(&env, true).await.unwrap();
     assert_eq!(
-        route.assignment("decepticon").unwrap().primary,
+        route.assignment("tecton").unwrap().primary,
         "registered/model"
     );
 }
@@ -129,16 +129,16 @@ async fn proxy_rejects_forced_alias_missing_from_authenticated_inventory() {
             .unwrap();
     });
     let env = environment(&[
-        ("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE", "litellm".into()),
+        ("TECTON_QUANTUM_MODEL_ROUTE_MODE", "litellm".into()),
         (
-            "DECEPTICON_QUANTUM_MODEL_BASE_URL",
+            "TECTON_QUANTUM_MODEL_BASE_URL",
             format!("http://{address}/v1"),
         ),
         (
-            "DECEPTICON_QUANTUM_MODEL_KEY_FILE",
+            "TECTON_QUANTUM_MODEL_KEY_FILE",
             key.path().display().to_string(),
         ),
-        ("DECEPTICON_FORCED_MODEL", "missing/model".into()),
+        ("TECTON_FORCED_MODEL", "missing/model".into()),
     ]);
     let error = resolve(&env, false).await.err().unwrap();
     server.await.unwrap();

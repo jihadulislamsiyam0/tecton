@@ -35,12 +35,12 @@ Earlier, after C: recovered to 5.2 GiB, the same shared slot ran the source
 `--test work_store` suite: 14 passed, 0 failed. The isolated
 `concurrent_open_serializes_initial_schema_creation` test passed four further
 runs, then optional repetition stopped to free the shared build slot. Focused
-`check -p decepticon-quantum-runtime` passed. These Linux results predate the
+`check -p tecton-quantum-runtime` passed. These Linux results predate the
 rebase onto #1610. `--focused clippy` is unsupported by the coordinator's
 limited-debug profile. A later focused local Cargo check was deferred before
 compilation by the shared slot (exit 75, C: 2.0 GiB free against a 5 GiB floor).
 
-[Native Windows combined run](https://github.com/BitterSecurity/Decepticon/actions/runs/50070305220)
+[Native Windows combined run](https://github.com/BitterSecurity/Tecton/actions/runs/50070305220)
 checked out `7e2394c3`, based on `bf845f8d` with the exact #1610 owner fix and
 the four #1523 commits cherry-picked. It passed the full `work_store` suite
 (11/11) and 25 consecutive runs of

@@ -68,27 +68,27 @@ func TestDetectServiceManager_ReturnsCorrectShape(t *testing.T) {
 }
 
 func TestComposeProjectName_EnvOverrideWins(t *testing.T) {
-	t.Setenv("DECEPTICON_STACK_NAME", "stack2")
-	t.Setenv(ComposeProjectEnv, "decepticon-vendor-dev")
-	if got := ComposeProjectName(); got != "decepticon-vendor-dev" {
-		t.Errorf("ComposeProjectName = %q; want explicit override %q", got, "decepticon-vendor-dev")
+	t.Setenv("TECTON_STACK_NAME", "stack2")
+	t.Setenv(ComposeProjectEnv, "tecton-vendor-dev")
+	if got := ComposeProjectName(); got != "tecton-vendor-dev" {
+		t.Errorf("ComposeProjectName = %q; want explicit override %q", got, "tecton-vendor-dev")
 	}
 }
 
 func TestComposeProjectName_FallsBackToStackName(t *testing.T) {
 	t.Setenv(ComposeProjectEnv, "")
-	t.Setenv("DECEPTICON_STACK_NAME", "stack2")
-	if got := ComposeProjectName(); got != "decepticon-stack2" {
-		t.Errorf("ComposeProjectName = %q; want fallback %q", got, "decepticon-stack2")
+	t.Setenv("TECTON_STACK_NAME", "stack2")
+	if got := ComposeProjectName(); got != "tecton-stack2" {
+		t.Errorf("ComposeProjectName = %q; want fallback %q", got, "tecton-stack2")
 	}
-	t.Setenv("DECEPTICON_STACK_NAME", "")
-	if got := ComposeProjectName(); got != "decepticon" {
-		t.Errorf("ComposeProjectName = %q; want fallback %q", got, "decepticon")
+	t.Setenv("TECTON_STACK_NAME", "")
+	if got := ComposeProjectName(); got != "tecton" {
+		t.Errorf("ComposeProjectName = %q; want fallback %q", got, "tecton")
 	}
 }
 
 func TestComposeCommandEnv_NormalizesUnsetVars(t *testing.T) {
-	os.Unsetenv("DECEPTICON_STACK_NAME")
+	os.Unsetenv("TECTON_STACK_NAME")
 	os.Unsetenv(ComposeProjectEnv)
 	env, err := ComposeCommandEnv()
 	if err != nil {
@@ -96,7 +96,7 @@ func TestComposeCommandEnv_NormalizesUnsetVars(t *testing.T) {
 	}
 	var sawStack, sawProject bool
 	for _, e := range env {
-		if e == "DECEPTICON_STACK_NAME=" {
+		if e == "TECTON_STACK_NAME=" {
 			sawStack = true
 		}
 		if e == ComposeProjectEnv+"=" {
@@ -104,30 +104,30 @@ func TestComposeCommandEnv_NormalizesUnsetVars(t *testing.T) {
 		}
 	}
 	if !sawStack {
-		t.Error("ComposeCommandEnv must inject empty DECEPTICON_STACK_NAME so compose's --env-file does not silently disagree with the launcher")
+		t.Error("ComposeCommandEnv must inject empty TECTON_STACK_NAME so compose's --env-file does not silently disagree with the launcher")
 	}
 	if !sawProject {
-		t.Error("ComposeCommandEnv must inject empty DECEPTICON_COMPOSE_PROJECT for the same reason")
+		t.Error("ComposeCommandEnv must inject empty TECTON_COMPOSE_PROJECT for the same reason")
 	}
 }
 
 func TestComposeCommandEnvRefreshesLiteLLMUserFromCurrentConfig(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
-	t.Setenv("DECEPTICON_LITELLM_USER", "")
+	t.Setenv("TECTON_HOME", home)
+	t.Setenv("TECTON_LITELLM_USER", "")
 	path := filepath.Join(home, ".env")
-	if err := os.WriteFile(path, []byte("DECEPTICON_LITELLM_USER=1234:2345\n"), 0o600); err != nil {
+	if err := os.WriteFile(path, []byte("TECTON_LITELLM_USER=1234:2345\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	for _, tc := range []struct {
 		config, want string
 		wantErr      bool
 	}{
-		{config: "1234:2345", want: "DECEPTICON_LITELLM_USER=1234:2345"},
-		{config: "3456:4567", want: "DECEPTICON_LITELLM_USER=3456:4567"},
+		{config: "1234:2345", want: "TECTON_LITELLM_USER=1234:2345"},
+		{config: "3456:4567", want: "TECTON_LITELLM_USER=3456:4567"},
 		{config: "0:0", wantErr: true},
 	} {
-		if err := os.WriteFile(path, []byte("DECEPTICON_LITELLM_USER="+tc.config+"\n"), 0o600); err != nil {
+		if err := os.WriteFile(path, []byte("TECTON_LITELLM_USER="+tc.config+"\n"), 0o600); err != nil {
 			t.Fatal(err)
 		}
 		env, err := ComposeCommandEnv()
@@ -141,8 +141,8 @@ func TestComposeCommandEnvRefreshesLiteLLMUserFromCurrentConfig(t *testing.T) {
 }
 
 func TestComposeCommandEnvWithoutConfigUsesNonRootDefault(t *testing.T) {
-	t.Setenv("DECEPTICON_HOME", t.TempDir())
-	t.Setenv("DECEPTICON_LITELLM_USER", "")
+	t.Setenv("TECTON_HOME", t.TempDir())
+	t.Setenv("TECTON_LITELLM_USER", "")
 	env, err := ComposeCommandEnv()
 	if err != nil {
 		t.Fatal(err)
@@ -151,7 +151,7 @@ func TestComposeCommandEnvWithoutConfigUsesNonRootDefault(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !slices.Contains(env, "DECEPTICON_LITELLM_USER="+want) {
+	if !slices.Contains(env, "TECTON_LITELLM_USER="+want) {
 		t.Fatalf("missing non-root default user %q", want)
 	}
 }
@@ -166,7 +166,7 @@ func TestStackName_SanitizesEnv(t *testing.T) {
 		{strings.Repeat("x", 64), strings.Repeat("x", 32)}, // truncated
 	}
 	for _, c := range cases {
-		t.Setenv("DECEPTICON_STACK_NAME", c.in)
+		t.Setenv("TECTON_STACK_NAME", c.in)
 		got := StackName()
 		if got != c.want {
 			t.Errorf("StackName(%q) = %q; want %q", c.in, got, c.want)

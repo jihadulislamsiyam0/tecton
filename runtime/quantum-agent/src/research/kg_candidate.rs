@@ -185,10 +185,10 @@ impl Neo4jCandidateStore {
                 .filter(|value| !value.trim().is_empty())
                 .ok_or_else(|| format!("missing required {key}"))
         };
-        let uri = required("DECEPTICON_NEO4J_URI")?;
-        let user = required("DECEPTICON_NEO4J_USER")?;
-        let password = required("DECEPTICON_NEO4J_PASSWORD")?;
-        let db = std::env::var("DECEPTICON_NEO4J_DATABASE")
+        let uri = required("TECTON_NEO4J_URI")?;
+        let user = required("TECTON_NEO4J_USER")?;
+        let password = required("TECTON_NEO4J_PASSWORD")?;
+        let db = std::env::var("TECTON_NEO4J_DATABASE")
             .ok()
             .filter(|value| !value.trim().is_empty())
             .unwrap_or_else(|| "neo4j".into());
@@ -556,10 +556,10 @@ mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "requires an isolated local Neo4j instance and DECEPTICON_KG_LIVE_TEST=1"]
+    #[ignore = "requires an isolated local Neo4j instance and TECTON_KG_LIVE_TEST=1"]
     async fn live_neo4j_candidate_write_is_scoped_and_concurrent() {
-        assert_eq!(std::env::var("DECEPTICON_KG_LIVE_TEST").as_deref(), Ok("1"));
-        let uri = std::env::var("DECEPTICON_NEO4J_URI").unwrap();
+        assert_eq!(std::env::var("TECTON_KG_LIVE_TEST").as_deref(), Ok("1"));
+        let uri = std::env::var("TECTON_NEO4J_URI").unwrap();
         let port = uri
             .strip_prefix("bolt://localhost:")
             .or_else(|| uri.strip_prefix("bolt://127.0.0.1:"))

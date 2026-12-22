@@ -4,7 +4,7 @@ This branch starts from OSS `main` `115452ae`. It carries the desktop Work shell
 from draft #1525 and the protected existing-service attach behavior from draft #1591.
 The current main already contains the Work service's Unix socket and
 Windows named-pipe transports from #1627. The host now probes those endpoints
-before starting a service for the same `DECEPTICON_HOME`.
+before starting a service for the same `TECTON_HOME`.
 
 The shell retains Manul's detached toolbar, expandable rail and single glass
 workspace. Its default rail shows engagement names. The background now uses
@@ -23,8 +23,8 @@ moved focus to its close button, and showed saved-state guidance. Escape closed
 it and returned focus to the trigger. The rail collapsed and the toolbar
 control changed to **Expand sidebar**. Browser preview uses tab-local data;
 these checks do not exercise Tauri or the native Work service. Screenshots are
-`C:\Users\catow\Pictures\Screenshots\decepticon-pr1629-manul-saas-lake-work-1120-20261218.png`
-and `decepticon-pr1629-manul-saas-lake-details-1120-20261218.png` in the same
+`C:\Users\catow\Pictures\Screenshots\tecton-pr1629-manul-saas-lake-work-1120-20261218.png`
+and `tecton-pr1629-manul-saas-lake-details-1120-20261218.png` in the same
 directory. Review copies are [the saved Work screen](screenshots/desktop-native-manul-lake-work-20261218.png)
 and [the details screen](screenshots/desktop-native-manul-lake-details-20261218.png).
 The TaskSpace and Vite server were closed.
@@ -51,7 +51,7 @@ an interactive Windows desktop check.
   run build`: deferred with exit 75 before build. Windows C: had 1.5 GiB free
   against the coordinator's 5 GiB gate; WSL had 758.7 GiB free.
 
-On earlier remote code head `e4afe967`, [Windows package run 50118227746](https://github.com/BitterSecurity/Decepticon/actions/runs/50118227746)
+On earlier remote code head `e4afe967`, [Windows package run 50118227746](https://github.com/BitterSecurity/Tecton/actions/runs/50118227746)
 built an NSIS preview and ran `work::tests::native_work_host_attaches_to_existing_service`:
 one test passed, zero failed. Its installer SHA-256 is
 `4574378ca0e09c9fc505f12cb39e226b0f7c64b4fc0095ad464af2d21085847a`.

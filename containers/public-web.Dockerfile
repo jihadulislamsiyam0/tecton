@@ -7,8 +7,8 @@ WORKDIR /build
 COPY runtime/sandbox-web/ /build/
 RUN --mount=type=cache,target=/usr/local/cargo/registry,id=sandbox-web-cargo-registry \
     --mount=type=cache,target=/build/target,id=sandbox-web-target \
-    cargo build --release --locked --bin decepticon-sandbox-web \
-    && install -Dm755 target/release/decepticon-sandbox-web /out/decepticon-sandbox-web
+    cargo build --release --locked --bin tecton-sandbox-web \
+    && install -Dm755 target/release/tecton-sandbox-web /out/tecton-sandbox-web
 
 FROM debian:bookworm-slim
 RUN apt-get update \
@@ -18,9 +18,9 @@ RUN apt-get update \
     && useradd --uid 1000 --gid web --home-dir /workspace --no-create-home --shell /usr/sbin/nologin web \
     && mkdir -p /workspace \
     && chown web:web /workspace
-COPY --from=builder --chmod=0755 /out/decepticon-sandbox-web /usr/local/bin/decepticon-sandbox-web
+COPY --from=builder --chmod=0755 /out/tecton-sandbox-web /usr/local/bin/tecton-sandbox-web
 ENV HOME=/workspace
 USER web
 WORKDIR /workspace
-ENTRYPOINT ["/usr/local/bin/decepticon-sandbox-web"]
+ENTRYPOINT ["/usr/local/bin/tecton-sandbox-web"]
 CMD ["--help"]

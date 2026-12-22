@@ -17,7 +17,7 @@ fn main() {
     builder
         .setup(|app| {
             let binary = if cfg!(debug_assertions) {
-                if let Some(path) = std::env::var_os("DECEPTICON_DESKTOP_WORK_SERVER") {
+                if let Some(path) = std::env::var_os("TECTON_DESKTOP_WORK_SERVER") {
                     std::fs::canonicalize(path)?
                 } else {
                     app.path().resolve(
@@ -39,15 +39,15 @@ fn main() {
                     BaseDirectory::Resource,
                 )?
             };
-            let home = std::env::var_os("DECEPTICON_HOME")
+            let home = std::env::var_os("TECTON_HOME")
                 .map(std::path::PathBuf::from)
                 .unwrap_or_else(|| {
                     dirs::home_dir()
                         .expect("home directory")
-                        .join(".decepticon")
+                        .join(".tecton")
                 });
             if !home.is_absolute() {
-                return Err("DECEPTICON_HOME must be absolute".into());
+                return Err("TECTON_HOME must be absolute".into());
             }
             app.manage(work::WorkRuntime::new(binary, home));
             Ok(())
@@ -64,5 +64,5 @@ fn main() {
             work::work_intake_turn,
         ])
         .run(tauri::generate_context!())
-        .expect("Decepticon desktop failed to start");
+        .expect("Tecton desktop failed to start");
 }

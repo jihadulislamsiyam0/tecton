@@ -6,7 +6,7 @@ export type IntakeTurn = { sequence: number; id: string; work_id: string; reques
 export type IntakeStatus = { configured: boolean };
 
 type Record = { work: Work; first: FirstMessage; turns: IntakeTurn[] };
-const KEY = "decepticon-desktop-preview-v1";
+const KEY = "tecton-desktop-preview-v1";
 const native = () => "__TAURI_INTERNALS__" in window;
 export const browserPreview = !native() && import.meta.env.DEV;
 async function previewDelay() {

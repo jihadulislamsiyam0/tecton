@@ -1,6 +1,6 @@
 //! Machine-checkable contracts for specialized research capabilities.
 //!
-//! Parity port of `decepticon.capabilities.contracts`.
+//! Parity port of `tecton.capabilities.contracts`.
 
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};

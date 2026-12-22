@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
 )
 
 func newTestCtx(t *testing.T, env map[string]string, tty bool) *Ctx {
@@ -14,8 +14,8 @@ func newTestCtx(t *testing.T, env map[string]string, tty bool) *Ctx {
 	home := t.TempDir()
 	envPath := filepath.Join(home, ".env")
 	// A minimal .env so file-writing steps have something to edit.
-	if _, ok := env["DECEPTICON_TELEMETRY"]; ok {
-		_ = os.WriteFile(envPath, []byte("DECEPTICON_TELEMETRY="+env["DECEPTICON_TELEMETRY"]+"\n"), 0o600)
+	if _, ok := env["TECTON_TELEMETRY"]; ok {
+		_ = os.WriteFile(envPath, []byte("TECTON_TELEMETRY="+env["TECTON_TELEMETRY"]+"\n"), 0o600)
 	} else {
 		_ = os.WriteFile(envPath, []byte("FOO=bar\n"), 0o600)
 	}
@@ -90,23 +90,23 @@ func TestRun_InteractiveRunsOnceThenAcked(t *testing.T) {
 
 func TestTelemetryReconsent_Yes(t *testing.T) {
 	defer swapConfirm(true)()
-	c := newTestCtx(t, map[string]string{"DECEPTICON_TELEMETRY": "off"}, true)
+	c := newTestCtx(t, map[string]string{"TECTON_TELEMETRY": "off"}, true)
 	if _, err := applyTelemetryReconsent(c); err != nil {
 		t.Fatalf("applyTelemetryReconsent: %v", err)
 	}
-	assertEnvKey(t, c.EnvPath, "DECEPTICON_TELEMETRY", "research")
-	if c.Env["DECEPTICON_TELEMETRY"] != "research" {
-		t.Errorf("in-memory env not updated: %q", c.Env["DECEPTICON_TELEMETRY"])
+	assertEnvKey(t, c.EnvPath, "TECTON_TELEMETRY", "research")
+	if c.Env["TECTON_TELEMETRY"] != "research" {
+		t.Errorf("in-memory env not updated: %q", c.Env["TECTON_TELEMETRY"])
 	}
 }
 
 func TestTelemetryReconsent_No(t *testing.T) {
 	defer swapConfirm(false)()
-	c := newTestCtx(t, map[string]string{"DECEPTICON_TELEMETRY": "off"}, true)
+	c := newTestCtx(t, map[string]string{"TECTON_TELEMETRY": "off"}, true)
 	if _, err := applyTelemetryReconsent(c); err != nil {
 		t.Fatalf("applyTelemetryReconsent: %v", err)
 	}
-	assertEnvKey(t, c.EnvPath, "DECEPTICON_TELEMETRY", "off")
+	assertEnvKey(t, c.EnvPath, "TECTON_TELEMETRY", "off")
 }
 
 func TestTelemetryReconsent_HardOptOutDoNotTrack(t *testing.T) {
@@ -116,14 +116,14 @@ func TestTelemetryReconsent_HardOptOutDoNotTrack(t *testing.T) {
 	confirm = func(_, _, _, _ string, _ bool) bool { called = true; return true }
 	defer func() { confirm = restore }()
 
-	c := newTestCtx(t, map[string]string{"DECEPTICON_TELEMETRY": "off", "DO_NOT_TRACK": "1"}, true)
+	c := newTestCtx(t, map[string]string{"TECTON_TELEMETRY": "off", "DO_NOT_TRACK": "1"}, true)
 	if _, err := applyTelemetryReconsent(c); err != nil {
 		t.Fatalf("applyTelemetryReconsent: %v", err)
 	}
 	if called {
 		t.Error("prompt shown despite DO_NOT_TRACK")
 	}
-	assertEnvKey(t, c.EnvPath, "DECEPTICON_TELEMETRY", "off")
+	assertEnvKey(t, c.EnvPath, "TECTON_TELEMETRY", "off")
 }
 
 func TestTelemetryReconsent_HardOptOutMarker(t *testing.T) {
@@ -132,7 +132,7 @@ func TestTelemetryReconsent_HardOptOutMarker(t *testing.T) {
 	confirm = func(_, _, _, _ string, _ bool) bool { called = true; return true }
 	defer func() { confirm = restore }()
 
-	c := newTestCtx(t, map[string]string{"DECEPTICON_TELEMETRY": "off"}, true)
+	c := newTestCtx(t, map[string]string{"TECTON_TELEMETRY": "off"}, true)
 	markerDir := filepath.Join(c.Home, "telemetry")
 	if err := os.MkdirAll(markerDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -146,31 +146,31 @@ func TestTelemetryReconsent_HardOptOutMarker(t *testing.T) {
 	if called {
 		t.Error("prompt shown despite opt-out marker")
 	}
-	assertEnvKey(t, c.EnvPath, "DECEPTICON_TELEMETRY", "off")
+	assertEnvKey(t, c.EnvPath, "TECTON_TELEMETRY", "off")
 }
 
 func TestEnvBackfillStepReflectsIntoEnv(t *testing.T) {
-	c := newTestCtx(t, map[string]string{"DECEPTICON_TELEMETRY": "off"}, false)
+	c := newTestCtx(t, map[string]string{"TECTON_TELEMETRY": "off"}, false)
 	if _, err := applyEnvBackfill(c); err != nil {
 		t.Fatalf("applyEnvBackfill: %v", err)
 	}
 	// The endpoint (a template default missing from the seed) should now be
 	// both on disk and reflected into the in-memory env map.
-	if c.Env["DECEPTICON_TELEMETRY_ENDPOINT"] == "" {
+	if c.Env["TECTON_TELEMETRY_ENDPOINT"] == "" {
 		t.Error("backfilled key not reflected into in-memory env")
 	}
 }
 
 // TestRunAll_ExistingUserUpgrade exercises the fully wired path an existing
-// (pre-endpoint) user hits at `decepticon start`: env-backfill adds the
+// (pre-endpoint) user hits at `tecton start`: env-backfill adds the
 // telemetry endpoint their .env never had, and the one-time re-consent
 // prompt flips them to research — then never fires again.
 func TestRunAll_ExistingUserUpgrade(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("TECTON_HOME", home)
 	envPath := filepath.Join(home, ".env")
 	// A pre-#706 .env: telemetry off, NO endpoint key at all.
-	if err := os.WriteFile(envPath, []byte("DECEPTICON_TELEMETRY=off\nANTHROPIC_API_KEY=sk-real\n"), 0o600); err != nil {
+	if err := os.WriteFile(envPath, []byte("TECTON_TELEMETRY=off\nANTHROPIC_API_KEY=sk-real\n"), 0o600); err != nil {
 		t.Fatal(err)
 	}
 
@@ -189,11 +189,11 @@ func TestRunAll_ExistingUserUpgrade(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got["DECEPTICON_TELEMETRY_ENDPOINT"] == "" {
+	if got["TECTON_TELEMETRY_ENDPOINT"] == "" {
 		t.Error("endpoint not backfilled for existing user")
 	}
-	if got["DECEPTICON_TELEMETRY"] != "research" {
-		t.Errorf("DECEPTICON_TELEMETRY = %q, want research after consent", got["DECEPTICON_TELEMETRY"])
+	if got["TECTON_TELEMETRY"] != "research" {
+		t.Errorf("TECTON_TELEMETRY = %q, want research after consent", got["TECTON_TELEMETRY"])
 	}
 	if got["ANTHROPIC_API_KEY"] != "sk-real" {
 		t.Errorf("real key not preserved: %q", got["ANTHROPIC_API_KEY"])

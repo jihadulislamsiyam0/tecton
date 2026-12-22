@@ -1,8 +1,8 @@
 use std::sync::Arc;
 
 #[cfg(unix)]
-use decepticon_quantum_runtime::opscontrol::{self, OpsClient, OpsNotificationMiddleware};
-use decepticon_quantum_runtime::{
+use tecton_quantum_runtime::opscontrol::{self, OpsClient, OpsNotificationMiddleware};
+use tecton_quantum_runtime::{
     AgentBuild,
     agent::{intake, prompt},
     bash::admitted_bash_tools,
@@ -45,7 +45,7 @@ fn development_state_backend() -> BackendRef {
 }
 
 fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
-    let endpoint = std::env::var("DECEPTICON_OPENSHELL_ENDPOINT")
+    let endpoint = std::env::var("TECTON_OPENSHELL_ENDPOINT")
         .unwrap_or_default()
         .trim()
         .to_owned();
@@ -77,14 +77,14 @@ fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
             Ok(client)
         })
     })?;
-    let workspace = std::env::var("DECEPTICON_OPENSHELL_WORKSPACE")
+    let workspace = std::env::var("TECTON_OPENSHELL_WORKSPACE")
         .ok()
         .filter(|value| !value.trim().is_empty())
         .unwrap_or_else(|| "default".into());
-    let image = std::env::var("DECEPTICON_OPENSHELL_IMAGE")
+    let image = std::env::var("TECTON_OPENSHELL_IMAGE")
         .ok()
         .filter(|value| !value.trim().is_empty());
-    let public_web_image = std::env::var("DECEPTICON_PUBLIC_WEB_IMAGE")
+    let public_web_image = std::env::var("TECTON_PUBLIC_WEB_IMAGE")
         .ok()
         .filter(|value| !value.trim().is_empty());
     let public_web = Arc::new(PublicWebSandbox::new(
@@ -106,7 +106,7 @@ fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
         verification: verification::admitted_tool(resolver.clone()),
         browser: admitted_browser_tools(
             resolver.clone(),
-            &std::env::var("DECEPTICON_BROWSER_PROVIDER").unwrap_or_default(),
+            &std::env::var("TECTON_BROWSER_PROVIDER").unwrap_or_default(),
         ),
 
         notification: Arc::new(SandboxNotificationMiddleware::admitted(resolver.clone())),
@@ -116,7 +116,7 @@ fn openshell_graph_tools() -> Result<Option<OpenShellGraphTools>, String> {
 
 fn main() {
     let step_limit =
-        step_budget::configured_steps(std::env::var("DECEPTICON_RECURSION_LIMIT").ok().as_deref());
+        step_budget::configured_steps(std::env::var("TECTON_RECURSION_LIMIT").ok().as_deref());
     // Quantum API reads this process default for runs without an explicit
     // recursion_limit. Set it before the server starts any worker threads.
     unsafe {
@@ -145,9 +145,9 @@ fn main() {
         let budget = BudgetEnvironment::new(&base_url, &key_file)?;
         let template = OpenAiConfig::new(base_url, "unused-template-model").api_key_file(key_file);
         let (model, model_info, model_config, coordinator_assignment) =
-            role_model(&assignments, &template, "decepticon")?;
+            role_model(&assignments, &template, "tecton")?;
         let prompt = system_prompt(&coordinator_assignment.primary)?;
-        let language = std::env::var("DECEPTICON_LANGUAGE").unwrap_or_default();
+        let language = std::env::var("TECTON_LANGUAGE").unwrap_or_default();
         #[cfg(unix)]
         let opscontrol = OpsClient::from_env()
             .map_err(|error| format!("cannot configure opscontrol socket: {error}"))?;
@@ -192,7 +192,7 @@ fn main() {
         })?;
         setup.describe(
             intake::GRAPH_ID,
-            "Decepticon engagement intake without execution tools",
+            "Tecton engagement intake without execution tools",
         );
         let kg = optional_kg(kg_graph_services());
         let specialist_environment = SpecialistEnvironment {
@@ -209,7 +209,7 @@ fn main() {
             kg,
             budget: budget.clone(),
         };
-        let planning_root = std::env::var("DECEPTICON_QUANTUM_PLANNING_ROOT")
+        let planning_root = std::env::var("TECTON_QUANTUM_PLANNING_ROOT")
             .unwrap_or_else(|_| "/workspace".into());
         let planning_assignments = assignments.clone();
         let planning_template = template.clone();
@@ -272,7 +272,7 @@ fn main() {
             let autohunt_graph = planning_graph.clone();
             setup.graph("soundwave", move || planning_graph("soundwave"))?;
             setup.graph("autohunt", move || autohunt_graph("autohunt"))?;
-            for spec in roles::for_parent(&roster.specs, "decepticon", &["standard"]) {
+            for spec in roles::for_parent(&roster.specs, "tecton", &["standard"]) {
                 let graph_id = spec.name.clone();
                 let role_name = graph_id.clone();
                 let environment = specialist_environment.clone();
@@ -303,7 +303,7 @@ fn main() {
                 ops_tools,
                 ops_notification,
             };
-            setup.graph("decepticon", move || coordinator.build())?;
+            setup.graph("tecton", move || coordinator.build())?;
         }
         if selected.plugins {
             for spec in roles::for_parent(&roster.specs, "vulnresearch", &["plugins"]) {
@@ -324,7 +324,7 @@ fn main() {
 #[cfg(test)]
 mod tests {
     use super::development_state_backend;
-    use decepticon_quantum_runtime::execution_graph::{
+    use tecton_quantum_runtime::execution_graph::{
         KgToolKind, has_kg_slot, kg_prompt_notice, kg_tool_manifest, optional_kg,
     };
     use quantum_agent_harness::backends::BackendCx;
@@ -347,7 +347,7 @@ mod tests {
             .find(|key| key.ends_with("/plan/note.txt"))
             .expect("first work file key")
             .clone();
-        assert!(first_key.starts_with("/workspace/.decepticon-dev-state/"));
+        assert!(first_key.starts_with("/workspace/.tecton-dev-state/"));
         assert!(!first.pending.contains_key("/workspace/plan/note.txt"));
 
         let mut second = BackendCx::new(
@@ -374,7 +374,7 @@ mod tests {
             .find(|key| key.ends_with("/plan/note.txt"))
             .expect("second work file key")
             .clone();
-        assert!(second_key.starts_with("/workspace/.decepticon-dev-state/"));
+        assert!(second_key.starts_with("/workspace/.tecton-dev-state/"));
         assert_ne!(first_key, second_key);
         let own = backend
             .read(&mut second, "/workspace/plan/note.txt", 0, 2000)
@@ -529,7 +529,7 @@ mod tests {
             assert!(has_kg_slot(role), "missing KG slot for {role}");
         }
         for role in [
-            "decepticon",
+            "tecton",
             "recon",
             "soundwave",
             "scanner",
@@ -562,7 +562,7 @@ mod tests {
             );
         }
         for role in [
-            "decepticon",
+            "tecton",
             "recon",
             "scanner",
             "vulnresearch",
@@ -575,7 +575,7 @@ mod tests {
 
     #[test]
     fn unavailable_neo4j_omits_kg_tools_and_context_for_slot_roles() {
-        let kg = optional_kg::<()>(Err("missing required DECEPTICON_NEO4J_USER".into()));
+        let kg = optional_kg::<()>(Err("missing required TECTON_NEO4J_USER".into()));
         assert!(kg.is_none());
         for role in ["analyst", "contract_auditor", "ad_operator"] {
             assert!(kg_tool_manifest(role, kg.is_some(), true).is_empty());

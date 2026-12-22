@@ -1,10 +1,10 @@
-import { machineScopeTargets } from "@decepticon/streaming";
+import { machineScopeTargets } from "@tecton/streaming";
 import { lstat, open } from "node:fs/promises";
 import path from "node:path";
 
 function workspaceRoot(): string | null {
-  if (!process.env.DECEPTICON_ENGAGEMENT) return null;
-  return process.env.DECEPTICON_WORKSPACE_PATH || "/workspace";
+  if (!process.env.TECTON_ENGAGEMENT) return null;
+  return process.env.TECTON_WORKSPACE_PATH || "/workspace";
 }
 
 // Red is gated on the engagement's enforced machine scope: creating the

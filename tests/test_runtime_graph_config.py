@@ -20,7 +20,7 @@ def test_runtime_config_preserves_server_settings_and_maps_graph_paths(tmp_path:
         output,
         json.dumps(
             {
-                "decepticon": "./decepticon/agents/standard/decepticon.py:graph",
+                "tecton": "./tecton/agents/standard/tecton.py:graph",
                 "autobot": "autobot.agent.autobot:graph",
             }
         ),
@@ -30,7 +30,7 @@ def test_runtime_config_preserves_server_settings_and_maps_graph_paths(tmp_path:
     result = json.loads(output.read_text())
     assert result["http"] == {"app": "api:app"}
     assert result["graphs"] == {
-        "decepticon": "./packages/decepticon/decepticon/agents/standard/decepticon.py:graph",
+        "tecton": "./packages/tecton/tecton/agents/standard/tecton.py:graph",
         "autobot": "./scripts/blue_autobot_graph.py:graph",
     }
 
@@ -39,7 +39,7 @@ def test_runtime_config_preserves_server_settings_and_maps_graph_paths(tmp_path:
 def test_runtime_config_rejects_missing_blue_without_writing(tmp_path: Path, inventory: str):
     base = tmp_path / "langgraph.json"
     output = tmp_path / "langgraph.runtime.json"
-    base.write_text('{"graphs":{"decepticon":"old:graph"}}')
+    base.write_text('{"graphs":{"tecton":"old:graph"}}')
 
     with pytest.raises(ValueError):
         render_config(base, output, inventory, "autobot")

@@ -36,6 +36,6 @@ def schema_documents() -> dict[str, dict[str, Any]]:
                 }
             ]
         document["$schema"] = "https://json-schema.org/draft/2020-12/schema"
-        document["$id"] = f"https://decepticon.local/schemas/{filename}"
+        document["$id"] = f"https://tecton.local/schemas/{filename}"
         documents[filename] = document
     return documents

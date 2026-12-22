@@ -1,10 +1,10 @@
 # Quantum role profile startup
 
-Status: proposed for [#1262](https://github.com/BitterSecurity/Decepticon/issues/1262). No OSS release or default runtime cutover.
+Status: proposed for [#1262](https://github.com/BitterSecurity/Tecton/issues/1262). No OSS release or default runtime cutover.
 
 ## Cause and decision
 
-The Quantum Compose preview required `DECEPTICON_QUANTUM_MODEL`, which made the
+The Quantum Compose preview required `TECTON_QUANTUM_MODEL`, which made the
 Rust catalog assign the same model to every role. Compose also removes the
 default `.env` file from the Quantum container. Removing the required value
 alone would leave the catalog without provider credentials and fail startup.
@@ -22,17 +22,17 @@ OAuth credential is still valid; #1404 tracks that live credential boundary.
 
 ## Evidence and limits
 
-- Before the change, Compose rendering without `DECEPTICON_QUANTUM_MODEL`
-  failed with `required variable DECEPTICON_QUANTUM_MODEL is missing a value`.
+- Before the change, Compose rendering without `TECTON_QUANTUM_MODEL`
+  failed with `required variable TECTON_QUANTUM_MODEL is missing a value`.
 - After the change, the same Compose configuration with a disposable empty
   `.env` rendered exit 0. The Quantum service had an empty explicit-model
   value, `litellm` route mode, `eco` profile and empty priority, which selects
   the catalog's default priority. The disposable `.env` was removed.
 - The first local Rust attempt returned exit 75 before compilation because
   Windows C: had 2.8 GiB free, below the shared slot's 5 GiB floor. After
-  space recovered, `scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime role_models::tests` compiled and passed 10
+  space recovered, `scripts/dev-rust.sh --focused test -p tecton-quantum-runtime role_models::tests` compiled and passed 10
   role-model tests, including forced-model advertised-route rejection. A
-  subsequent focused `check -p decepticon-quantum-runtime` returned exit 75
+  subsequent focused `check -p tecton-quantum-runtime` returned exit 75
   before compilation when C: fell to 4.9 GiB; WSL had 750.9 GiB free. The
   regression test was committed before the fix but could not run in the red
   state, so there is no local failing/passing pair. No direct Cargo bypass was
@@ -43,7 +43,7 @@ OAuth credential is still valid; #1404 tracks that live credential boundary.
 
 ## Current proxy boundary
 
-[PR #1614](https://github.com/BitterSecurity/Decepticon/pull/1614) now generates
+[PR #1614](https://github.com/BitterSecurity/Tecton/pull/1614) now generates
 the LiteLLM runtime route list from configured providers. Its exact-head
 hosted container returned authenticated `/v1/models` HTTP 200 with only
 `ollama_chat/qwen2.5:0.5b` when Ollama was the only configured provider. This

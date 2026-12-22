@@ -1,7 +1,7 @@
 # Rust sandbox web session pool verification
 
-Source baseline: Decepticon OSS `6b15092d`,
-`packages/decepticon/decepticon_sandbox/web/transport.py`. This stacked
+Source baseline: Tecton OSS `6b15092d`,
+`packages/tecton/tecton_sandbox/web/transport.py`. This stacked
 Rust unit lives in `runtime/sandbox-web/src/session_pool.rs` and extends
 `transport.rs`. The active sandbox image still runs Python.
 

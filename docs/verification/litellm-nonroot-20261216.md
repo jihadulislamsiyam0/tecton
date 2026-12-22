@@ -13,7 +13,7 @@ publication, or OSS release is claimed.
   3 with `prisma.engine.errors.NotConnectedError` before readiness.
 - Inspecting the generated client's `BINARY_PATHS` showed the inaccessible
   `/root/.cache/prisma-python/.../node_modules` prefix. In a disposable
-  container, rewriting that prefix to `/opt/decepticon-prisma/node_modules`
+  container, rewriting that prefix to `/opt/tecton-prisma/node_modules`
   and setting the matching query engine path let a non-root Prisma client run
   `SELECT 1`, returning `[{'ok': 1}]`.
 
@@ -21,11 +21,11 @@ publication, or OSS release is claimed.
 
 - `bash /home/catow/.local/bin/with-build-slot docker build --platform
   linux/amd64 -f containers/litellm.Dockerfile -t
-  decepticon-litellm:1390-amd64-candidate2 .` succeeded. Image ID
+  tecton-litellm:1390-amd64-candidate2 .` succeeded. Image ID
   `sha256:28ed204295d76cc0991799522869633c26dbe2ec961219133813ba7e816eb43e`;
   default `USER 10001:10001`.
 - `python3 tests/ci/verify_litellm_nonroot_image.py
-  decepticon-litellm:1390-amd64-candidate2` passed. It executed the Prisma
+  tecton-litellm:1390-amd64-candidate2` passed. It executed the Prisma
   CLI, matching schema engine, and query engine as non-root; read fake
   `0600` Claude and Codex credentials at the mapped host UID; rejected the Codex file under a
   mismatched UID; wrote generated config as `0600` in a private directory;
@@ -37,7 +37,7 @@ publication, or OSS release is claimed.
   `GET /health/readiness` returned HTTP 200. No query-engine connection error
   appeared. The disposable containers and network were removed after the run.
 - `docker compose config --no-env-resolution --format json` with
-  `DECEPTICON_LITELLM_USER=1000:1000` rendered that user, individual read-only
+  `TECTON_LITELLM_USER=1000:1000` rendered that user, individual read-only
   Claude/Codex mounts, their explicit paths, and the readiness healthcheck.
 - `go test ./cmd ./internal/infracontrol ./internal/compose -count=1` passed
   after the shared UID resolution change. Ruff check/format and
@@ -47,7 +47,7 @@ publication, or OSS release is claimed.
   engine; manifest ID
   `sha256:13c4041e5b1ef940530edca660842ffaa3641e0bc6b20b0de1b2d9318a87bda9`.
 - `python3 tests/ci/verify_litellm_nonroot_image.py
-  decepticon-litellm:1390-arm64-candidate2` passed under QEMU, including
+  tecton-litellm:1390-arm64-candidate2` passed under QEMU, including
   credential UID and dynamic config checks.
 - A second fresh disposable PostgreSQL 17 Alpine database and arm64 LiteLLM
   container reached `running healthy` under QEMU. All 123 migrations and the

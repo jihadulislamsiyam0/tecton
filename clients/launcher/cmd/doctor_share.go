@@ -16,10 +16,10 @@ import (
 	"strings"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/compose"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/infracontrol"
+	containerruntime "github.com/BitterSecurity/Tecton/clients/launcher/internal/runtime"
 	"github.com/spf13/cobra"
 )
 
@@ -105,7 +105,7 @@ func collectDoctorShare(ctx context.Context, report doctorReport, rt containerru
 			}
 		}
 	}
-	home := config.DecepticonHome()
+	home := config.TectonHome()
 	result.Config = []doctorShareConfig{
 		fingerprintDoctorConfig(home, "docker-compose.yml"),
 		fingerprintDoctorConfig(home, "config/litellm.yaml"),
@@ -223,7 +223,7 @@ func inspectDoctorShareService(ctx context.Context, rt containerruntime.Runtime,
 	if service == "time-window-resumer" {
 		repoService = "langgraph"
 	}
-	repository := "ghcr.io/bittersecurity/decepticon-" + repoService
+	repository := "ghcr.io/bittersecurity/tecton-" + repoService
 	if tag, ok := strings.CutPrefix(inspected.ImageRef, repository+":"); ok && shareVersion(tag) != "unknown" {
 		result.ImageRelease = tag
 		if installed := shareVersion(version); installed != "unknown" {
@@ -286,7 +286,7 @@ func printDoctorShare(cmd *cobra.Command, report doctorReport, rt containerrunti
 		return json.NewEncoder(cmd.OutOrStdout()).Encode(share)
 	}
 	var preview strings.Builder
-	fmt.Fprintf(&preview, "Decepticon support report (preview; nothing saved or uploaded)\nPlatform: %s\nLauncher: %s\nRuntime: %s (%s)\n", share.Platform, share.LauncherVersion, share.Runtime, share.RuntimeVersion)
+	fmt.Fprintf(&preview, "Tecton support report (preview; nothing saved or uploaded)\nPlatform: %s\nLauncher: %s\nRuntime: %s (%s)\n", share.Platform, share.LauncherVersion, share.Runtime, share.RuntimeVersion)
 	fmt.Fprintf(&preview, "Model configuration: %s; provider response: %s\n", share.ModelConfiguration, share.ProviderResponse)
 	for _, check := range share.Checks {
 		status := "ok"

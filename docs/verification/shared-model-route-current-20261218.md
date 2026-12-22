@@ -9,7 +9,7 @@ The API now resolves one typed route before graph setup. Direct mode requires an
 - `cargo fmt --manifest-path runtime/quantum-agent/Cargo.toml --all -- --check`: passed.
 - `cargo metadata --manifest-path runtime/quantum-agent/Cargo.toml --locked --offline --no-deps --format-version 1`: passed.
 - `git diff --check`: passed.
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_model_route`: exit 75 before compilation. C: 1.4 GiB free versus the shared 5 GiB floor; WSL 758.7 GiB free versus 20 GiB.
+- `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_model_route`: exit 75 before compilation. C: 1.4 GiB free versus the shared 5 GiB floor; WSL 758.7 GiB free versus 20 GiB.
 
 No Rust compilation, API startup, or live provider result is claimed locally. Exact-head hosted Rust, Docker, and route tests are required before merge.
 

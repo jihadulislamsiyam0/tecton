@@ -26,7 +26,7 @@ use crate::work_store::{
     WorkStoreError,
 };
 
-const HEADER: &str = "x-decepticon-work-auth";
+const HEADER: &str = "x-tecton-work-auth";
 // JSON may encode every message byte and all 128 request-ID bytes as six-byte escapes.
 const MAX_BODY_BYTES: usize = 6 * 1_048_576 + 1_024;
 const MAX_PAGE_SIZE: u32 = 100;

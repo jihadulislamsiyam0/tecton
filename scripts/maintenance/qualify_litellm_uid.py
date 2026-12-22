@@ -44,7 +44,7 @@ def main():
     if args.credential_layout == "managed":
         if args.expected_uid == 0:
             parser.error("a managed-layout candidate must use a non-root UID")
-        claude, codex = "/run/decepticon/claude.credentials.json", "/run/decepticon/codex.auth.json"
+        claude, codex = "/run/tecton/claude.credentials.json", "/run/tecton/codex.auth.json"
     else:
         claude, codex = "/root/.claude/.credentials.json", "/root/.codex/auth.json"
     mount_mode = ":ro" if args.credential_layout == "managed" else ""
@@ -104,7 +104,7 @@ def main():
                 "-e",
                 "POSTGRES_DB=litellm",
                 "-e",
-                "POSTGRES_USER=decepticon",
+                "POSTGRES_USER=tecton",
                 "-e",
                 "POSTGRES_PASSWORD=synthetic-password",
                 "postgres:17-alpine",
@@ -112,7 +112,7 @@ def main():
             )
             for _ in range(90):
                 ready = subprocess.run(
-                    ["docker", "exec", db, "pg_isready", "-U", "decepticon", "-d", "litellm"],
+                    ["docker", "exec", db, "pg_isready", "-U", "tecton", "-d", "litellm"],
                     stdout=subprocess.DEVNULL,
                     stderr=subprocess.DEVNULL,
                 )
@@ -151,7 +151,7 @@ def main():
                 "-e",
                 f"CODEX_AUTH_PATH={codex}",
                 "-e",
-                "DATABASE_URL=postgresql://decepticon:synthetic-password@postgres:5432/litellm",
+                "DATABASE_URL=postgresql://tecton:synthetic-password@postgres:5432/litellm",
                 "--entrypoint",
                 "python",
                 args.image,
@@ -197,7 +197,7 @@ def main():
                 db,
                 "psql",
                 "-U",
-                "decepticon",
+                "tecton",
                 "-d",
                 "litellm",
                 "-Atc",
@@ -219,7 +219,7 @@ with opener.open(req, timeout=30) as response:
                 db,
                 "psql",
                 "-U",
-                "decepticon",
+                "tecton",
                 "-d",
                 "litellm",
                 "-Atc",

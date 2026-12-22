@@ -7,7 +7,7 @@ use std::{
 };
 
 use chrono::{Duration as ChronoDuration, Utc};
-use decepticon_quantum_runtime::work_store::{
+use tecton_quantum_runtime::work_store::{
     BoundSandboxAuthorization, ClaimDecision, ClaimOperation, ExecutionIntent, PinnedSandboxImage,
     ProcessInstanceId, QuantumRunId, QuantumRunState, RunGraphPin, RunRequestId, SandboxBinding,
     Sha256Digest, WorkStore,
@@ -151,7 +151,7 @@ async fn seed_claimed_quantum_run(home: &Path) -> QuantumRunId {
     .await
     .unwrap();
     let image = PinnedSandboxImage::parse(&format!(
-        "registry.example/decepticon@sha256:{}",
+        "registry.example/tecton@sha256:{}",
         "55".repeat(32)
     ))
     .unwrap();

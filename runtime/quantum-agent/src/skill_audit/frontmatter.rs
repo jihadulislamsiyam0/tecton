@@ -1,6 +1,6 @@
 //! `SKILL.md` YAML frontmatter parsing.
 //!
-//! Parity port of `decepticon.skill_audit.frontmatter`.
+//! Parity port of `tecton.skill_audit.frontmatter`.
 
 use std::fmt;
 

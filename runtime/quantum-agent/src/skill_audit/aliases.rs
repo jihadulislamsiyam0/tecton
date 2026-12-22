@@ -1,6 +1,6 @@
 //! Subdomain alias resolution.
 //!
-//! Parity port of `decepticon.skill_audit.aliases`. Unknown values pass
+//! Parity port of `tecton.skill_audit.aliases`. Unknown values pass
 //! through unchanged (trimmed + lowercased) so the validator can flag them
 //! against the canonical list directly.
 

@@ -2,11 +2,11 @@ use std::time::Duration;
 
 mod support;
 
-use decepticon_sandbox_web::pooled_grid::{run_pooled_fetch_tiers, run_pooled_grid};
-use decepticon_sandbox_web::safety::{DnsResolver, SafetyPolicy};
-use decepticon_sandbox_web::scheduler::GridOptions;
-use decepticon_sandbox_web::session_pool::SessionPool;
-use decepticon_sandbox_web::waf_detector::ProfileCatalog;
+use tecton_sandbox_web::pooled_grid::{run_pooled_fetch_tiers, run_pooled_grid};
+use tecton_sandbox_web::safety::{DnsResolver, SafetyPolicy};
+use tecton_sandbox_web::scheduler::GridOptions;
+use tecton_sandbox_web::session_pool::SessionPool;
+use tecton_sandbox_web::waf_detector::ProfileCatalog;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 

@@ -120,7 +120,7 @@ runner or the current authorization window and performs no external call.
 
 ## Process configuration
 
-`work_server` parses `DECEPTICON_OPENSHELL_ENDPOINT` once. A configured endpoint
+`work_server` parses `TECTON_OPENSHELL_ENDPOINT` once. A configured endpoint
 connects to the gateway and installs one runner shared by TCP and same-user local
 transports. A nonempty invalid or unhealthy endpoint fails startup. A pinned
 image without an endpoint preserves Unit 2 intent creation but returns `503` for
@@ -223,19 +223,19 @@ Measured Linux verification:
   `4cb52092-1b49-480d-a8e5-cb33207d0332`) and sandbox
   `ds-267fjyj7keia5ua7` (ID `8ba946fa-438a-42ba-ab05-fea70e55d866`); final
   owned inventory was zero.
-- full `decepticon-quantum-runtime` package test command exited successfully;
+- full `tecton-quantum-runtime` package test command exited successfully;
   its library target reported 495 passed and 16 ignored, and every binary,
   integration and doc-test target completed without failure.
 - all-target Clippy with `-D warnings`, formatting and `git diff --check` pass.
 - native Windows Rust 1.100.1 passed `work_service_local` 20/20, including the
   named-pipe product transport, and reconciliation 7/7 with the two declared
   live gateway tests ignored. The retained target is
-  `C:\Users\catow\AppData\Local\decepticon-quantum-target`.
+  `C:\Users\catow\AppData\Local\tecton-quantum-target`.
 - after Windows verification, four superseded crate-local hashes were removed
   under the shared build lock while current hashes and shared dependencies were
   retained. C: free space recovered from 5,324,726,272 to 5,604,663,296 bytes;
   the receipt is
-  `~/.local/state/storage-maintenance/decepticon-unit4-windows-cleanup-20261221.md`.
+  `~/.local/state/storage-maintenance/tecton-unit4-windows-cleanup-20261221.md`.
 
 Independent correctness and no-comments reviews passed on source-and-test head
 `5845896a6d5b2259549fb54146b829a3ac6b51cb` with no remaining finding, dead

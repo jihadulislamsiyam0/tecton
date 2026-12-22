@@ -28,7 +28,7 @@ build because the worktrees share a Cargo target directory.
 1. Start the v3 executable with `--home <temporary-home> --port 0`, with no
    model configuration in its environment. Send 32 random bytes on stdin
    and close it. Use the returned loopback port and send the lowercase hex
-   form of those bytes in the `x-decepticon-work-auth` header. Create work
+   form of those bytes in the `x-tecton-work-auth` header. Create work
    via `POST /v1/works` with a `request_id` and `first_message`, provision it
    with `POST /v1/works/{id}/provision`, and append an intake turn via
    `POST /v1/works/{id}/intake-turns` with a `request_id` and `content`. Save
@@ -63,7 +63,7 @@ active index to that point in time. Preserve the stopped newer index and its
 sidecars separately if it contains later writes that need to be recovered.
 The evidence covers a stopped desktop SQLite index on Linux. Workspace files,
 native desktop packaging, and Python/PostgreSQL checkpoint rollback require
-separate qualification under [#1254](https://github.com/BitterSecurity/Decepticon/issues/1254).
+separate qualification under [#1254](https://github.com/BitterSecurity/Tecton/issues/1254).
 
 ## Additional local checks
 

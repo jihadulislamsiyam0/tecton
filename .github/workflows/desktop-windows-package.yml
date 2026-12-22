@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       target_sha:
-        description: Exact Decepticon commit to package
+        description: Exact Tecton commit to package
         required: true
         type: string
 
@@ -39,7 +39,7 @@ jobs:
       - name: Check delayed readiness, retry and work switching in Chromium
         run: |
           set -euo pipefail
-          npm run --workspace @decepticon/desktop dev -- --port 4173 --strictPort >"$RUNNER_TEMP/intake-vite.log" 2>&1 &
+          npm run --workspace @tecton/desktop dev -- --port 4173 --strictPort >"$RUNNER_TEMP/intake-vite.log" 2>&1 &
           server=$!
           trap 'kill "$server" 2>/dev/null || true' EXIT
           for attempt in {1..30}; do
@@ -96,12 +96,12 @@ jobs:
       - name: Build native Work service and Tauri NSIS preview
         shell: pwsh
         run: |
-          ./scripts/desktop/package-windows.ps1 -Preview -TargetDir "$env:RUNNER_TEMP/decepticon-target"
+          ./scripts/desktop/package-windows.ps1 -Preview -TargetDir "$env:RUNNER_TEMP/tecton-target"
           if ($LASTEXITCODE -ne 0) { throw 'Native desktop package failed' }
       - name: Exercise native Work host against packaged service
         shell: pwsh
         env:
-          DECEPTICON_DESKTOP_WORK_SERVER: ${{ runner.temp }}/decepticon-target/debug/work_server.exe
+          TECTON_DESKTOP_WORK_SERVER: ${{ runner.temp }}/tecton-target/debug/work_server.exe
         run: |
           cargo +1.100 test --locked --manifest-path clients/desktop/src-tauri/Cargo.toml work::tests::native_work_host_attaches_to_existing_service -- --exact --nocapture 2>&1 | Tee-Object -FilePath "$env:RUNNER_TEMP/native-host-test.log"
           if ($LASTEXITCODE -ne 0) { throw 'Native Work host integration failed' }
@@ -111,7 +111,7 @@ jobs:
       - name: Record built installer
         shell: pwsh
         run: |
-          $items = Get-ChildItem "$env:RUNNER_TEMP/decepticon-target/debug/bundle/nsis" -Filter '*.exe' -File
+          $items = Get-ChildItem "$env:RUNNER_TEMP/tecton-target/debug/bundle/nsis" -Filter '*.exe' -File
           if ($items.Count -ne 1) { throw "Expected one NSIS installer, found $($items.Count)" }
           $item = $items[0]
           $hash = (Get-FileHash -LiteralPath $item.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
@@ -120,6 +120,6 @@ jobs:
           "installer=$($item.Name)`nsha256=$hash" | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: decepticon-desktop-windows-preview
-          path: ${{ runner.temp }}/decepticon-target/debug/bundle/nsis/*.exe
+          name: tecton-desktop-windows-preview
+          path: ${{ runner.temp }}/tecton-target/debug/bundle/nsis/*.exe
           if-no-files-found: error

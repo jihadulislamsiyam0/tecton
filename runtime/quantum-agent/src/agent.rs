@@ -1,4 +1,4 @@
-//! Decepticon role graph assembly over Quantum Agent Harness.
+//! Tecton role graph assembly over Quantum Agent Harness.
 
 pub mod intake;
 pub mod prompt;
@@ -115,7 +115,7 @@ fn build_agent_named(
         .for_role(&role)
         .ok_or_else(|| Fail::Py("ValueError", format!("unknown middleware role: {role}")))?;
     let mut middleware: Vec<MiddlewareRef> = vec![];
-    if matches!(role.as_str(), "decepticon" | "vulnresearch") && !subagents.is_empty() {
+    if matches!(role.as_str(), "tecton" | "vulnresearch") && !subagents.is_empty() {
         middleware.push(Arc::new(subagent_transcript::ParentTranscriptMiddleware));
     }
     if let Some(name) = delegated_name {
@@ -146,7 +146,7 @@ fn build_agent_named(
                 .map_err(|error| Fail::Py("ValueError", error))?,
         ));
     }
-    if role == "decepticon" {
+    if role == "tecton" {
         tools.push(search::runtime::inspect_artifacts_tool());
         tools.extend(search::runtime::artifact_mutation_tools());
         middleware.push(Arc::new(search::runtime::SearchCheckpointMiddleware));
@@ -168,7 +168,7 @@ fn build_agent_named(
                     append_policy_to_system: false,
                 },
             )),
-            "skills" => middleware.push(Arc::new(skills::DecepticonSkillsMiddleware::for_role(
+            "skills" => middleware.push(Arc::new(skills::TectonSkillsMiddleware::for_role(
                 backend.clone(),
                 &role,
             )?)),
@@ -201,7 +201,7 @@ fn build_agent_named(
                 }
             }
             "filesystem" => middleware.push(Arc::new(
-                filesystem::DecepticonFilesystemMiddleware::new(backend.clone()),
+                filesystem::TectonFilesystemMiddleware::new(backend.clone()),
             )),
             "subagent" => {
                 let selected = subagents.take().unwrap_or_default();
@@ -220,7 +220,7 @@ fn build_agent_named(
                         task_description: None,
                         fork_task: None,
                     };
-                    if matches!(role.as_str(), "decepticon" | "vulnresearch") {
+                    if matches!(role.as_str(), "tecton" | "vulnresearch") {
                         let original = delegate.tools().remove(0);
                         tools.push(crate::opplan::dispatch::planned_task_tool(
                             original,

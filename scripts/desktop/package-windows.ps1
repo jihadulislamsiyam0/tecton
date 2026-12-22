@@ -1,6 +1,6 @@
 param(
     [switch]$Preview,
-    [string]$TargetDir = (Join-Path $env:LOCALAPPDATA 'decepticon-quantum-target')
+    [string]$TargetDir = (Join-Path $env:LOCALAPPDATA 'tecton-quantum-target')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0 -or $compiler -notcontains "host: $target") {
     throw 'This package requires a native Windows x64 MSVC Rust toolchain.'
 }
 
-$scratch = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP "decepticon-package-$([IO.Path]::GetRandomFileName())") -Force).FullName
+$scratch = (New-Item -ItemType Directory -Path (Join-Path $env:TEMP "tecton-package-$([IO.Path]::GetRandomFileName())") -Force).FullName
 Push-Location $repository
 try {
     $env:CARGO_TARGET_DIR = $TargetDir

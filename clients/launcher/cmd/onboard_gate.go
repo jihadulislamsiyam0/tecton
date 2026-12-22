@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
 )
 
 // Onboarding completion gate.
@@ -39,7 +39,7 @@ import (
 //     problem — the endpoint answered and refused the key.
 //     Unreachability is only a warning: a custom endpoint may live
 //     on a container network or VPN that the host cannot see but
-//     the Decepticon containers can, so host-side silence does not
+//     the Tecton containers can, so host-side silence does not
 //     prove the configuration wrong. A reachable endpoint whose
 //     model list lacks the entered model also only warns, since
 //     gateways commonly serve aliases they do not list.
@@ -167,7 +167,7 @@ func evaluateOnboardGate(in onboardGateInput) onboardGateResult {
 				continue
 			}
 			res.Warnings = append(res.Warnings, fmt.Sprintf(
-				"%s is selected but not usable yet (%s) — it stays enabled in .env; complete it later or re-run 'decepticon onboard --reset'.",
+				"%s is selected but not usable yet (%s) — it stays enabled in .env; complete it later or re-run 'tecton onboard --reset'.",
 				m, config.ProviderProblem(in.Env, in.HomeDir, m)))
 		}
 	}
@@ -185,7 +185,7 @@ func appendEndpointVerdict(res onboardGateResult, in onboardGateInput, method, k
 			method, probe.Status, keyField))
 	case !probe.Reachable:
 		res.Warnings = append(res.Warnings, fmt.Sprintf(
-			"could not reach the %s endpoint from this host (%v) — keeping the configuration, since the endpoint may only be reachable from inside the Decepticon containers (container network / VPN). Verify it answers before the first run.",
+			"could not reach the %s endpoint from this host (%v) — keeping the configuration, since the endpoint may only be reachable from inside the Tecton containers (container network / VPN). Verify it answers before the first run.",
 			method, probe.Err))
 	case probe.Status != http.StatusOK:
 		res.Warnings = append(res.Warnings, fmt.Sprintf(

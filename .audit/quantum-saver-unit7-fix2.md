@@ -115,7 +115,7 @@ synchronously. Attestation recovery remains a separate implementation unit.
 At `503755f7` plus the failing behavioral test, this command:
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime \
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime \
   cancelled_dispatch_commit_retains_exact_resolution_authority -- --nocapture
 ```
 
@@ -190,7 +190,7 @@ head, the caller-owned handle cannot resolve because the old future moved the ac
 selection out before awaiting COMMIT:
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime \
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime \
   cancelled_attestation_commit_retains_exact_resolution_authority -- --nocapture
 
 a cancelled acknowledgement lost the attestation resolver: StaleCapability
@@ -210,13 +210,13 @@ failures all preserve the pending handle for retry. Abort fails after the ambigu
 and synchronous finish extracts the dispatch plus attested checkpoint once.
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime attestation -- --nocapture
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime attestation -- --nocapture
 test result: ok. 5 passed; 0 failed; 553 filtered out
 
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime \
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime \
   work_store::quantum_run::tests -- --nocapture
 test result: ok. 37 passed; 0 failed; 521 filtered out
 
-bash scripts/dev-rust.sh clippy -p decepticon-quantum-runtime --all-targets -- -D warnings
+bash scripts/dev-rust.sh clippy -p tecton-quantum-runtime --all-targets -- -D warnings
 Finished `dev` profile [unoptimized + debuginfo]
 ```

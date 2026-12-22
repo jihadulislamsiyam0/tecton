@@ -1,12 +1,12 @@
 use chrono::{Duration, Utc};
-use decepticon_quantum_runtime::work_store::{
+use tecton_quantum_runtime::work_store::{
     ApprovalPreview, ExecutionIntent, ExpectedTurn, PinnedSandboxImage, SandboxReconciliationState,
     ScopeDraft, StartExecution, WorkId, WorkStore, WorkStoreError,
 };
 use sqlx::{Connection, Executor, SqliteConnection, SqlitePool, sqlite::SqliteConnectOptions};
 
-const IMAGE: &str = "ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
-const NEXT_IMAGE: &str = "ghcr.io/bittersecurity/decepticon-sandbox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
+const IMAGE: &str = "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const NEXT_IMAGE: &str = "ghcr.io/bittersecurity/tecton-sandbox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb";
 
 fn image(value: &str) -> PinnedSandboxImage {
     PinnedSandboxImage::parse(value).unwrap()

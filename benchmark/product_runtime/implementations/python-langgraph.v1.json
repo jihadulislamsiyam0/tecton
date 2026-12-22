@@ -1,10 +1,10 @@
 {
-  "schema": "decepticon.product-runtime-implementation/v1",
+  "schema": "tecton.product-runtime-implementation/v1",
   "id": "python-langgraph",
   "source_commit": "97d9caf508166ade41fe53314c0047daeec2c522",
   "compose_files": ["docker-compose.yml"],
   "profiles": ["cli", "openshell"],
-  "api": {"service": "langgraph", "port": 2024, "graph_id": "decepticon"},
+  "api": {"service": "langgraph", "port": 2024, "graph_id": "tecton"},
   "execution_owner": {
     "kind": "python-langgraph",
     "expected_executable": "langgraph"
@@ -13,28 +13,28 @@
     {
       "id": "cli-start",
       "role": "agent_execution",
-      "entrypoint": "decepticon start",
+      "entrypoint": "tecton start",
       "execution_owner": "python-langgraph",
       "measured": true
     },
     {
       "id": "cli-attach",
       "role": "control_adapter",
-      "entrypoint": "decepticon attach",
+      "entrypoint": "tecton attach",
       "execution_owner": "python-langgraph",
       "measured": true
     },
     {
       "id": "service-serve",
       "role": "control_adapter",
-      "entrypoint": "decepticon serve --engagement",
+      "entrypoint": "tecton serve --engagement",
       "execution_owner": "python-langgraph",
       "measured": false
     },
     {
       "id": "mcp-stdio",
       "role": "control_adapter",
-      "entrypoint": "decepticon mcp serve",
+      "entrypoint": "tecton mcp serve",
       "execution_owner": "python-langgraph",
       "measured": false
     },
@@ -81,7 +81,7 @@
     "time-window-resumer"
   ],
   "install_set": [
-    {"kind": "launcher", "id": "decepticon", "required": true},
+    {"kind": "launcher", "id": "tecton", "required": true},
     {"kind": "configuration", "id": "docker-compose.yml", "required": true},
     {"kind": "configuration", "id": "config", "required": true},
     {"kind": "configuration", "id": "containers", "required": true},
@@ -97,14 +97,14 @@
     {"kind": "service", "id": "skillogy", "required": true},
     {"kind": "service", "id": "time-window-resumer", "required": true},
     {"kind": "image", "id": "postgres:17-alpine", "required": true, "runtime_reference": "postgres:17-alpine"},
-    {"kind": "image", "id": "decepticon-litellm", "required": true, "runtime_reference": "ghcr.io/bittersecurity/decepticon-litellm:dev"},
+    {"kind": "image", "id": "tecton-litellm", "required": true, "runtime_reference": "ghcr.io/bittersecurity/tecton-litellm:dev"},
     {"kind": "image", "id": "neo4j:5.26.28-community", "required": true, "runtime_reference": "neo4j:5.26.28-community"},
-    {"kind": "image", "id": "decepticon-sandbox", "required": true, "runtime_reference": "ghcr.io/bittersecurity/decepticon-sandbox:dev"},
-    {"kind": "image", "id": "decepticon-langgraph", "required": true, "runtime_reference": "ghcr.io/bittersecurity/decepticon-langgraph:dev"},
-    {"kind": "image", "id": "decepticon-cli", "required": true, "runtime_reference": "ghcr.io/bittersecurity/decepticon-cli:dev"},
+    {"kind": "image", "id": "tecton-sandbox", "required": true, "runtime_reference": "ghcr.io/bittersecurity/tecton-sandbox:dev"},
+    {"kind": "image", "id": "tecton-langgraph", "required": true, "runtime_reference": "ghcr.io/bittersecurity/tecton-langgraph:dev"},
+    {"kind": "image", "id": "tecton-cli", "required": true, "runtime_reference": "ghcr.io/bittersecurity/tecton-cli:dev"},
     {"kind": "image", "id": "quay.io/ai-openshell/gateway", "required": true, "runtime_reference": "quay.io/ai-openshell/gateway:0.1.12"},
-    {"kind": "image", "id": "decepticon-public-web:local", "required": true, "runtime_reference": "decepticon-public-web:local"},
-    {"kind": "image", "id": "decepticon-skillogy", "required": true, "runtime_reference": "ghcr.io/bittersecurity/decepticon-skillogy:dev"}
+    {"kind": "image", "id": "tecton-public-web:local", "required": true, "runtime_reference": "tecton-public-web:local"},
+    {"kind": "image", "id": "tecton-skillogy", "required": true, "runtime_reference": "ghcr.io/bittersecurity/tecton-skillogy:dev"}
   ],
   "excluded_owners": [
     {"id": "model-replay", "reason": "controlled external fixture"},
@@ -115,10 +115,10 @@
     {"path": "clients/launcher/cmd/start.go", "marker": "Use: \"start [thread-id]\""},
     {"path": "clients/launcher/cmd/attach.go", "marker": "Use:   \"attach <engagement-name>\""},
     {"path": "clients/launcher/cmd/serve.go", "marker": "Use:   \"serve\""},
-    {"path": "clients/launcher/cmd/mcp.go", "marker": "decepticon mcp serve"},
+    {"path": "clients/launcher/cmd/mcp.go", "marker": "tecton mcp serve"},
     {"path": "clients/launcher/internal/compose/compose.go", "marker": "RunMCPStdio"},
     {"path": "clients/cli/src/hooks/useAgent.ts", "marker": "@langchain/langgraph-sdk"},
     {"path": "docker-compose.yml", "marker": "time-window-resumer:"},
-    {"path": "docker-compose.quantum.yml", "marker": "decepticon-quantum-server"}
+    {"path": "docker-compose.quantum.yml", "marker": "tecton-quantum-server"}
   ]
 }

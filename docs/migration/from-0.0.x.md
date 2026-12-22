@@ -1,11 +1,11 @@
-# Migration: `decepticon` 0.0.x → core/framework/sdk split
+# Migration: `tecton` 0.0.x → core/framework/sdk split
 
 This guide records the completed split. Current source retains the legacy shims
 and aggregate PluginBundle; earlier removal targets were not executed at 2.0.0.
 Use canonical imports in new integrations and follow [RELEASE.md](../../RELEASE.md)
 for current compatibility policy.
 
-The Decepticon OSS package split into three coordinated wheels in the
+The Tecton OSS package split into three coordinated wheels in the
 post-0.0.x cycle. The redesign is documented in full at
 [the current extension contract](../design/extension-contract.md);
 this guide is the consumer-facing migration list.
@@ -13,20 +13,20 @@ this guide is the consumer-facing migration list.
 ## What changed
 
 ```text
-decepticon                         (was: monolithic wheel)
+tecton                         (was: monolithic wheel)
     │
-    ├── decepticon-core            NEW — contract layer (pure types,
+    ├── tecton-core            NEW — contract layer (pure types,
     │                                    protocols, registries, plugin
     │                                    contracts). Zero langchain /
     │                                    langgraph / deepagents runtime
     │                                    dependency.
     │
-    ├── decepticon                 the opinionated framework (16 agent
+    ├── tecton                 the opinionated framework (16 agent
     │                              factories, 11 middleware impls,
     │                              tools, LLM router, sandbox client).
-    │                              Depends on decepticon-core.
+    │                              Depends on tecton-core.
     │
-    └── decepticon-sdk             NEW — plugin author entrypoint.
+    └── tecton-sdk             NEW — plugin author entrypoint.
                                    Re-exports the core public API +
                                    pytest fixtures + scaffolding CLI.
 ```
@@ -36,32 +36,32 @@ Pin-and-install advice:
 | Consumer | Install | Why |
 |----------|---------|-----|
 | End-user running the stack | unchanged — Docker images bundle all three | identical UX |
-| Library consumer (commercial product, downstream framework) | `pip install decepticon` | composes agents, ships custom bundles |
-| Plugin author (community / commercial) | `pip install decepticon-sdk` | protocols + scaffolding + fixtures |
-| Type-check-only context | `pip install decepticon-core` | no framework runtime dependency |
+| Library consumer (commercial product, downstream framework) | `pip install tecton` | composes agents, ships custom bundles |
+| Plugin author (community / commercial) | `pip install tecton-sdk` | protocols + scaffolding + fixtures |
+| Type-check-only context | `pip install tecton-core` | no framework runtime dependency |
 
 ## Import-path mapping
 
 Every legacy path keeps working for one release via the Phase 1
-shim layer. `decepticon.compat.register_legacy_imports()` runs at
-import time of `decepticon` and emits a single `DeprecationWarning`
+shim layer. `tecton.compat.register_legacy_imports()` runs at
+import time of `tecton` and emits a single `DeprecationWarning`
 listing the table below so the migration list shows up in test logs.
 
-Opt out of the warning with `DECEPTICON_NO_COMPAT=1` in the environment.
+Opt out of the warning with `TECTON_NO_COMPAT=1` in the environment.
 
 | Legacy path | Canonical path |
 |-------------|----------------|
-| `decepticon.core.schemas` | `decepticon_core.types.engagement` |
-| `decepticon.llm.models` | `decepticon_core.types.llm` |
-| `decepticon.tools.research.graph` | `decepticon_core.types.kg` |
-| `decepticon.plugin_loader` | `decepticon_core.plugin_loader` |
-| `decepticon.core.config` | `decepticon_core.utils.config` |
-| `decepticon.core.logging` | `decepticon_core.utils.logging` |
-| `decepticon.agents.middleware_slots.MiddlewareSlot` | `decepticon_core.contracts.slots.MiddlewareSlot` |
-| `decepticon.agents.middleware_slots.SAFETY_CRITICAL_SLOTS` | `decepticon_core.contracts.slots.SAFETY_CRITICAL_SLOTS` |
-| `decepticon.agents.middleware_slots.SLOTS_PER_ROLE` | `decepticon_core.contracts.slots.SLOTS_PER_ROLE` |
+| `tecton.core.schemas` | `tecton_core.types.engagement` |
+| `tecton.llm.models` | `tecton_core.types.llm` |
+| `tecton.tools.research.graph` | `tecton_core.types.kg` |
+| `tecton.plugin_loader` | `tecton_core.plugin_loader` |
+| `tecton.core.config` | `tecton_core.utils.config` |
+| `tecton.core.logging` | `tecton_core.utils.logging` |
+| `tecton.agents.middleware_slots.MiddlewareSlot` | `tecton_core.contracts.slots.MiddlewareSlot` |
+| `tecton.agents.middleware_slots.SAFETY_CRITICAL_SLOTS` | `tecton_core.contracts.slots.SAFETY_CRITICAL_SLOTS` |
+| `tecton.agents.middleware_slots.SLOTS_PER_ROLE` | `tecton_core.contracts.slots.SLOTS_PER_ROLE` |
 
-The framework's `decepticon.agents.middleware_slots` module keeps the
+The framework's `tecton.agents.middleware_slots` module keeps the
 `DEFAULT_SLOT_FACTORIES` and `skills_sources_for()` exports (those
 need langchain at import time, so they stay framework-side).
 
@@ -70,13 +70,13 @@ did not occur. Migrate to canonical imports; no new removal version is promised 
 
 ## New public surface for plugin authors
 
-Plugin authors should import from `decepticon_sdk`:
+Plugin authors should import from `tecton_sdk`:
 
 ```python
 # One import covers protocols, contributions, registries, plugin
 # loader contracts, and slot definitions. Spec §6.3 — the "single
 # import line" promise of the SDK package.
-from decepticon_sdk import (
+from tecton_sdk import (
     # Runtime-checkable protocols
     BackendProtocol, MiddlewareProtocol, ToolProtocol,
     CallbackProtocol, LLMProtocol, SandboxProtocol, AgentProtocol,
@@ -96,10 +96,10 @@ from decepticon_sdk import (
 )
 ```
 
-Test fakes live under `decepticon_sdk.testing`:
+Test fakes live under `tecton_sdk.testing`:
 
 ```python
-from decepticon_sdk.testing import FakeBackend, FakeLLM, FakeSandbox
+from tecton_sdk.testing import FakeBackend, FakeLLM, FakeSandbox
 
 backend = FakeBackend({"/skills/recon/index.md": "..."})
 llm = FakeLLM(responses=["mocked output"])
@@ -118,7 +118,7 @@ are sorted by descending prefix length so the longest match wins —
 tenant-specific paths override generic defaults deterministically.
 
 ```python
-from decepticon.backends import make_agent_backend
+from tecton.backends import make_agent_backend
 
 backend = make_agent_backend(
     sandbox,
@@ -136,7 +136,7 @@ and LLM factory see them as first-class. Idempotent on identical
 parameters; multi-process workers all succeed silently.
 
 ```python
-from decepticon_sdk import RoleRegistry, MiddlewareSlot
+from tecton_sdk import RoleRegistry, MiddlewareSlot
 
 RoleRegistry.register(
     "apt",
@@ -147,7 +147,7 @@ RoleRegistry.register(
         MiddlewareSlot.MODEL_FALLBACK,
     }),
     skill_sources=("/skills/apt/",),
-    llm_role_fallback="decepticon",
+    llm_role_fallback="tecton",
 )
 ```
 
@@ -157,7 +157,7 @@ Read-only audit-log primitive. Returns a `RoleResolution` frozen
 dataclass (hashable + cacheable on run ID per spec §16.4 #1).
 
 ```python
-from decepticon_sdk import PluginRegistry
+from tecton_sdk import PluginRegistry
 
 reg = PluginRegistry.load()
 for plugin in reg.list_plugins():
@@ -176,7 +176,7 @@ their own tools / middleware safety-critical, but cannot remove
 safety on OSS names.
 
 ```python
-from decepticon_sdk import SafetyDeclaration
+from tecton_sdk import SafetyDeclaration
 
 SAFETY_FOR_MY_PLUGIN = SafetyDeclaration(
     tools=("my_dangerous_tool",),
@@ -189,7 +189,7 @@ SAFETY_FOR_MY_PLUGIN = SafetyDeclaration(
 The SDK ships a scaffolder. From any directory:
 
 ```bash
-decepticon-sdk plugin new \
+tecton-sdk plugin new \
     --kind=middleware \
     --name=my-plugin \
     --path=./my-plugin
@@ -201,12 +201,12 @@ pip install dist/*.whl
 
 Six plugin kinds are supported: `tool`, `middleware`, `agent`,
 `callback`, `skill`, `prompt`. Runnable examples per kind live under
-[`packages/decepticon-sdk/examples/`](../../packages/decepticon-sdk/examples/).
+[`packages/tecton-sdk/examples/`](../../packages/tecton-sdk/examples/).
 
 ## Retained compatibility surfaces
 
 | Surface | Current source status |
 |---------|------------------|
-| `decepticon.compat` shims (legacy import paths) | Retained, deprecated |
+| `tecton.compat` shims (legacy import paths) | Retained, deprecated |
 | `PluginBundle` aggregate shape | Retained; focused contributions are separate types |
-| `decepticon.agents.middleware_slots.MiddlewareSlot` re-export | Retained; prefer the core contract import |
+| `tecton.agents.middleware_slots.MiddlewareSlot` re-export | Retained; prefer the core contract import |

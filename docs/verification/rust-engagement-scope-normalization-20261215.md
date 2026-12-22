@@ -5,10 +5,10 @@ Quantum runtime. It turns operator target and exclusion inputs into ordered
 machine-scope patterns and reports dropped patterns. It does not write
 `plan/roe.json`, approve an engagement, change Go launcher behavior, or create
 an OpenShell sandbox. The proposed desktop flow is described in [design PR
-#1375](https://github.com/BitterSecurity/Decepticon/pull/1375).
+#1375](https://github.com/BitterSecurity/Tecton/pull/1375).
 
 The Rust test reads the existing 12-case
-`packages/decepticon-core/tests/testdata/roe-target-vectors.json` file. It
+`packages/tecton-core/tests/testdata/roe-target-vectors.json` file. It
 checks the expected in-scope, out-of-scope and dropped lists. Separate tests
 check empty and non-ASCII input and URL versus bare IPv6 deduplication.
 
@@ -21,21 +21,21 @@ policy is preserved. The functional Rust source is unchanged.
 
 | Command | Result |
 | --- | --- |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime engagement::scope --lib` | 3 passed, 0 failed. |
-| `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib -- -D warnings` | Passed. |
+| `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime engagement::scope --lib` | 3 passed, 0 failed. |
+| `bash scripts/dev-rust.sh --focused clippy -p tecton-quantum-runtime --lib -- -D warnings` | Passed. |
 | `go test ./internal/engagement` from `clients/launcher` | Passed. |
-| `uv run pytest tests/test_roe_builder.py -q` from `packages/decepticon-core` | 29 passed, 1 environment warning for an unknown `asyncio_mode` pytest option. |
+| `uv run pytest tests/test_roe_builder.py -q` from `packages/tecton-core` | 29 passed, 1 environment warning for an unknown `asyncio_mode` pytest option. |
 | `git diff --check` | Passed before commit. |
 
 ## Refreshed exact-source results
 
 | Command | Result |
 | --- | --- |
-| `bash scripts/dev-rust.sh --focused check -p decepticon-quantum-runtime` | Passed using the shared build slot. |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime engagement::scope --lib --quiet` | 3 passed, 461 filtered. |
-| `bash scripts/dev-rust.sh clippy -p decepticon-quantum-runtime --lib -- -D warnings` | Passed using the shared build slot. |
+| `bash scripts/dev-rust.sh --focused check -p tecton-quantum-runtime` | Passed using the shared build slot. |
+| `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime engagement::scope --lib --quiet` | 3 passed, 461 filtered. |
+| `bash scripts/dev-rust.sh clippy -p tecton-quantum-runtime --lib -- -D warnings` | Passed using the shared build slot. |
 | `go test -count=1 ./internal/engagement` from `clients/launcher` | Passed without the Go test cache. |
-| `uv run --locked --group dev pytest -q packages/decepticon-core/tests/test_roe_builder.py` | 29 passed. |
+| `uv run --locked --group dev pytest -q packages/tecton-core/tests/test_roe_builder.py` | 29 passed. |
 | `cargo fmt --manifest-path runtime/quantum-agent/Cargo.toml --check` and `git diff --check origin/main...HEAD` | Passed. |
 
 After the RoE fail-closed change (#1458) merged, this branch incorporated

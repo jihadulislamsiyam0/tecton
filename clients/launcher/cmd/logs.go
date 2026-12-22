@@ -5,9 +5,9 @@ import (
 	"os"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/compose"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/engagement"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/compose"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/engagement"
 	"github.com/spf13/cobra"
 )
 
@@ -25,14 +25,14 @@ cli or c2-sliver) are accepted when present in Compose configuration.
 
 Engagement mode (--engagement): replay the conversation transcript of a
 (possibly background) engagement from its LangGraph thread state — the same
-surface the MCP decepticon_transcript tool reads. Read-only; the engagement
+surface the MCP tecton_transcript tool reads. Read-only; the engagement
 does not need to be running.`,
-	Example: `  decepticon logs
-  decepticon logs litellm
-  decepticon logs cli
-  decepticon logs --engagement my-engagement
-  decepticon logs --engagement my-engagement --limit 20
-  decepticon logs --engagement 01a16679-e6af-4d09-a238-57ae6af4e79c`,
+	Example: `  tecton logs
+  tecton logs litellm
+  tecton logs cli
+  tecton logs --engagement my-engagement
+  tecton logs --engagement my-engagement --limit 20
+  tecton logs --engagement 01a16679-e6af-4d09-a238-57ae6af4e79c`,
 	Args: cobra.MaximumNArgs(1),
 	ValidArgsFunction: func(cmd *cobra.Command, args []string, toComplete string) ([]string, cobra.ShellCompDirective) {
 		if len(args) > 0 {

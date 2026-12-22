@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       target_sha:
-        description: Exact Decepticon commit to verify
+        description: Exact Tecton commit to verify
         required: true
         type: string
 
@@ -44,7 +44,7 @@ jobs:
           if ($LASTEXITCODE -ne 0 -or $actual -cne $env:TARGET_SHA) {
             throw "checkout does not match requested commit: $actual"
           }
-          Write-Host "Testing Decepticon commit $actual on Windows"
+          Write-Host "Testing Tecton commit $actual on Windows"
       - name: Install pinned Rust toolchain
         shell: pwsh
         run: |
@@ -55,17 +55,17 @@ jobs:
         working-directory: runtime/quantum-agent
         shell: pwsh
         run: |
-          cargo +1.100 test --locked -p decepticon-quantum-runtime --test work_store v3_
+          cargo +1.100 test --locked -p tecton-quantum-runtime --test work_store v3_
           if ($LASTEXITCODE -ne 0) { throw 'WorkStore migration and rollback tests failed' }
       - name: Test WorkStore and repeat concurrent initialization
         if: github.event_name == 'workflow_dispatch'
         working-directory: runtime/quantum-agent
         shell: pwsh
         run: |
-          cargo +1.100 test --locked -p decepticon-quantum-runtime --test work_store
+          cargo +1.100 test --locked -p tecton-quantum-runtime --test work_store
           if ($LASTEXITCODE -ne 0) { throw 'WorkStore test suite failed' }
           for ($attempt = 1; $attempt -le 25; $attempt++) {
-            cargo +1.100 test --locked -p decepticon-quantum-runtime --test work_store concurrent_open_serializes_initial_schema_creation -- --exact
+            cargo +1.100 test --locked -p tecton-quantum-runtime --test work_store concurrent_open_serializes_initial_schema_creation -- --exact
             if ($LASTEXITCODE -ne 0) { throw "Concurrent initialization failed on attempt $attempt" }
           }
           Write-Host 'WorkStore suite and 25 Windows initialization repeats passed'

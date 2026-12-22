@@ -1,13 +1,13 @@
 //! Native Rust CLI for auditing `SKILL.md` corpora.
 //!
-//! Parity port of `python -m decepticon.skill_audit`.
+//! Parity port of `python -m tecton.skill_audit`.
 
 use std::path::PathBuf;
 
-use decepticon_quantum_runtime::skill_audit::{AuditExitCode, format_report, scan_corpus};
+use tecton_quantum_runtime::skill_audit::{AuditExitCode, format_report, scan_corpus};
 
 const USAGE: &str = "Usage: skill_audit [--root <PATH>] [--mode warn|strict] [--json] [-h|--help]";
-const DEFAULT_ROOT: &str = "packages/decepticon/decepticon/skills";
+const DEFAULT_ROOT: &str = "packages/tecton/tecton/skills";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Mode {

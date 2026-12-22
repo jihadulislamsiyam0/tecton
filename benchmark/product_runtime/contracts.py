@@ -74,7 +74,7 @@ class ExcludedOwner(ContractModel):
 
 
 class ImplementationContract(ContractModel):
-    schema_id: Literal["decepticon.product-runtime-implementation/v1"] = Field(alias="schema")
+    schema_id: Literal["tecton.product-runtime-implementation/v1"] = Field(alias="schema")
     id: str
     source_commit: str = Field(pattern=r"^[0-9a-f]{40}$")
     compose_files: list[str]
@@ -161,7 +161,7 @@ class ExpectedWork(ContractModel):
 
 
 class ScenarioContract(ContractModel):
-    schema_id: Literal["decepticon.product-runtime-scenario/v1"] = Field(alias="schema")
+    schema_id: Literal["tecton.product-runtime-scenario/v1"] = Field(alias="schema")
     id: str
     phases: list[
         Literal[

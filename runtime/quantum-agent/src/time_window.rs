@@ -8,8 +8,8 @@ use quantum_agent_harness::agents::{Fut, HookOut, Middleware};
 use quantum_agent_harness::prelude::{Fail, NodeCtx, StateKey, messages};
 use serde_json::{Map, Value, json};
 
-const STOP_KEY: &str = "decepticon_time_window_stop";
-const PAUSE_KIND: &str = "decepticon.time_window";
+const STOP_KEY: &str = "tecton_time_window_stop";
+const PAUSE_KIND: &str = "tecton.time_window";
 
 #[derive(Clone, Debug, Default)]
 struct Windows {

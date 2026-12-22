@@ -30,7 +30,7 @@ Teamserver {
 }
 
 Operators {
-    user "decepticon" {
+    user "tecton" {
         Password = "$password"
     }
 }

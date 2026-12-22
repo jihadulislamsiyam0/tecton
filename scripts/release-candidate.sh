@@ -28,11 +28,11 @@ if [[ $operation == verify-run ]]; then
 fi
 
 assets=(checksums.txt config-checksums.txt agent-skill-checksums.txt
-  decepticon-darwin-amd64 decepticon-darwin-arm64 decepticon-linux-amd64 decepticon-linux-arm64
-  decepticon-windows-amd64.exe decepticon-windows-arm64.exe)
-images=(decepticon-litellm decepticon-langgraph decepticon-cli decepticon-skillogy
-  decepticon-sandbox decepticon-c2-sliver decepticon-rea)
-projects=(decepticon-core decepticon decepticon-sdk)
+  tecton-darwin-amd64 tecton-darwin-arm64 tecton-linux-amd64 tecton-linux-arm64
+  tecton-windows-amd64.exe tecton-windows-arm64.exe)
+images=(tecton-litellm tecton-langgraph tecton-cli tecton-skillogy
+  tecton-sandbox tecton-c2-sliver tecton-rea)
+projects=(tecton-core tecton tecton-sdk)
 package_version=${version/-rc./rc}
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT

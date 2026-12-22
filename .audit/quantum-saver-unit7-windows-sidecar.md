@@ -7,7 +7,7 @@ journal. On Windows, the main file is created with a protected private DACL befo
 SQLite creates WAL and SHM later. They inherit the same two-principal private ACL from the held
 engagement directory, so they are private but do not carry `SE_DACL_PROTECTED`.
 
-The official saver must not read an existing sidecar until Decepticon has established the same
+The official saver must not read an existing sidecar until Tecton has established the same
 owner, single-link, non-reparse and exact private-ACL guarantees as the main file. Two shapes were
 considered.
 

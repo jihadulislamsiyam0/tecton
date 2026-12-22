@@ -11,8 +11,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-PACKAGES = ("decepticon", "decepticon-core", "decepticon-sdk")
-TRANSPORT_TEST = "packages/decepticon/tests/unit/middleware/test_proxy_key_transport.py"
+PACKAGES = ("tecton", "tecton-core", "tecton-sdk")
+TRANSPORT_TEST = "packages/tecton/tests/unit/middleware/test_proxy_key_transport.py"
 
 
 def check_types(full: bool) -> int:
@@ -20,7 +20,7 @@ def check_types(full: bool) -> int:
         []
         if full
         else [
-            "packages/decepticon/decepticon/middleware/proxy_key_override.py",
+            "packages/tecton/tecton/middleware/proxy_key_override.py",
             TRANSPORT_TEST,
             "tests/ci/verify_proxy_key_transport.py",
         ]
@@ -53,21 +53,21 @@ def main() -> int:
     env = {
         **os.environ,
         "PYTHONPATH": os.pathsep.join(str(ROOT / "packages" / name) for name in PACKAGES),
-        "DECEPTICON_SKIP_BOOT": "1",
-        "DECEPTICON_PLUGINS": "__test__",
-        "DECEPTICON_VERIFY_PROXY_REKEY_HISTORICAL": "1" if args.historical else "0",
+        "TECTON_SKIP_BOOT": "1",
+        "TECTON_PLUGINS": "__test__",
+        "TECTON_VERIFY_PROXY_REKEY_HISTORICAL": "1" if args.historical else "0",
     }
     interpreter = str(ROOT / ".venv/bin/python")
     guard = subprocess.run(
         [
             interpreter,
             "-c",
-            "import pathlib,sys,decepticon,decepticon_core,decepticon_sdk; "
+            "import pathlib,sys,tecton,tecton_core,tecton_sdk; "
             f"root=pathlib.Path({str(ROOT)!r}); "
             "assert pathlib.Path(sys.prefix).resolve().is_relative_to(root), "
             "'Use an owned environment installed with uv sync --locked --dev --extra mcp'; "
             "assert all(pathlib.Path(m.__file__).resolve().is_relative_to(root) "
-            "for m in (decepticon,decepticon_core,decepticon_sdk)); "
+            "for m in (tecton,tecton_core,tecton_sdk)); "
             "print('Owned environment; all three packages import from the current task worktree')",
         ],
         env=env,
@@ -84,9 +84,9 @@ def main() -> int:
     if not args.historical:
         tests.extend(
             [
-                "packages/decepticon/tests/unit/middleware/test_proxy_key_override.py",
-                "packages/decepticon/tests/unit/middleware/test_model_override.py",
-                "packages/decepticon/tests/unit/llm",
+                "packages/tecton/tests/unit/middleware/test_proxy_key_override.py",
+                "packages/tecton/tests/unit/middleware/test_model_override.py",
+                "packages/tecton/tests/unit/llm",
             ]
         )
     with tempfile.TemporaryDirectory(prefix="proxy-key-transport-") as scratch:

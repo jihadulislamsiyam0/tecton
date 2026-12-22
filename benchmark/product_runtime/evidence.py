@@ -182,8 +182,8 @@ class EnvironmentProvenance(EvidenceModel):
 
 
 class RunManifest(EvidenceModel):
-    schema_id: Literal["decepticon.product-runtime-evidence/v1"] = Field(
-        default="decepticon.product-runtime-evidence/v1", alias="schema"
+    schema_id: Literal["tecton.product-runtime-evidence/v1"] = Field(
+        default="tecton.product-runtime-evidence/v1", alias="schema"
     )
     run_id: str = Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_-]{0,127}$")
     mode: Literal["baseline"] = "baseline"
@@ -291,7 +291,7 @@ def summarize_baseline(manifest: RunManifest) -> dict[str, Any]:
         }
     failed = [attempt.attempt_id for attempt in manifest.attempts if not attempt.eligible]
     return {
-        "schema": "decepticon.product-runtime-summary/v1",
+        "schema": "tecton.product-runtime-summary/v1",
         "run_id": manifest.run_id,
         "claim_scope": manifest.claim_scope,
         "grounding_commit": manifest.grounding_commit,

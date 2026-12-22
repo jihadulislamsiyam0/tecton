@@ -9,8 +9,8 @@ type Environment = Readonly<Record<string, string | undefined>>;
 // receive the provider env_file. Read only the local config used by Compose;
 // never log or return credential values.
 export function modelEnvironment(): Environment {
-  const path = process.env.DECEPTICON_COMPOSE_ENV_FILE
-    ?? join(process.env.DECEPTICON_HOME ?? "/decepticon-home", ".env");
+  const path = process.env.TECTON_COMPOSE_ENV_FILE
+    ?? join(process.env.TECTON_HOME ?? "/tecton-home", ".env");
   let configured: Record<string, string | undefined> = {};
   try { configured = parseEnv(readFileSync(path, "utf8")); }
   catch { /* Standalone CLI: fall back to its process environment. */ }
@@ -59,7 +59,7 @@ function isPlaceholderModelId(id: string): boolean {
 function present(value: string | undefined, name: string): boolean {
   const text = value?.trim() ?? "";
   if (isPlaceholder(text)) return false;
-  if (name.startsWith("DECEPTICON_AUTH_")) return /^(true|1|yes|on)$/i.test(text);
+  if (name.startsWith("TECTON_AUTH_")) return /^(true|1|yes|on)$/i.test(text);
   if (/(API_KEY|_TOKEN|SECRET_ACCESS_KEY)$/.test(name)) return text.length >= 24;
   return true;
 }
@@ -135,7 +135,7 @@ function dynamicModelIds(env: Environment): string[] {
     if (!model.startsWith("ollama/")) result.push(model.startsWith("ollama_chat/") ? model : `ollama_chat/${model}`);
   }
   // These are the shortcuts actually collected by litellm_dynamic_config.py.
-  // Other local endpoints need an explicit DECEPTICON_MODEL* or extra-model ID.
+  // Other local endpoints need an explicit TECTON_MODEL* or extra-model ID.
   const vllm = providerState(env, ["VLLM_API_BASE", "HOSTED_VLLM_API_BASE"], ["VLLM_MODEL", "HOSTED_VLLM_MODEL"], ["hosted_vllm/", "vllm/"]);
   const vllmModel = ["VLLM_MODEL", "HOSTED_VLLM_MODEL"].map((name) => env[name]?.trim()).find((model) => model && !isPlaceholderModel(model, ["hosted_vllm/", "vllm/"]));
   if (!vllm.blocked && vllm.base && vllmModel && !vllmModel.startsWith("vllm/")) result.push(vllmModel.startsWith("hosted_vllm/") ? vllmModel : `hosted_vllm/${vllmModel}`);
@@ -147,15 +147,15 @@ function dynamicModelIds(env: Environment): string[] {
       if (model && !isPlaceholderModel(model, ["compat/"]) && !/\s/.test(model)) result.push(model.startsWith("compat/") ? model : `compat/${model}`);
     }
   }
-  const extras = env.DECEPTICON_LITELLM_MODELS?.trim();
+  const extras = env.TECTON_LITELLM_MODELS?.trim();
   if (extras) {
     let entries: unknown = extras.split(",");
     if (extras.startsWith("[")) { try { entries = JSON.parse(extras); } catch { /* invalid setting is not a selectable route */ } }
     if (Array.isArray(entries)) for (const entry of entries) if (typeof entry === "string" && entry.includes("/") && !isPlaceholderModelId(entry.trim())) result.push(entry.trim());
   }
   for (const [name, value] of Object.entries(env)) {
-    if (name === "DECEPTICON_MODEL" || name === "DECEPTICON_MODEL_FALLBACK" ||
-      (name.startsWith("DECEPTICON_MODEL_") && !/(PROFILE|PROVIDER|TEMPERATURE|MAX_TOKENS)$/.test(name))) {
+    if (name === "TECTON_MODEL" || name === "TECTON_MODEL_FALLBACK" ||
+      (name.startsWith("TECTON_MODEL_") && !/(PROFILE|PROVIDER|TEMPERATURE|MAX_TOKENS)$/.test(name))) {
       if (value?.includes("/") && !isPlaceholderModelId(value.trim())) result.push(value.trim());
     }
   }
@@ -169,13 +169,13 @@ export function isConfiguredModel(id: string, env: Environment): boolean {
   // leftover and rejects the method. An empty token stays neutral.
   const oauth = (flag: string, tokenNames: readonly string[]) =>
     has(env, flag) && categoryState(env, tokenNames) !== "placeholder";
-  if (id.startsWith("auth/claude-")) return oauth("DECEPTICON_AUTH_CLAUDE_CODE", ["ANTHROPIC_OAUTH_TOKEN"]);
-  if (id.startsWith("auth/gpt-")) return has(env, "DECEPTICON_AUTH_CHATGPT");
+  if (id.startsWith("auth/claude-")) return oauth("TECTON_AUTH_CLAUDE_CODE", ["ANTHROPIC_OAUTH_TOKEN"]);
+  if (id.startsWith("auth/gpt-")) return has(env, "TECTON_AUTH_CHATGPT");
   for (const [prefix, flag, tokenNames] of [
-    ["gemini-sub/", "DECEPTICON_AUTH_GEMINI", ["GEMINI_ACCESS_TOKEN", "GEMINI_SESSION_COOKIES"]],
-    ["copilot/", "DECEPTICON_AUTH_COPILOT", ["COPILOT_ACCESS_TOKEN", "COPILOT_REFRESH_TOKEN"]],
-    ["grok-sub/", "DECEPTICON_AUTH_GROK", ["GROK_ACCESS_TOKEN", "GROK_SESSION_TOKEN"]],
-    ["pplx-sub/", "DECEPTICON_AUTH_PERPLEXITY", ["PERPLEXITY_ACCESS_TOKEN", "PERPLEXITY_SESSION_TOKEN"]],
+    ["gemini-sub/", "TECTON_AUTH_GEMINI", ["GEMINI_ACCESS_TOKEN", "GEMINI_SESSION_COOKIES"]],
+    ["copilot/", "TECTON_AUTH_COPILOT", ["COPILOT_ACCESS_TOKEN", "COPILOT_REFRESH_TOKEN"]],
+    ["grok-sub/", "TECTON_AUTH_GROK", ["GROK_ACCESS_TOKEN", "GROK_SESSION_TOKEN"]],
+    ["pplx-sub/", "TECTON_AUTH_PERPLEXITY", ["PERPLEXITY_ACCESS_TOKEN", "PERPLEXITY_SESSION_TOKEN"]],
   ] as const) if (id.startsWith(prefix)) return oauth(flag, tokenNames);
   if (id.startsWith("bedrock/")) return has(env, "AWS_PROFILE") || (has(env, "AWS_ACCESS_KEY_ID") && has(env, "AWS_SECRET_ACCESS_KEY"));
   // Companion fields for multi-field providers: a real key/credential

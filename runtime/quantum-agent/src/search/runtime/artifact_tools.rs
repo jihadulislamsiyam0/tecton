@@ -16,8 +16,8 @@ pub(super) const SERVER_OWNED_ACTOR: &str = "The actor is server-owned and must 
 
 fn server_actor() -> ActorContext {
     ActorContext {
-        actor: "decepticon".into(),
-        role: "decepticon".into(),
+        actor: "tecton".into(),
+        role: "tecton".into(),
         objective_id: None,
     }
 }

@@ -163,7 +163,7 @@ mod tests {
 
     #[tokio::test]
     async fn proxy_probe_child() {
-        if std::env::var_os("DECEPTICON_INVENTORY_PROXY_PROBE").is_none() {
+        if std::env::var_os("TECTON_INVENTORY_PROXY_PROBE").is_none() {
             return;
         }
         assert!(
@@ -180,7 +180,7 @@ mod tests {
         let proxy = format!("http://{}", observer.local_addr().unwrap());
         let mut child = Command::new(std::env::current_exe().unwrap())
             .args(["--exact", "model_inventory::tests::proxy_probe_child"])
-            .env("DECEPTICON_INVENTORY_PROXY_PROBE", "1")
+            .env("TECTON_INVENTORY_PROXY_PROBE", "1")
             .env("HTTP_PROXY", &proxy)
             .env("http_proxy", &proxy)
             .env("ALL_PROXY", &proxy)

@@ -26,16 +26,16 @@ impl IntakeEngine {
         }
     }
 
-    /// Resolve the configured Decepticon role without exposing the model key
+    /// Resolve the configured Tecton role without exposing the model key
     /// to the renderer or a model-callable tool.
     pub async fn from_env(store: WorkStore) -> Self {
         let configured = async {
             let env = |key: &str| std::env::var(key).ok();
             let resolved = model_route::resolve(&env, false).await?;
             let assignment = resolved
-                .assignment("decepticon")
+                .assignment("tecton")
                 .cloned()
-                .ok_or("Decepticon model route missing")?;
+                .ok_or("Tecton model route missing")?;
             let mut config = OpenAiConfig::new(resolved.base_url, "unused-template-model")
                 .api_key_file(resolved.key_file);
             config.temperature = Some(assignment.temperature);
@@ -53,7 +53,7 @@ impl IntakeEngine {
                 route,
             },
             Err(reason) => {
-                eprintln!("Decepticon intake awaits model setup: {reason}");
+                eprintln!("Tecton intake awaits model setup: {reason}");
                 Self {
                     store,
                     graph: None,
@@ -310,7 +310,7 @@ mod tests {
             .default_headers({
                 let mut headers = reqwest::header::HeaderMap::new();
                 headers.insert(
-                    "x-decepticon-work-auth",
+                    "x-tecton-work-auth",
                     data_encoding::HEXLOWER.encode(&secret).parse().unwrap(),
                 );
                 headers

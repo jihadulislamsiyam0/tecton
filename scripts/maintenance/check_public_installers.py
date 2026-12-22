@@ -9,17 +9,17 @@ import sys
 import urllib.request
 
 URLS = {
-    "shell": "https://decepticon.red/install",
-    "powershell": "https://decepticon.red/install.ps1",
+    "shell": "https://tecton.red/install",
+    "powershell": "https://tecton.red/install.ps1",
 }
-LATEST = "https://api.github.com/repos/BitterSecurity/Decepticon/releases/latest"
+LATEST = "https://api.github.com/repos/BitterSecurity/Tecton/releases/latest"
 
 
 def fetch(url):
     request = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "decepticon-installer-integrity",
+            "User-Agent": "tecton-installer-integrity",
             "Accept": "application/vnd.github+json",
         },
     )

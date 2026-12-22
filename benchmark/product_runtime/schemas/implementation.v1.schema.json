@@ -200,7 +200,7 @@
       "type": "object"
     }
   },
-  "$id": "https://decepticon.local/schemas/implementation.v1.schema.json",
+  "$id": "https://tecton.local/schemas/implementation.v1.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -257,7 +257,7 @@
       "type": "array"
     },
     "schema": {
-      "const": "decepticon.product-runtime-implementation/v1",
+      "const": "tecton.product-runtime-implementation/v1",
       "title": "Schema",
       "type": "string"
     },

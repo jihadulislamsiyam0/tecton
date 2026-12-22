@@ -111,7 +111,7 @@
       "type": "object"
     }
   },
-  "$id": "https://decepticon.local/schemas/scenario.v1.schema.json",
+  "$id": "https://tecton.local/schemas/scenario.v1.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -144,7 +144,7 @@
       "type": "boolean"
     },
     "schema": {
-      "const": "decepticon.product-runtime-scenario/v1",
+      "const": "tecton.product-runtime-scenario/v1",
       "title": "Schema",
       "type": "string"
     },

@@ -125,13 +125,13 @@ jobs:
         run: |
           set -euo pipefail
           images=(
-            decepticon-litellm
-            decepticon-langgraph
-            decepticon-sandbox
-            decepticon-cli
-            decepticon-skillogy
-            decepticon-c2-sliver
-            decepticon-rea
+            tecton-litellm
+            tecton-langgraph
+            tecton-sandbox
+            tecton-cli
+            tecton-skillogy
+            tecton-c2-sliver
+            tecton-rea
           )
           for img in "${images[@]}"; do
             src="ghcr.io/bittersecurity/${img}:${VERSION}"

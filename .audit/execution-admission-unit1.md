@@ -29,7 +29,7 @@ This unit adds WorkStore schema v6. It records one immutable `ExecutionIntent` a
 The RED command was:
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_execution_intent
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_execution_intent
 ```
 
 It exited 101 before production edits. The first diagnostic reported unresolved imports for `ExecutionIntent`, `SandboxReconciliationState`, and `StartExecution`. The remaining diagnostics reported the missing intent methods. This was the expected behavior gap.
@@ -43,14 +43,14 @@ The Distribution-grammar RED exact test exited 101 on `ghcr.io/team...bad/image@
 The v5 base test proved that the old store rejects `user_version=6` without rewriting it:
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_store future_schema_is_rejected_without_rewriting_version -- --exact
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_store future_schema_is_rejected_without_rewriting_version -- --exact
 1 passed; 0 failed
 ```
 
 The final focused regression command was:
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_execution_intent --test work_store --test work_roe
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_execution_intent --test work_store --test work_roe
 work_execution_intent: 14 passed; 0 failed
 work_store: 21 passed; 0 failed
 work_roe: 7 passed; 0 failed
@@ -59,14 +59,14 @@ work_roe: 7 passed; 0 failed
 The final candidate package gate at `09f6ce26` passed with 489 library tests, 16 intentional environment-dependent ignores, and every binary, integration, and documentation test green:
 
 ```text
-bash scripts/dev-rust.sh test -p decepticon-quantum-runtime
+bash scripts/dev-rust.sh test -p tecton-quantum-runtime
 exit 0
 ```
 
 The private production-path clock tests passed:
 
 ```text
-bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --lib work_store::execution_intent::tests
+bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --lib work_store::execution_intent::tests
 4 passed; 0 failed
 ```
 
@@ -77,14 +77,14 @@ The same exact test passed 1/1 on native Windows with Rust 1.100.1, Visual Studi
 The compile and lint commands were:
 
 ```text
-bash scripts/dev-rust.sh --focused check -p decepticon-quantum-runtime
+bash scripts/dev-rust.sh --focused check -p tecton-quantum-runtime
 exit 0
 
-bash scripts/dev-rust.sh clippy -p decepticon-quantum-runtime --all-targets -- -D warnings
+bash scripts/dev-rust.sh clippy -p tecton-quantum-runtime --all-targets -- -D warnings
 exit 0
 ```
 
-The first Linux-to-MSVC cross-check did not load the installed Visual Studio environment, so `ring` and `aws-lc-sys` stopped before compiling Decepticon. A native Windows rerun on head `bde4eb0a` corrected that test harness by loading Visual Studio 2022 Build Tools with `VsDevCmd`, proving the exact `Hostx64\\x64\\lib.exe`, and selecting installed Cargo 1.100.1. It reused `C:\\Users\\catow\\AppData\\Local\\decepticon-quantum-target` through the shared build slot with one job, incremental compilation disabled, offline dependencies, and test debug information disabled. The clean exact-source run compiled in 4 minutes 16 seconds and passed:
+The first Linux-to-MSVC cross-check did not load the installed Visual Studio environment, so `ring` and `aws-lc-sys` stopped before compiling Tecton. A native Windows rerun on head `bde4eb0a` corrected that test harness by loading Visual Studio 2022 Build Tools with `VsDevCmd`, proving the exact `Hostx64\\x64\\lib.exe`, and selecting installed Cargo 1.100.1. It reused `C:\\Users\\catow\\AppData\\Local\\tecton-quantum-target` through the shared build slot with one job, incremental compilation disabled, offline dependencies, and test debug information disabled. The clean exact-source run compiled in 4 minutes 16 seconds and passed:
 
 ```text
 work_execution_intent: 13 passed; 0 failed

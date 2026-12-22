@@ -32,7 +32,7 @@ warnings denied. Independent security correctness and no-comments reviews passed
 ## Decision
 
 Use the locked official `quantum-agent-checkpoint-sqlite 0.0.1` saver in the protected WorkStore
-`state/engagements/index.sqlite`. Decepticon owns a run-scoped proxy, a composite saver manifest,
+`state/engagements/index.sqlite`. Tecton owns a run-scoped proxy, a composite saver manifest,
 and the only transition from stored bytes to an executable checkpoint receipt. Quantum continues
 to own checkpoint serialization, parent traversal, metadata filtering, and pending-write behavior.
 
@@ -145,12 +145,12 @@ Quantum's root checkpoint namespace is the empty string, while the v8 receipt sc
 requires a non-empty bounded namespace. Do not weaken or rebuild the already-shipped v8 ownership
 tables in this unit. The manifest stores the exact raw Quantum namespace, including empty root.
 The Unit 6 receipt uses the versioned, domain-separated product key
-`qns_<lowercase_hex(SHA-256("decepticon-quantum-ns-v1\\0" || u64_be(raw_namespace_byte_len) || raw_namespace_utf8_bytes))>`.
+`qns_<lowercase_hex(SHA-256("tecton-quantum-ns-v1\\0" || u64_be(raw_namespace_byte_len) || raw_namespace_utf8_bytes))>`.
 The resulting 68-byte ASCII key is non-empty, bounded by the existing 512-byte receipt limit, and
 does not alias an unframed namespace concatenation. This is an address projection only, never a
 replacement for the raw namespace.
 The server-owned receipt map records that product key in `configurable.checkpoint_ns` and records
-the exact raw namespace plus full composite Quantum map under the reserved `decepticon` object.
+the exact raw namespace plus full composite Quantum map under the reserved `tecton` object.
 Only the manifest loader converts back to a Quantum config; Unit 8 never passes the receipt JSON
 directly to the engine. Tests must cover empty root, nested namespaces, and an attempted key/raw
 mismatch. Checkpoint IDs remain the exact non-empty Quantum IDs.
@@ -191,7 +191,7 @@ The raw official saver is private. The proxy implements `BaseCheckpointSaver` an
   while any provisional, pending, or poisoned output remains;
 - filters list results to those authorized IDs and rejects cross-thread configs;
 - rejects generic delete, copy, prune, paths, and unscoped global access; and
-- maps backend failures to typed Decepticon errors without memory, Python, or PostgreSQL fallback.
+- maps backend failures to typed Tecton errors without memory, Python, or PostgreSQL fallback.
 
 The wrapper is attempt-scoped because run metadata differs across retry/resume. The raw database
 path, saver, and receipt builder never reach clients or OpenShell. A small synchronous mutex owns
@@ -250,7 +250,7 @@ and the header and compares the current supported graph pin. The active proxy ma
 ancestors for Quantum's delta-history reads. It never asks the raw saver for `latest` and never
 promotes an orphan.
 
-The manifest digest is `SHA-256("decepticon-quantum-manifest-v1\\0" || framed_header ||
+The manifest digest is `SHA-256("tecton-quantum-manifest-v1\\0" || framed_header ||
 framed_entries)`. Every variable field is encoded as `u64_be(byte_len) || bytes`; optional fields
 start with one `0x00`/`0x01` presence byte; unsigned integers are `u64_be`; roles use fixed one-byte
 tags. Header fields are, in order: saver format, run ID, attempt ID and ordinal, thread ID, receipt
@@ -261,7 +261,7 @@ ordered first by role (`selected`, then `dependency`), then raw namespace bytes 
 bytes. Each entry frames role, raw namespace, ID, optional raw parent ID, checkpoint type, raw
 checkpoint bytes SHA-256 and byte length, raw metadata bytes SHA-256 and byte length, ordered writes
 digest, writes count and writes byte total. The writes digest uses the domain
-`"decepticon-quantum-writes-v1\\0"` followed by rows in the official saver's exact order using
+`"tecton-quantum-writes-v1\\0"` followed by rows in the official saver's exact order using
 SQLite BINARY semantics by `task_path, task_id, idx`; each row frames task path, task ID, signed
 index as `i64_be`, channel,
 type and raw value bytes. The Unit 6 receipt `metadata_sha256` must equal the addressed selected

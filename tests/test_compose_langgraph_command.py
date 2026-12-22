@@ -86,7 +86,7 @@ def _run_langgraph_shell(
         "uv": '#!/bin/sh\nexit "$INSTALL_EXIT"\n',
         "python": (
             "#!/bin/sh\n"
-            'if [ "$1" = "-m" ] && [ "$2" = "decepticon.graph_registry" ]; then\n'
+            'if [ "$1" = "-m" ] && [ "$2" = "tecton.graph_registry" ]; then\n'
             '  if [ "$REGISTRY_EXIT" != "0" ]; then exit "$REGISTRY_EXIT"; fi\n'
             '  printf "%s" "$REGISTRY_JSON"\n'
             'elif [ "$1" = "/app/scripts/render_langgraph_runtime_config.py" ]; then\n'
@@ -105,9 +105,9 @@ def _run_langgraph_shell(
     env = {
         **os.environ,
         "PATH": f"{stubs}:{os.environ['PATH']}",
-        "DECEPTICON_ENABLE_BLUE": "1" if blue_enabled else "0",
+        "TECTON_ENABLE_BLUE": "1" if blue_enabled else "0",
         "AUTOBOT_MODEL": autobot_model,
-        "DECEPTICON_BLUE_MODEL": gateway_model,
+        "TECTON_BLUE_MODEL": gateway_model,
         "LANGGRAPH_STRICT_ASYNC": "1" if strict_async else "",
         "INSTALL_EXIT": str(install_exit),
         "REGISTRY_EXIT": str(registry_exit),

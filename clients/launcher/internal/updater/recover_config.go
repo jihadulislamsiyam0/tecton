@@ -12,7 +12,7 @@ import (
 	"path/filepath"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
 )
 
 const configDownloadLimit = 4 << 20
@@ -20,7 +20,7 @@ const configDownloadLimit = 4 << 20
 // RecoverReleaseConfig restores only missing files from the installed release,
 // without following the update channel or overwriting operator configuration.
 func RecoverReleaseConfig(ctx context.Context, version string) error {
-	return recoverReleaseConfig(ctx, config.DecepticonHome(), displayVersion(version), APIBaseURL, RawBaseURL)
+	return recoverReleaseConfig(ctx, config.TectonHome(), displayVersion(version), APIBaseURL, RawBaseURL)
 }
 
 func recoverReleaseConfig(ctx context.Context, home, tag, apiBase, rawBase string) error {

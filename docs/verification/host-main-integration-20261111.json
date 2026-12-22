@@ -227,92 +227,92 @@
     },
     {
       "status": "A",
-      "path": "packages/decepticon-core/decepticon_core/contracts/host_integration.py",
+      "path": "packages/tecton-core/tecton_core/contracts/host_integration.py",
       "sha256": "5a08f38574ecb3bf7aa22b761e3a4cb4f1d3cfd5a7c2b1253c030fb251fac3d6"
     },
     {
       "status": "A",
-      "path": "packages/decepticon-core/tests/test_host_integration.py",
+      "path": "packages/tecton-core/tests/test_host_integration.py",
       "sha256": "2b80c6109516938b79aada6442f78c2348427ba19e8b6617f3ef4db960ececc9"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/agents/build.py",
+      "path": "packages/tecton/tecton/agents/build.py",
       "sha256": "442dab4abe1a65bb412a53ca44acaecc3635f539d8549f5c120dd91c347c3437"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/agents/middleware_slots.py",
+      "path": "packages/tecton/tecton/agents/middleware_slots.py",
       "sha256": "abe063f0255e2b28191224533f6ad04513014e1c46dfcdcd5c0fd0fb7c82fa48"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/desktop_dispatch.py",
+      "path": "packages/tecton/tecton/desktop_dispatch.py",
       "sha256": "a05b8e0779616c5c970e1f5f7bef58e96d728eeb09c30ec26808df9600f4bb70"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/desktop_policy.py",
+      "path": "packages/tecton/tecton/desktop_policy.py",
       "sha256": "7a1c0c0dde629693039d22863c04ec8f4ccd0fb864d2e44bf4040f4339178d18"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/desktop_tools.py",
+      "path": "packages/tecton/tecton/desktop_tools.py",
       "sha256": "711cf942b2d420f0f83dce6c5fd9637c4266348f6bdff085186536d3452e71fc"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/llm/factory.py",
+      "path": "packages/tecton/tecton/llm/factory.py",
       "sha256": "129ae424560089e12e911968d31ecc04b13e0037e4b58afe374ac7c5de2f4dd1"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/model_override.py",
+      "path": "packages/tecton/tecton/middleware/model_override.py",
       "sha256": "c6ad95f22ab639f374c03d481b198232b47c2cf96062c1fca71f00b37e3e6e12"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/middleware/run_controls.py",
+      "path": "packages/tecton/tecton/middleware/run_controls.py",
       "sha256": "98c8f230960d5afe6334bdb7563b0cd228ba093309ee1223e8d642c535d02bb1"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/decepticon/server/desktop_settings.py",
+      "path": "packages/tecton/tecton/server/desktop_settings.py",
       "sha256": "af6cf4442f9b1f4ca97db44098b262d92b9922855bb53307b3973969b983cffe"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/server/plugins_api.py",
+      "path": "packages/tecton/tecton/server/plugins_api.py",
       "sha256": "cafa0e89941c71694e5f24bf351448ca20016c64fb54b2cb240ab91f5313e7d6"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/decepticon/tools/mcp/registry.py",
+      "path": "packages/tecton/tecton/tools/mcp/registry.py",
       "sha256": "7a66c29e7e0d223145bda8a80eafc7eb88e6f38424f13dfd20d0f02394d0fc8d"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/tests/integration/desktop_settings_fixture.py",
+      "path": "packages/tecton/tests/integration/desktop_settings_fixture.py",
       "sha256": "6fed92c49c1674fb756babc8766fd3bed84cc281f28b2834f5cdbdfc8f388ada"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/tests/integration/test_desktop_settings_runtime.py",
+      "path": "packages/tecton/tests/integration/test_desktop_settings_runtime.py",
       "sha256": "481526f6c3c0f71a50d0f780c25032f99f98518f349d78df714aba575a5dcbd3"
     },
     {
       "status": "A",
-      "path": "packages/decepticon/tests/unit/agents/test_host_integration_refusal.py",
+      "path": "packages/tecton/tests/unit/agents/test_host_integration_refusal.py",
       "sha256": "d8eee71a4845adf70e99dfbd8b27a382e81a019982717295aecfe298048de520"
     },
     {
       "status": "M",
-      "path": "packages/decepticon/tests/unit/llm/test_role_model_override.py",
+      "path": "packages/tecton/tests/unit/llm/test_role_model_override.py",
       "sha256": "f3fc9d7e93062133d6df0497ac95f569f829aa991e0d49ba9628de2c03d0c527"
     },
     {
       "status": "D",
-      "path": "packages/decepticon/tests/unit/middleware/test_desktop_settings_policy.py",
+      "path": "packages/tecton/tests/unit/middleware/test_desktop_settings_policy.py",
       "sha256": "185b8d7c1a1f0bb9e7f980017be7859a41f977fcbb003f6ccc90dfdc1582f6ef"
     }
   ],
@@ -362,7 +362,7 @@
     "sourceFullReadbackSha256": "01a777007af79ceca47a4694c0697b59dceac8392bfa4bc1a4d6db55d1421451",
     "sourceBytes": 28446988,
     "manifest": {
-      "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/artifacts-3ac96732-3d40-43b6-9331-af69b93aa43e.json",
+      "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/artifacts-3ac96732-3d40-43b6-9331-af69b93aa43e.json",
       "generation": "1794395127688346",
       "bytes": 5148,
       "md5": "KtKYt71v2z7MxmQYGeYQdw==",
@@ -370,126 +370,126 @@
     },
     "artifactReceipts": [
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.image-id.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.image-id.txt",
         "generation": "1794395099820324",
         "bytes": 72,
         "md5": "dwVQcAfF4OGfXn3r1cz/cw==",
         "sha256": "b60eb74c7874d13b38d5133a5b4f4162c540f378edb112c64e6b60223574c98a"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.architecture.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.architecture.txt",
         "generation": "1794395099892699",
         "bytes": 6,
         "md5": "RrN6vABOJ2TsTN9ObAOvgA==",
         "sha256": "d54d20eadbec9c9cc5ac6e0e371abc96d64a0d724d1cf45297fab6098026a69d"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.image-id.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.image-id.txt",
         "generation": "1794395099935247",
         "bytes": 72,
         "md5": "+lXL+CNilogTbpHVFMSKww==",
         "sha256": "0b1ea876656c47cfb90f1c0380a6704743a7ace3995ce1be75af159aef2fc499"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.log",
         "generation": "1794395099963108",
         "bytes": 33717,
         "md5": "oygsvwKoN38x46KxAT4uhg==",
         "sha256": "c6e3a9a50dd1577f0cbb18e16a37ab6084c8a0c662f95803c2142b50391de698"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.log",
         "generation": "1794395100021560",
         "bytes": 30964,
         "md5": "My/mzAdQ2uYIKHibuRc/8g==",
         "sha256": "c2e823bf210da384cfa19b84a6435fb592d2705aea725e86c94b1d95d0b56b2a"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.runtime.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-amd64.runtime.log",
         "generation": "1794395100051025",
         "bytes": 97,
         "md5": "XaDvLEsi7k1sC6I5gwn7ww==",
         "sha256": "e7888190dcfac581110f8602745d4d9b1e7b38356b236e2d7617ea2cbe9c065c"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.runtime.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.runtime.log",
         "generation": "1794395100105199",
         "bytes": 63,
         "md5": "/FYlN4OIqeAvCpQjygNzpw==",
         "sha256": "17abb270ce9f9ea75dc11695ab3eaf10d31c0289f7f5e7323e1f3f7a60bff533"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.architecture.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.architecture.txt",
         "generation": "1794395100105264",
         "bytes": 6,
         "md5": "NOb+zEx7yXl1XzmUum4oYg==",
         "sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.architecture.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.architecture.txt",
         "generation": "1794395100159379",
         "bytes": 6,
         "md5": "NOb+zEx7yXl1XzmUum4oYg==",
         "sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.sarif",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.sarif",
         "generation": "1794395100159207",
         "bytes": 48703,
         "md5": "7gTVQzgGbANha7x1CGvQmw==",
         "sha256": "137b6d6e153147a08f91c83297b912b4d0e0199c91b25876d5397aed5cfff94c"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.image-id.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.image-id.txt",
         "generation": "1794395100202933",
         "bytes": 72,
         "md5": "DwFawOKJPxdZpEUAfMxKDg==",
         "sha256": "2f2579bf36c05f4f9659d4a5ab23c90bb8beea235b43eb16822035721b78bbaf"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.architecture.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.architecture.txt",
         "generation": "1794395100222195",
         "bytes": 6,
         "md5": "RrN6vABOJ2TsTN9ObAOvgA==",
         "sha256": "d54d20eadbec9c9cc5ac6e0e371abc96d64a0d724d1cf45297fab6098026a69d"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.log",
         "generation": "1794395100256805",
         "bytes": 31437,
         "md5": "5YocQdeLf8520EIlbqNvnA==",
         "sha256": "054a17d9657f0de5bf23f6bcfd3baae8b11b199c89b1d88d69453d85adef14e2"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/trivy-version.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/trivy-version.txt",
         "generation": "1794395100312313",
         "bytes": 16,
         "md5": "yRUSVMvgkHucV3oJqOfHfA==",
         "sha256": "ea3524df63e27041d6b4a85932a889aba8e3cd3cc2ee01404822111bb673e17c"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.image-id.txt",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-amd64.image-id.txt",
         "generation": "1794395100346039",
         "bytes": 72,
         "md5": "yzv5AKErdjxT7tyxWDWZYQ==",
         "sha256": "6d9210bbed78670a78219586514e488b5e8a21b7d08c0c151e1f2515883d6b9e"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.runtime.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/langgraph-arm64.runtime.log",
         "generation": "1794395100349401",
         "bytes": 212,
         "md5": "eLOoY0ITrlxQhv22gcomIg==",
         "sha256": "7ba345db9ee911ede1d292bcb2403c3503d8decc0633117357e3d7c7a505dd6c"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.runtime.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.runtime.log",
         "generation": "1794395100466936",
         "bytes": 248,
         "md5": "p2JA4u5xM+rdbIhWENYVpw==",
         "sha256": "bd9d72e03e712175a40e51b2bd98f838725989fc6f4c52ec919dee586247a322"
       },
       {
-        "uri": "gs://decepticon-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.log",
+        "uri": "gs://tecton-501702_cloudbuild/review-evidence/oss1170-main-sync/895f649ef40ab86e9efa5480b0700e283417b428/3ac96732-3d40-43b6-9331-af69b93aa43e/cli-arm64.log",
         "generation": "1794395100480549",
         "bytes": 36718,
         "md5": "1pUc7qYzJb0t8uPFi3zO2g==",
@@ -499,7 +499,7 @@
     "images": [
       {
         "name": "langgraph-amd64",
-        "image": "us-central1-docker.pkg.dev/decepticon-501702/decepticon-saas/oss-ci-review@sha256:9fd19b35a191bde27595b682c8cc65e14c3078a4d8f110df53597ee4af8632c6",
+        "image": "us-central1-docker.pkg.dev/tecton-501702/tecton-saas/oss-ci-review@sha256:9fd19b35a191bde27595b682c8cc65e14c3078a4d8f110df53597ee4af8632c6",
         "manifestDigest": "sha256:9fd19b35a191bde27595b682c8cc65e14c3078a4d8f110df53597ee4af8632c6",
         "configDigest": "sha256:ae2e225049a397e3f0a6cf0c034a1cfb37e1b05f68dcacebfd441a2b5446a857",
         "architecture": "amd64",
@@ -509,7 +509,7 @@
       },
       {
         "name": "cli-amd64",
-        "image": "us-central1-docker.pkg.dev/decepticon-501702/decepticon-saas/oss-ci-review@sha256:336da61d40beff495810852cff1c1e1258573ca4317f39bbc413a437ebe4f77d",
+        "image": "us-central1-docker.pkg.dev/tecton-501702/tecton-saas/oss-ci-review@sha256:336da61d40beff495810852cff1c1e1258573ca4317f39bbc413a437ebe4f77d",
         "manifestDigest": "sha256:336da61d40beff495810852cff1c1e1258573ca4317f39bbc413a437ebe4f77d",
         "configDigest": "sha256:2aff36ef32e5cf768d8465d5300804206c2788cfcf2eed06c01510ed2c85a0c8",
         "architecture": "amd64",
@@ -519,7 +519,7 @@
       },
       {
         "name": "cli-arm64",
-        "image": "us-central1-docker.pkg.dev/decepticon-501702/decepticon-saas/oss-ci-review@sha256:807dc47c4f64c28f3c213101b11531c403c098fce9b823db115363a867fcfd93",
+        "image": "us-central1-docker.pkg.dev/tecton-501702/tecton-saas/oss-ci-review@sha256:807dc47c4f64c28f3c213101b11531c403c098fce9b823db115363a867fcfd93",
         "manifestDigest": "sha256:807dc47c4f64c28f3c213101b11531c403c098fce9b823db115363a867fcfd93",
         "configDigest": "sha256:6dc14ff43395540ecb23d8b8b54df7ea33c42767b6df2f93c2e187506a6e283f",
         "architecture": "arm64",
@@ -529,7 +529,7 @@
       },
       {
         "name": "langgraph-arm64",
-        "image": "us-central1-docker.pkg.dev/decepticon-501702/decepticon-saas/oss-ci-review@sha256:11c2690602362ae13e0a29759ab2343e3636207a016fa3be4f032366c73782a1",
+        "image": "us-central1-docker.pkg.dev/tecton-501702/tecton-saas/oss-ci-review@sha256:11c2690602362ae13e0a29759ab2343e3636207a016fa3be4f032366c73782a1",
         "manifestDigest": "sha256:11c2690602362ae13e0a29759ab2343e3636207a016fa3be4f032366c73782a1",
         "configDigest": "sha256:4604ade4e71671013b7ddc61015bdf84dd288bab1855919ba4ad5b211140aeaf",
         "architecture": "arm64",

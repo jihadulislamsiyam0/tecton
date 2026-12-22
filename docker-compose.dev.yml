@@ -6,26 +6,26 @@
 #     contributor convenience layer — `make dev`, `make cli-dev`, the
 #     benchmark harness pick it up via the COMPOSE_DEV/COMPOSE_WATCH vars.
 #   - The OSS installer (`scripts/install.sh`) does NOT download this
-#     file, so end users running the launcher (`decepticon start`) get
-#     only the base `docker-compose.yml` from `~/.decepticon/`.
+#     file, so end users running the launcher (`tecton start`) get
+#     only the base `docker-compose.yml` from `~/.tecton/`.
 #
-# Skills ship as package data under `packages/decepticon/decepticon/skills/`
+# Skills ship as package data under `packages/tecton/tecton/skills/`
 # and are baked into the LANGGRAPH image via `COPY packages/ packages/` in
 # `containers/langgraph.Dockerfile`. On a repo dev clone (`make dev`), skill
-# edits are hot-reloaded by the `./packages/decepticon/decepticon` sync in
+# edits are hot-reloaded by the `./packages/tecton/tecton` sync in
 # `docker-compose.watch.yml` — no dedicated `./skills` bind is needed (the
 # old root `./skills/` directory no longer exists).
 #
 # Where to put YOUR overrides depends on which stack you are running:
-#   - **Launcher / OSS install** (`decepticon start`): drop a
-#     `docker-compose.override.yml` into `~/.decepticon/`.
+#   - **Launcher / OSS install** (`tecton start`): drop a
+#     `docker-compose.override.yml` into `~/.tecton/`.
 #   - **Repo dev clone** (`make dev`): add langgraph overrides below.
 #
 # See also: docs/proposals/156-compose-architecture.md.
 
 services:
   # No langgraph overrides currently needed — skills hot-reload via the
-  # ./packages/decepticon/decepticon watch sync (docker-compose.watch.yml). Kept as a merge
+  # ./packages/tecton/tecton watch sync (docker-compose.watch.yml). Kept as a merge
   # target so the COMPOSE_DEV/COMPOSE_WATCH `-f` chains stay valid and
   # future dev-only overrides have a home.
   langgraph: {}

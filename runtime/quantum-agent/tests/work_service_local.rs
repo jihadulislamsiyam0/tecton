@@ -12,7 +12,7 @@ use std::{
 };
 
 use chrono::{Duration as ChronoDuration, Utc};
-use decepticon_quantum_runtime::{
+use tecton_quantum_runtime::{
     sandbox::work_reconciliation::{ReconcileOutcome, ReconcileRetryReason},
     work_service::{
         self, ExecutionIntentView, FirstMessageView, IntakeStatusView, IntakeTurnView,
@@ -33,7 +33,7 @@ use tokio::task::JoinHandle;
 use std::os::unix::ffi::OsStringExt;
 
 const SECRET: [u8; 32] = [0x42; 32];
-const SANDBOX_IMAGE: &str = "ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const SANDBOX_IMAGE: &str = "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 
 async fn serve(home: &Path) -> (String, JoinHandle<()>) {
     let store = WorkStore::open(home).await.expect("open work store");
@@ -91,7 +91,7 @@ fn runner<F>(callback: F) -> ReconciliationRunner
 where
     F: Fn(
             WorkStore,
-            decepticon_quantum_runtime::work_store::SandboxReconciliationClaim,
+            tecton_quantum_runtime::work_store::SandboxReconciliationClaim,
         ) -> BoxFuture<'static, Result<ReconcileOutcome, WorkStoreError>>
         + Send
         + Sync
@@ -849,7 +849,7 @@ async fn concurrent_execution_admission_posts_converge_on_one_binding() {
             .unwrap()
             .unwrap()
             .state,
-        decepticon_quantum_runtime::work_store::SandboxReconciliationState::Admitted
+        tecton_quantum_runtime::work_store::SandboxReconciliationState::Admitted
     );
     server.abort();
 }
@@ -968,12 +968,12 @@ async fn local_transport_uses_the_same_execution_image_configuration() {
         work_id,
         request,
     } = approved_execution(home.path(), true).await;
-    let listener = decepticon_quantum_runtime::local_attach::LocalListener::bind(home.path())
+    let listener = tecton_quantum_runtime::local_attach::LocalListener::bind(home.path())
         .await
         .unwrap();
-    let socket = decepticon_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
+    let socket = tecton_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
     let server = tokio::spawn(async move {
-        decepticon_quantum_runtime::local_attach::serve_local(
+        tecton_quantum_runtime::local_attach::serve_local(
             listener,
             store,
             None,
@@ -1020,10 +1020,10 @@ async fn local_transport_uses_the_same_reconciliation_runtime() {
         )
         .await
         .unwrap();
-    let listener = decepticon_quantum_runtime::local_attach::LocalListener::bind(home.path())
+    let listener = tecton_quantum_runtime::local_attach::LocalListener::bind(home.path())
         .await
         .unwrap();
-    let socket = decepticon_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
+    let socket = tecton_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
     let execution = WorkExecutionRuntime::new(
         None,
         Some(runner(|_store, _claim| {
@@ -1035,7 +1035,7 @@ async fn local_transport_uses_the_same_reconciliation_runtime() {
         })),
     );
     let server = tokio::spawn(async move {
-        decepticon_quantum_runtime::local_attach::serve_local_with_execution_runtime(
+        tecton_quantum_runtime::local_attach::serve_local_with_execution_runtime(
             listener, store, None, execution,
         )
         .await
@@ -1067,7 +1067,7 @@ fn binary_rejects_nonempty_invalid_execution_image_configuration() {
     let home = tempfile::tempdir().unwrap();
     let child = Command::new(env!("CARGO_BIN_EXE_work_server"))
         .args(["--home", home.path().to_str().unwrap(), "--port", "0"])
-        .env("DECEPTICON_OPENSHELL_IMAGE", "latest")
+        .env("TECTON_OPENSHELL_IMAGE", "latest")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -1076,7 +1076,7 @@ fn binary_rejects_nonempty_invalid_execution_image_configuration() {
     let output = child.wait_with_output().unwrap();
     assert!(!output.status.success());
     assert!(output.stdout.is_empty());
-    assert!(String::from_utf8_lossy(&output.stderr).contains("DECEPTICON_OPENSHELL_IMAGE"));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("TECTON_OPENSHELL_IMAGE"));
 }
 
 #[test]
@@ -1084,7 +1084,7 @@ fn binary_rejects_nonempty_invalid_openshell_endpoint_configuration() {
     let home = tempfile::tempdir().unwrap();
     let child = Command::new(env!("CARGO_BIN_EXE_work_server"))
         .args(["--home", home.path().to_str().unwrap(), "--port", "0"])
-        .env("DECEPTICON_OPENSHELL_ENDPOINT", "http://[")
+        .env("TECTON_OPENSHELL_ENDPOINT", "http://[")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
@@ -1103,7 +1103,7 @@ fn binary_rejects_non_utf8_openshell_endpoint_configuration() {
     let child = Command::new(env!("CARGO_BIN_EXE_work_server"))
         .args(["--home", home.path().to_str().unwrap(), "--port", "0"])
         .env(
-            "DECEPTICON_OPENSHELL_ENDPOINT",
+            "TECTON_OPENSHELL_ENDPOINT",
             std::ffi::OsString::from_vec(vec![0xff]),
         )
         .stdin(Stdio::null())
@@ -1252,7 +1252,7 @@ fn client_for(secret: &[u8; 32]) -> Client {
         .default_headers({
             let mut headers = reqwest::header::HeaderMap::new();
             headers.insert(
-                "x-decepticon-work-auth",
+                "x-tecton-work-auth",
                 data_encoding::HEXLOWER.encode(secret).parse().unwrap(),
             );
             headers
@@ -1586,12 +1586,12 @@ fn binary_reports_attach_endpoint_without_opening_the_work_store() {
     assert!(output.status.success());
     let reported: serde_json::Value = serde_json::from_slice(&output.stdout).unwrap();
     #[cfg(target_os = "linux")]
-    let expected = decepticon_quantum_runtime::local_attach::linux_endpoint(home.path())
+    let expected = tecton_quantum_runtime::local_attach::linux_endpoint(home.path())
         .unwrap()
         .to_string_lossy()
         .into_owned();
     #[cfg(windows)]
-    let expected = decepticon_quantum_runtime::local_attach::windows_endpoint(home.path()).unwrap();
+    let expected = tecton_quantum_runtime::local_attach::windows_endpoint(home.path()).unwrap();
     assert_eq!(reported["endpoint"], expected);
     assert!(!home.path().join("state").exists());
 }
@@ -1701,7 +1701,7 @@ async fn local_socket_reuses_work_routes_without_bearer_token() {
         .read_line(&mut line)
         .unwrap();
     assert!(line.contains("port"));
-    let socket = decepticon_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
+    let socket = tecton_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
     let client = reqwest::Client::builder()
         .unix_socket(socket.as_path())
         .build()
@@ -1719,8 +1719,8 @@ async fn local_socket_reuses_work_routes_without_bearer_token() {
     assert_eq!(listed[0]["id"], work["id"]);
     let second = std::process::Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "local_socket_external_client_helper"])
-        .env("DECEPTICON_TEST_WORK_SOCKET", &socket)
-        .env("DECEPTICON_TEST_WORK_ID", work["id"].as_str().unwrap())
+        .env("TECTON_TEST_WORK_SOCKET", &socket)
+        .env("TECTON_TEST_WORK_ID", work["id"].as_str().unwrap())
         .output()
         .unwrap();
     assert!(
@@ -1736,10 +1736,10 @@ async fn local_socket_reuses_work_routes_without_bearer_token() {
 #[cfg(target_os = "linux")]
 #[tokio::test]
 async fn local_socket_external_client_helper() {
-    let Ok(socket) = std::env::var("DECEPTICON_TEST_WORK_SOCKET") else {
+    let Ok(socket) = std::env::var("TECTON_TEST_WORK_SOCKET") else {
         return;
     };
-    let id = std::env::var("DECEPTICON_TEST_WORK_ID").unwrap();
+    let id = std::env::var("TECTON_TEST_WORK_ID").unwrap();
     let client = reqwest::Client::builder()
         .unix_socket(socket)
         .build()
@@ -1783,7 +1783,7 @@ async fn long_home_keeps_legacy_http_and_short_attach_path() {
         .await
         .unwrap();
     assert_eq!(http.status(), StatusCode::OK);
-    let socket = decepticon_quantum_runtime::local_attach::linux_endpoint(&home).unwrap();
+    let socket = tecton_quantum_runtime::local_attach::linux_endpoint(&home).unwrap();
     assert!(socket.as_os_str().len() < 108);
     let attached = reqwest::Client::builder()
         .unix_socket(socket.as_path())
@@ -1804,7 +1804,7 @@ async fn occupied_attach_socket_does_not_block_authenticated_http() {
     use std::io::Read as _;
 
     let home = tempfile::tempdir().unwrap();
-    let socket = decepticon_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
+    let socket = tecton_quantum_runtime::local_attach::linux_endpoint(home.path()).unwrap();
     let other = std::os::unix::net::UnixListener::bind(&socket).unwrap();
     let mut child = std::process::Command::new(env!("CARGO_BIN_EXE_work_server"))
         .args(["--home", home.path().to_str().unwrap(), "--port", "0"])
@@ -1858,7 +1858,7 @@ async fn local_named_pipe_reuses_work_routes_without_bearer_token() {
         .read_line(&mut line)
         .unwrap();
     assert!(line.contains("port"));
-    let pipe = decepticon_quantum_runtime::local_attach::windows_endpoint(home.path()).unwrap();
+    let pipe = tecton_quantum_runtime::local_attach::windows_endpoint(home.path()).unwrap();
     let client = reqwest::Client::builder()
         .windows_named_pipe(pipe)
         .build()
@@ -1884,7 +1884,7 @@ async fn local_named_pipe_reuses_work_routes_without_bearer_token() {
     let rival = WorkStore::open(home.path()).await.unwrap();
     assert!(matches!(
         rival.acquire_server_lease(),
-        Err(decepticon_quantum_runtime::work_store::WorkStoreError::ServerAlreadyRunning)
+        Err(tecton_quantum_runtime::work_store::WorkStoreError::ServerAlreadyRunning)
     ));
     child.kill().unwrap();
     child.wait().unwrap();

@@ -1,6 +1,6 @@
 //! MITRE ATT&CK / ATLAS ID format validation.
 //!
-//! Parity port of `decepticon.skill_audit.mitre`.
+//! Parity port of `tecton.skill_audit.mitre`.
 
 use std::sync::LazyLock;
 

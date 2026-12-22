@@ -37,8 +37,8 @@ suite will be rerun at the next pushed head.
 A real local Ollama 0.11.10 server loaded the already installed
 `qwen2.5:0.5b` model. Its native generation endpoint answered `PONG` in
 5.72 seconds, including initial model load. With an isolated temporary HOME,
-`decepticon-cli auth doctor --no-env-file --json` exited 0, resolved only
-`ollama_local`, and confirmed that local method active. The Decepticon
+`tecton-cli auth doctor --no-env-file --json` exited 0, resolved only
+`ollama_local`, and confirmed that local method active. The Tecton
 `LLMFactory` selected `ollama_chat/qwen2.5:0.5b`; a LiteLLM library call to
 the actual Ollama endpoint using that selected route returned `PONG` in
 1.53 seconds. No operator credentials or configuration files were used. The
@@ -67,7 +67,7 @@ custom SDK behavior remains covered by the prior chain test.
 
 The placeholder predicate and model factory exclude template values from the
 resolved model chain. The endpoint and loaded-model diagnostic in
-`llm/preflight.py` is invoked by `decepticon-cli auth doctor` only. Normal
+`llm/preflight.py` is invoked by `tecton-cli auth doctor` only. Normal
 Python scan dispatch reaches the LangGraph server without invoking it, and
 Rust Quantum uses its own role-model resolver. This PR therefore does not
 establish a route-aware execution admission check for every model call. That
@@ -96,22 +96,22 @@ The port also aligns the Python, Go, TypeScript, and Rust placeholder predicates
 | `uv run --extra mcp pytest -q` on the three affected LLM unit files | 352 passed. The first run had one host-dependent failure because a real OAuth credential file was visible; the test now uses a disposable `HOME`. |
 | `go test ./internal/config ./internal/migrate ./cmd` | Passed. |
 | `go test ./...` from `clients/launcher` | Passed across launcher packages. |
-| `npm --workspace @decepticon/cli test -- src/commands/modelAvailability.test.ts` | 11 passed. |
-| `npm --workspace @decepticon/cli run typecheck` | Passed after building `@decepticon/streaming`. |
+| `npm --workspace @tecton/cli test -- src/commands/modelAvailability.test.ts` | 11 passed. |
+| `npm --workspace @tecton/cli run typecheck` | Passed after building `@tecton/streaming`. |
 | `cargo fmt --manifest-path runtime/quantum-agent/Cargo.toml --all --check` and `git diff --check` | Passed. |
 | `bash scripts/dev-rust.sh --focused test --locked --lib role_models` | Deferred before compilation, exit 75: C: 4.8 GiB free against the 5 GiB floor; WSL 755.9 GiB free against the 20 GiB floor. |
 
-In a disposable real PTY, an existing `.env` with a real LM Studio URL and `LMSTUDIO_MODEL=todo` entered the onboarding wizard instead of skipping it. Ctrl+C returned `setup cancelled: user aborted`; the `.env` SHA-256 stayed `06867b6b134e4716e33a12c1ac85cc3c9060c5229cb680ee2d12efefb440a643`. The pinned `huh/v2` keymap uses Ctrl+C for quit, so onboarding copy now names that key. The test used temporary `HOME` and `DECEPTICON_HOME` and did not alter operator settings. Two preliminary piped-terminal attempts sent Escape before the prompt and timed out; they are not counted as a cancellation result.
+In a disposable real PTY, an existing `.env` with a real LM Studio URL and `LMSTUDIO_MODEL=todo` entered the onboarding wizard instead of skipping it. Ctrl+C returned `setup cancelled: user aborted`; the `.env` SHA-256 stayed `06867b6b134e4716e33a12c1ac85cc3c9060c5229cb680ee2d12efefb440a643`. The pinned `huh/v2` keymap uses Ctrl+C for quit, so onboarding copy now names that key. The test used temporary `HOME` and `TECTON_HOME` and did not alter operator settings. Two preliminary piped-terminal attempts sent Escape before the prompt and timed out; they are not counted as a cancellation result.
 
-A broader `packages/decepticon/tests/unit/llm` collection failed before running tests because existing import-time test stubs insert a bare `httpx` module into `sys.modules`; `langgraph_sdk` later expects `httpx.HTTPStatusError`. This reproduces without the affected test selection and is outside this provider-validation change. The focused tests and isolated factory file passed. The installed `uv` also warns that it does not recognize the repository's `exclude-dependencies` setting, but it installed the locked dependencies and ran the focused tests.
+A broader `packages/tecton/tests/unit/llm` collection failed before running tests because existing import-time test stubs insert a bare `httpx` module into `sys.modules`; `langgraph_sdk` later expects `httpx.HTTPStatusError`. This reproduces without the affected test selection and is outside this provider-validation change. The focused tests and isolated factory file passed. The installed `uv` also warns that it does not recognize the repository's `exclude-dependencies` setting, but it installed the locked dependencies and ran the focused tests.
 
 Rust role-model tests and a complete application build have not run at this head because the shared build slot has not admitted compilation. The interactive smoke checked placeholder rejection and cancellation only; it did not prove successful provider setup or a live LLM response.
 
-The disposable TTY directory `/tmp/decepticon-placeholder-onboard-j1OpIz` remains after cleanup was blocked: automatic review rejected `rm -rf`, and exact-path cleanup could not remove a read-only Go module cache file. No permission change or broader deletion was attempted.
+The disposable TTY directory `/tmp/tecton-placeholder-onboard-j1OpIz` remains after cleanup was blocked: automatic review rejected `rm -rf`, and exact-path cleanup could not remove a read-only Go module cache file. No permission change or broader deletion was attempted.
 
 Review follow-up: all four languages now reject embedded `__MODEL__` and `<resource>` template markers. Before the fix, the added predicate tests failed twice in Python and once in Go. After the fix, the Python placeholder suite passed 48 tests, the Go config package passed, and a focused CLI doctor test passed. TypeScript and Rust gained matching regression cases; the TypeScript runner was not installed in this review worktree, and the Rust focused test was deferred by the shared slot at 4.2 GiB C: free. A targeted basedpyright run on `cli/auth.py` passed with zero errors after moving its lazy import outside the preflight exception block. Full `make ci-lint` passed Ruff but failed on an unrelated existing optional-subscript diagnostic in `tests/unit/mcp_server/test_start_engagement_workspace.py:125`. The parent PR branch must rerun TypeScript and hosted checks after this follow-up is applied.
 
-At the rebased PR head, the TypeScript model availability suite passed 11 tests and CLI typecheck passed. With #1496 on main, `timeout 120 uv run --extra mcp pytest -q packages/decepticon/tests/unit/llm` passed 919 tests with exit 0. The earlier LLM collection limitation is resolved. Hosted Python CI passed on the pre-rebase review-fix head; exact rebased-head checks remain pending.
+At the rebased PR head, the TypeScript model availability suite passed 11 tests and CLI typecheck passed. With #1496 on main, `timeout 120 uv run --extra mcp pytest -q packages/tecton/tests/unit/llm` passed 919 tests with exit 0. The earlier LLM collection limitation is resolved. Hosted Python CI passed on the pre-rebase review-fix head; exact rebased-head checks remain pending.
 
 ## Explicit remote-first fallback review fix
 
@@ -121,7 +121,7 @@ though OpenAI was first. The new regression test failed before the fix
 (`1 failed, 48 deselected`) and passed afterward (`1 passed, 48 deselected`).
 The fix requires a local endpoint only when it is first in the resolved chain.
 
-At the corrected head, `uv run --extra mcp pytest -q packages/decepticon/tests/unit/llm`
+At the corrected head, `uv run --extra mcp pytest -q packages/tecton/tests/unit/llm`
 passed 920 tests. A disposable-home run
 through the real `auth_inventory()` resolved
 `['openai_api', 'ollama_local']` with explicit priority and returned one warning,

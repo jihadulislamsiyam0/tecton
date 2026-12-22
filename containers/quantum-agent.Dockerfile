@@ -13,27 +13,27 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry,id=quantum-agent-cargo-r
     cargo build --locked --release \
       --manifest-path runtime/quantum-agent/Cargo.toml \
       --bin server --bin time_window_resume \
-    && install -Dm755 runtime/quantum-agent/target/release/server /out/decepticon-quantum-server \
-    && install -Dm755 runtime/quantum-agent/target/release/time_window_resume /out/decepticon-time-window-resume
+    && install -Dm755 runtime/quantum-agent/target/release/server /out/tecton-quantum-server \
+    && install -Dm755 runtime/quantum-agent/target/release/time_window_resume /out/tecton-time-window-resume
 
 FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
-RUN groupadd --gid 10001 decepticon \
-    && useradd --uid 10001 --gid decepticon --home-dir /workspace --no-create-home --shell /usr/sbin/nologin decepticon \
+RUN groupadd --gid 10001 tecton \
+    && useradd --uid 10001 --gid tecton --home-dir /workspace --no-create-home --shell /usr/sbin/nologin tecton \
     && mkdir -p /workspace \
-    && chown decepticon:decepticon /workspace
-COPY --from=builder /out/decepticon-quantum-server /usr/local/bin/decepticon-quantum-server
-COPY --from=builder /out/decepticon-time-window-resume /usr/local/bin/decepticon-time-window-resume
-COPY packages/decepticon/decepticon/skills/ /app/skills/
+    && chown tecton:tecton /workspace
+COPY --from=builder /out/tecton-quantum-server /usr/local/bin/tecton-quantum-server
+COPY --from=builder /out/tecton-time-window-resume /usr/local/bin/tecton-time-window-resume
+COPY packages/tecton/tecton/skills/ /app/skills/
 
 ENV PORT=2024
-ENV DECEPTICON_SKILLS_ROOT=/app/skills
+ENV TECTON_SKILLS_ROOT=/app/skills
 ENV HOME=/workspace
 # Mount the model key readable by UID 10001 and keep /workspace writable.
-USER decepticon
+USER tecton
 EXPOSE 2024
 HEALTHCHECK --interval=5s --timeout=3s --retries=12 \
-    CMD ["decepticon-quantum-server", "healthcheck"]
-ENTRYPOINT ["decepticon-quantum-server"]
+    CMD ["tecton-quantum-server", "healthcheck"]
+ENTRYPOINT ["tecton-quantum-server"]
 CMD ["--host", "0.0.0.0", "--port", "2024"]

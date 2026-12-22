@@ -38,7 +38,7 @@ with opener.open(req, timeout=5) as response: print(response.read().decode())
 
 def immutable_image(value):
     return (
-        re.fullmatch(r"(?:ghcr\.io/[a-z0-9_-]+/decepticon-litellm@)?sha256:[0-9a-f]{64}", value)
+        re.fullmatch(r"(?:ghcr\.io/[a-z0-9_-]+/tecton-litellm@)?sha256:[0-9a-f]{64}", value)
         is not None
     )
 
@@ -48,7 +48,7 @@ def main():
         raise SystemExit("expected a local image ID or an immutable LiteLLM registry digest")
     image = sys.argv[1]
     suffix = str(os.getpid())
-    network = f"decepticon-qualification-{suffix}"
+    network = f"tecton-qualification-{suffix}"
     fixture = f"{network}-fixture"
     proxy = f"{network}-proxy"
     config = Path("config/litellm.yaml").resolve()

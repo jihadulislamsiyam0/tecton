@@ -20,7 +20,7 @@ impl Profile {
             "eco" => Ok(Self::Eco),
             "max" => Ok(Self::Max),
             "test" => Ok(Self::Test),
-            _ => Err(format!("invalid DECEPTICON_MODEL_PROFILE: {value}")),
+            _ => Err(format!("invalid TECTON_MODEL_PROFILE: {value}")),
         }
     }
 }
@@ -297,9 +297,9 @@ impl RoleModelCatalog {
         env: &impl Fn(&str) -> Option<String>,
         routes: Option<&BTreeSet<String>>,
     ) -> Result<BTreeMap<String, RoleModelAssignment>, String> {
-        let forced = configured_model(env("DECEPTICON_FORCED_MODEL"))
-            .or_else(|| configured_model(env("DECEPTICON_DESKTOP_MODEL")))
-            .or_else(|| configured_model(env("DECEPTICON_QUANTUM_MODEL")));
+        let forced = configured_model(env("TECTON_FORCED_MODEL"))
+            .or_else(|| configured_model(env("TECTON_DESKTOP_MODEL")))
+            .or_else(|| configured_model(env("TECTON_QUANTUM_MODEL")));
         if let Some(model) = forced {
             if routes.is_some_and(|available| !available.contains(&model)) {
                 return Err(format!(
@@ -323,8 +323,8 @@ impl RoleModelCatalog {
                 .collect());
         }
         let profile =
-            Profile::parse(&env("DECEPTICON_MODEL_PROFILE").unwrap_or_else(|| "eco".into()))?;
-        let priority = match configured(env("DECEPTICON_AUTH_PRIORITY")) {
+            Profile::parse(&env("TECTON_MODEL_PROFILE").unwrap_or_else(|| "eco".into()))?;
+        let priority = match configured(env("TECTON_AUTH_PRIORITY")) {
             Some(raw) => raw
                 .split(',')
                 .map(|s| s.trim().to_ascii_lowercase())
@@ -336,7 +336,7 @@ impl RoleModelCatalog {
             .iter()
             .filter(|name| {
                 if !self.catalog.methods.contains_key(*name) {
-                    eprintln!("Ignoring unknown DECEPTICON_AUTH_PRIORITY method: {name}");
+                    eprintln!("Ignoring unknown TECTON_AUTH_PRIORITY method: {name}");
                     return false;
                 }
                 routes.is_some() || self.method_configured(name, env)
@@ -355,7 +355,7 @@ impl RoleModelCatalog {
                 .filter(|model| routes.is_none_or(|available| available.contains(model)))
                 .collect::<Vec<_>>();
             if let Some(model) = configured_model(env(&format!(
-                "DECEPTICON_MODEL_{}",
+                "TECTON_MODEL_{}",
                 role.to_ascii_uppercase()
             ))) {
                 if routes.is_some_and(|available| !available.contains(&model)) {
@@ -368,9 +368,9 @@ impl RoleModelCatalog {
             }
             let Some(primary) = chain.first().cloned() else {
                 let remedy = if routes.is_some() {
-                    "register a matching LiteLLM route, adjust DECEPTICON_AUTH_PRIORITY, or set DECEPTICON_QUANTUM_MODEL"
+                    "register a matching LiteLLM route, adjust TECTON_AUTH_PRIORITY, or set TECTON_QUANTUM_MODEL"
                 } else {
-                    "set DECEPTICON_QUANTUM_MODEL or provide credentials through DECEPTICON_AUTH_PRIORITY"
+                    "set TECTON_QUANTUM_MODEL or provide credentials through TECTON_AUTH_PRIORITY"
                 };
                 return Err(format!(
                     "no configured model for role {role} ({tier}); {remedy}"
@@ -620,13 +620,13 @@ mod tests {
         let selected = RoleModelCatalog::builtin()
             .resolve_with_routes(
                 &fixture(&[
-                    ("DECEPTICON_MODEL_PROFILE", "eco"),
-                    ("DECEPTICON_AUTH_PRIORITY", "anthropic_api,openai_api"),
+                    ("TECTON_MODEL_PROFILE", "eco"),
+                    ("TECTON_AUTH_PRIORITY", "anthropic_api,openai_api"),
                 ]),
                 &routes,
             )
             .expect("proxy aliases select roles");
-        assert_eq!(selected["decepticon"].primary, "anthropic/claude-opus-4-8");
+        assert_eq!(selected["tecton"].primary, "anthropic/claude-opus-4-8");
         assert_eq!(selected["recon"].primary, "anthropic/claude-haiku-4-5");
         assert_eq!(selected["recon"].fallbacks, ["openai/gpt-5-nano"]);
         assert!(
@@ -652,9 +652,9 @@ mod tests {
     fn forced_models_must_be_advertised_by_proxy() {
         let routes = BTreeSet::from(["local/available".to_owned()]);
         for key in [
-            "DECEPTICON_FORCED_MODEL",
-            "DECEPTICON_DESKTOP_MODEL",
-            "DECEPTICON_QUANTUM_MODEL",
+            "TECTON_FORCED_MODEL",
+            "TECTON_DESKTOP_MODEL",
+            "TECTON_QUANTUM_MODEL",
         ] {
             let unavailable_entries = [(key, "local/unavailable")];
             let unavailable = fixture(&unavailable_entries);
@@ -669,11 +669,11 @@ mod tests {
             let selected = RoleModelCatalog::builtin()
                 .resolve_with_routes(&available, &routes)
                 .expect("advertised forced route");
-            assert_eq!(selected["decepticon"].primary, "local/available");
+            assert_eq!(selected["tecton"].primary, "local/available");
             let direct = RoleModelCatalog::builtin()
                 .resolve(&unavailable)
                 .expect("direct provider may use an explicit model");
-            assert_eq!(direct["decepticon"].primary, "local/unavailable");
+            assert_eq!(direct["tecton"].primary, "local/unavailable");
         }
     }
 
@@ -691,7 +691,7 @@ mod tests {
                 })
                 .collect::<BTreeSet<_>>();
             let env = |key: &str| match key {
-                "DECEPTICON_MODEL_PROFILE" | "DECEPTICON_AUTH_PRIORITY" => {
+                "TECTON_MODEL_PROFILE" | "TECTON_AUTH_PRIORITY" => {
                     case.env.get(key).cloned()
                 }
                 _ => None,
@@ -718,27 +718,27 @@ mod tests {
     #[test]
     fn recorded_python_eco_priority_and_tier_fixture() {
         let env = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "anthropic_api,openai_api"),
+            ("TECTON_AUTH_PRIORITY", "anthropic_api,openai_api"),
             ("ANTHROPIC_API_KEY", "sk-ant-123456789012345678901234"),
             ("OPENAI_API_KEY", "sk-123456789012345678901234"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
-        assert_eq!(result["decepticon"].primary, "anthropic/claude-opus-4-8");
-        assert_eq!(result["decepticon"].fallbacks, ["openai/gpt-5.5"]);
+        assert_eq!(result["tecton"].primary, "anthropic/claude-opus-4-8");
+        assert_eq!(result["tecton"].fallbacks, ["openai/gpt-5.5"]);
         assert_eq!(result["recon"].primary, "anthropic/claude-haiku-4-5");
         assert_eq!(result["recon"].fallbacks, ["openai/gpt-5-nano"]);
         assert_eq!(result["detector"].primary, "anthropic/claude-sonnet-5");
-        assert_eq!(result["decepticon"].temperature, 0.4);
+        assert_eq!(result["tecton"].temperature, 0.4);
     }
 
     #[test]
     fn profile_and_explicit_role_override_preserve_order() {
         let env = fixture(&[
-            ("DECEPTICON_MODEL_PROFILE", "max"),
-            ("DECEPTICON_AUTH_PRIORITY", "openai_api,anthropic_api"),
+            ("TECTON_MODEL_PROFILE", "max"),
+            ("TECTON_AUTH_PRIORITY", "openai_api,anthropic_api"),
             ("ANTHROPIC_API_KEY", "sk-ant-123456789012345678901234"),
             ("OPENAI_API_KEY", "sk-123456789012345678901234"),
-            ("DECEPTICON_MODEL_RECON", "my/recon-model"),
+            ("TECTON_MODEL_RECON", "my/recon-model"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
         assert_eq!(result["recon"].primary, "my/recon-model");
@@ -752,12 +752,12 @@ mod tests {
     #[test]
     fn forced_model_has_no_unrelated_fallback() {
         let env = fixture(&[
-            ("DECEPTICON_QUANTUM_MODEL", "local/selected"),
-            ("DECEPTICON_MODEL_PROFILE", "invalid"),
+            ("TECTON_QUANTUM_MODEL", "local/selected"),
+            ("TECTON_MODEL_PROFILE", "invalid"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
-        assert_eq!(result["decepticon"].primary, "local/selected");
-        assert!(result["decepticon"].fallbacks.is_empty());
+        assert_eq!(result["tecton"].primary, "local/selected");
+        assert!(result["tecton"].fallbacks.is_empty());
     }
 
     #[test]
@@ -775,20 +775,20 @@ mod tests {
         let access = concat!("AKIA", "1234567890123456");
         let secret = "1234567890123456789012345678901234567890";
         let aws_env = [
-            ("DECEPTICON_AUTH_PRIORITY", "bedrock_api"),
+            ("TECTON_AUTH_PRIORITY", "bedrock_api"),
             ("AWS_ACCESS_KEY_ID", access),
             ("AWS_SECRET_ACCESS_KEY", secret),
         ];
         let aws = fixture(&aws_env);
         let selected = RoleModelCatalog::builtin().resolve(&aws).unwrap();
         assert_eq!(
-            selected["decepticon"].primary,
+            selected["tecton"].primary,
             "bedrock/anthropic.claude-opus-4-7"
         );
         assert!(
             RoleModelCatalog::builtin()
                 .resolve(&fixture(&[
-                    ("DECEPTICON_AUTH_PRIORITY", "bedrock_api"),
+                    ("TECTON_AUTH_PRIORITY", "bedrock_api"),
                     ("AWS_ACCESS_KEY_ID", access)
                 ]))
                 .is_err()
@@ -799,7 +799,7 @@ mod tests {
         std::fs::write(&path, r#"{"type":"service_account"}"#).unwrap();
         let path_text = path.to_string_lossy().into_owned();
         let gcp_env = [
-            ("DECEPTICON_AUTH_PRIORITY", "vertex_api"),
+            ("TECTON_AUTH_PRIORITY", "vertex_api"),
             ("GOOGLE_APPLICATION_CREDENTIALS", path_text.as_str()),
             ("VERTEXAI_PROJECT", "my-gcp-project"),
         ];
@@ -807,7 +807,7 @@ mod tests {
             .resolve(&fixture(&gcp_env))
             .unwrap();
         assert_eq!(
-            selected["decepticon"].primary,
+            selected["tecton"].primary,
             "vertex_ai/claude-opus-4-7@latest"
         );
         std::fs::write(&path, "not-json").unwrap();
@@ -825,16 +825,16 @@ mod tests {
             Some("COMPAT/Upper".into())
         );
         let env = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "openai_compat_gateway_api"),
+            ("TECTON_AUTH_PRIORITY", "openai_compat_gateway_api"),
             ("OPENAI_COMPAT_GATEWAY_API_BASE", "http://localhost:4000/v1"),
             ("OPENAI_COMPAT_GATEWAY_API_KEY", "123456789012345678901234"),
             ("OPENAI_COMPAT_GATEWAY_MODEL_HIGH", "none"),
             ("OPENAI_COMPAT_GATEWAY_MODEL", "shared/model"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&env).unwrap();
-        assert_eq!(result["decepticon"].primary, "compat/shared/model");
+        assert_eq!(result["tecton"].primary, "compat/shared/model");
         let malformed = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "openai_compat_gateway_api"),
+            ("TECTON_AUTH_PRIORITY", "openai_compat_gateway_api"),
             ("OPENAI_COMPAT_GATEWAY_API_BASE", "file:///tmp/models"),
             ("OPENAI_COMPAT_GATEWAY_API_KEY", "123456789012345678901234"),
             ("OPENAI_COMPAT_GATEWAY_MODEL", "shared/model"),
@@ -896,14 +896,14 @@ mod tests {
         // The shipped-template shape behind first-response drop-off: a
         // real local base URL next to a placeholder model.
         let template = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "lmstudio_local"),
+            ("TECTON_AUTH_PRIORITY", "lmstudio_local"),
             ("LMSTUDIO_API_BASE", "http://localhost:1234/v1"),
             ("LMSTUDIO_MODEL", "your-lmstudio-model-here"),
         ]);
         assert!(RoleModelCatalog::builtin().resolve(&template).is_err());
 
         let placeholder_base = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "lmstudio_local"),
+            ("TECTON_AUTH_PRIORITY", "lmstudio_local"),
             ("LMSTUDIO_API_BASE", "your-lmstudio-base-here"),
             ("LMSTUDIO_MODEL", "qwen2.5-coder-7b-instruct"),
         ]);
@@ -915,32 +915,32 @@ mod tests {
 
         // Base only: default model. Model only: default base.
         let base_only = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "lmstudio_local"),
+            ("TECTON_AUTH_PRIORITY", "lmstudio_local"),
             ("LMSTUDIO_API_BASE", "http://localhost:1234/v1"),
         ]);
         assert_eq!(
-            RoleModelCatalog::builtin().resolve(&base_only).unwrap()["decepticon"].primary,
+            RoleModelCatalog::builtin().resolve(&base_only).unwrap()["tecton"].primary,
             "lm_studio/qwen2.5-coder-7b-instruct"
         );
         let model_only = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "lmstudio_local"),
+            ("TECTON_AUTH_PRIORITY", "lmstudio_local"),
             ("LMSTUDIO_MODEL", "my-loaded-model"),
         ]);
         assert_eq!(
-            RoleModelCatalog::builtin().resolve(&model_only).unwrap()["decepticon"].primary,
+            RoleModelCatalog::builtin().resolve(&model_only).unwrap()["tecton"].primary,
             "lm_studio/my-loaded-model"
         );
 
         // A placeholder provider never enters the chain as a fallback.
         let mixed = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "lmstudio_local,openai_api"),
+            ("TECTON_AUTH_PRIORITY", "lmstudio_local,openai_api"),
             ("LMSTUDIO_API_BASE", "http://localhost:1234/v1"),
             ("LMSTUDIO_MODEL", "your-lmstudio-model-here"),
             ("OPENAI_API_KEY", "sk-123456789012345678901234"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&mixed).unwrap();
-        assert_eq!(result["decepticon"].primary, "openai/gpt-5.5");
-        assert!(result["decepticon"].fallbacks.is_empty());
+        assert_eq!(result["tecton"].primary, "openai/gpt-5.5");
+        assert!(result["tecton"].fallbacks.is_empty());
     }
 
     #[test]
@@ -948,38 +948,38 @@ mod tests {
         let cases: &[&[(&str, &str)]] = &[
             // Ollama: real base + placeholder model.
             &[
-                ("DECEPTICON_AUTH_PRIORITY", "ollama_local"),
+                ("TECTON_AUTH_PRIORITY", "ollama_local"),
                 ("OLLAMA_API_BASE", "http://localhost:11434"),
                 ("OLLAMA_MODEL", "__OLLAMA_MODEL__"),
             ],
             // llama.cpp: placeholder base + real model.
             &[
-                ("DECEPTICON_AUTH_PRIORITY", "llamacpp_local"),
+                ("TECTON_AUTH_PRIORITY", "llamacpp_local"),
                 ("LLAMACPP_API_BASE", "<your llamacpp base>"),
                 ("LLAMACPP_MODEL", "qwen2.5-coder-7b-instruct-q4_k_m"),
             ],
             // Ollama Cloud: real key + placeholder model.
             &[
-                ("DECEPTICON_AUTH_PRIORITY", "ollama_cloud"),
+                ("TECTON_AUTH_PRIORITY", "ollama_cloud"),
                 ("OLLAMA_CLOUD_API_KEY", "123456789012345678901234"),
                 ("OLLAMA_CLOUD_MODEL", "your-ollama-cloud-model-here"),
             ],
             // Ollama Cloud: real base + placeholder key.
             &[
-                ("DECEPTICON_AUTH_PRIORITY", "ollama_cloud"),
+                ("TECTON_AUTH_PRIORITY", "ollama_cloud"),
                 ("OLLAMA_CLOUD_API_BASE", "https://ollama.com"),
                 ("OLLAMA_CLOUD_API_KEY", "changeme-1234567890123456"),
             ],
             // Custom OpenAI: real base and key + placeholder model.
             &[
-                ("DECEPTICON_AUTH_PRIORITY", "custom_openai_api"),
+                ("TECTON_AUTH_PRIORITY", "custom_openai_api"),
                 ("CUSTOM_OPENAI_API_BASE", "http://localhost:9000/v1"),
                 ("CUSTOM_OPENAI_API_KEY", "123456789012345678901234"),
                 ("CUSTOM_OPENAI_MODEL", "your-custom-model-here"),
             ],
             // Custom OpenAI: placeholder base + real key and model.
             &[
-                ("DECEPTICON_AUTH_PRIORITY", "custom_openai_api"),
+                ("TECTON_AUTH_PRIORITY", "custom_openai_api"),
                 ("CUSTOM_OPENAI_API_BASE", "http://example.com/v1"),
                 ("CUSTOM_OPENAI_API_KEY", "123456789012345678901234"),
                 ("CUSTOM_OPENAI_MODEL", "my-model"),
@@ -996,38 +996,38 @@ mod tests {
 
         // Empty model keeps the defaults; a real model alone configures.
         let custom_default = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "custom_openai_api"),
+            ("TECTON_AUTH_PRIORITY", "custom_openai_api"),
             ("CUSTOM_OPENAI_API_BASE", "http://localhost:9000/v1"),
             ("CUSTOM_OPENAI_API_KEY", "123456789012345678901234"),
         ]);
         assert_eq!(
             RoleModelCatalog::builtin()
                 .resolve(&custom_default)
-                .unwrap()["decepticon"]
+                .unwrap()["tecton"]
                 .primary,
             "custom/gpt-4o-mini"
         );
         let ollama_model_only = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "ollama_local"),
+            ("TECTON_AUTH_PRIORITY", "ollama_local"),
             ("OLLAMA_MODEL", "qwen3-coder:30b"),
         ]);
         assert_eq!(
             RoleModelCatalog::builtin()
                 .resolve(&ollama_model_only)
-                .unwrap()["decepticon"]
+                .unwrap()["tecton"]
                 .primary,
             "ollama_chat/qwen3-coder:30b"
         );
         // Alternative key names: one real key outweighs a placeholder in
         // the other slot.
         let cloud_alt_key = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "ollama_cloud"),
+            ("TECTON_AUTH_PRIORITY", "ollama_cloud"),
             ("OLLAMA_CLOUD_API_KEY", "your-ollama-cloud-key-here"),
             ("OLLAMA_API_KEY", "123456789012345678901234"),
             ("OLLAMA_CLOUD_MODEL", "kimi-k3"),
         ]);
         assert_eq!(
-            RoleModelCatalog::builtin().resolve(&cloud_alt_key).unwrap()["decepticon"].primary,
+            RoleModelCatalog::builtin().resolve(&cloud_alt_key).unwrap()["tecton"].primary,
             "ollama_cloud/kimi-k3"
         );
     }
@@ -1048,13 +1048,13 @@ mod tests {
 
         // Forced and per-role placeholder models are ignored, not used.
         let forced = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "openai_api"),
-            ("DECEPTICON_QUANTUM_MODEL", "lm_studio/your-model-here"),
-            ("DECEPTICON_MODEL_RECON", "ollama_chat/none"),
+            ("TECTON_AUTH_PRIORITY", "openai_api"),
+            ("TECTON_QUANTUM_MODEL", "lm_studio/your-model-here"),
+            ("TECTON_MODEL_RECON", "ollama_chat/none"),
             ("OPENAI_API_KEY", "sk-123456789012345678901234"),
         ]);
         let result = RoleModelCatalog::builtin().resolve(&forced).unwrap();
-        assert_eq!(result["decepticon"].primary, "openai/gpt-5.5");
+        assert_eq!(result["tecton"].primary, "openai/gpt-5.5");
         assert_eq!(result["recon"].primary, "openai/gpt-5-nano");
     }
 
@@ -1064,7 +1064,7 @@ mod tests {
         // Azure: real key + placeholder or missing base is not configured.
         for base in [Some("your-azure-endpoint-here"), None] {
             let mut entries = vec![
-                ("DECEPTICON_AUTH_PRIORITY", "azure_api"),
+                ("TECTON_AUTH_PRIORITY", "azure_api"),
                 ("AZURE_API_KEY", key),
             ];
             if let Some(base) = base {
@@ -1078,19 +1078,19 @@ mod tests {
             );
         }
         let azure = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "azure_api"),
+            ("TECTON_AUTH_PRIORITY", "azure_api"),
             ("AZURE_API_KEY", key),
             ("AZURE_API_BASE", "https://my-resource.openai.azure.com"),
         ]);
         assert_eq!(
-            RoleModelCatalog::builtin().resolve(&azure).unwrap()["decepticon"].primary,
+            RoleModelCatalog::builtin().resolve(&azure).unwrap()["tecton"].primary,
             "azure/gpt-5.5"
         );
 
         // Cloudflare: real key + placeholder or missing base likewise.
         for base in [Some("your-cloudflare-gateway-base-here"), None] {
             let mut entries = vec![
-                ("DECEPTICON_AUTH_PRIORITY", "cloudflare_gateway_api"),
+                ("TECTON_AUTH_PRIORITY", "cloudflare_gateway_api"),
                 ("CLOUDFLARE_AI_GATEWAY_API_KEY", key),
             ];
             if let Some(base) = base {
@@ -1104,7 +1104,7 @@ mod tests {
             );
         }
         let cloudflare = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "cloudflare_gateway_api"),
+            ("TECTON_AUTH_PRIORITY", "cloudflare_gateway_api"),
             ("CLOUDFLARE_AI_GATEWAY_API_KEY", key),
             (
                 "CLOUDFLARE_AI_GATEWAY_API_BASE",
@@ -1112,7 +1112,7 @@ mod tests {
             ),
         ]);
         assert_eq!(
-            RoleModelCatalog::builtin().resolve(&cloudflare).unwrap()["decepticon"].primary,
+            RoleModelCatalog::builtin().resolve(&cloudflare).unwrap()["tecton"].primary,
             "cfgateway/anthropic/claude-opus-4-6"
         );
 
@@ -1123,7 +1123,7 @@ mod tests {
         let path_text = path.to_string_lossy().into_owned();
         for project in [Some("your-gcp-project-id-here"), None] {
             let mut entries = vec![
-                ("DECEPTICON_AUTH_PRIORITY", "vertex_api"),
+                ("TECTON_AUTH_PRIORITY", "vertex_api"),
                 ("GOOGLE_APPLICATION_CREDENTIALS", path_text.as_str()),
             ];
             if let Some(project) = project {
@@ -1141,22 +1141,22 @@ mod tests {
     #[test]
     fn oauth_placeholder_env_token_is_rejected() {
         let placeholder = fixture(&[
-            ("DECEPTICON_MODEL_PROFILE", "max"),
-            ("DECEPTICON_AUTH_PRIORITY", "google_oauth"),
-            ("DECEPTICON_AUTH_GEMINI", "true"),
+            ("TECTON_MODEL_PROFILE", "max"),
+            ("TECTON_AUTH_PRIORITY", "google_oauth"),
+            ("TECTON_AUTH_GEMINI", "true"),
             ("GEMINI_ACCESS_TOKEN", "your-gemini-access-token-here"),
             ("GEMINI_TOKENS_PATH", "/nonexistent/gemini/tokens.json"),
         ]);
         assert!(RoleModelCatalog::builtin().resolve(&placeholder).is_err());
         let real = fixture(&[
-            ("DECEPTICON_MODEL_PROFILE", "max"),
-            ("DECEPTICON_AUTH_PRIORITY", "google_oauth"),
-            ("DECEPTICON_AUTH_GEMINI", "true"),
+            ("TECTON_MODEL_PROFILE", "max"),
+            ("TECTON_AUTH_PRIORITY", "google_oauth"),
+            ("TECTON_AUTH_GEMINI", "true"),
             ("GEMINI_ACCESS_TOKEN", "123456789012345678901234"),
             ("GEMINI_TOKENS_PATH", "/nonexistent/gemini/tokens.json"),
         ]);
         assert_eq!(
-            RoleModelCatalog::builtin().resolve(&real).unwrap()["decepticon"].primary,
+            RoleModelCatalog::builtin().resolve(&real).unwrap()["tecton"].primary,
             "gemini-sub/gemini-2.5-pro"
         );
     }
@@ -1164,7 +1164,7 @@ mod tests {
     #[test]
     fn compat_placeholder_model_is_rejected() {
         let placeholder = fixture(&[
-            ("DECEPTICON_AUTH_PRIORITY", "openai_compat_gateway_api"),
+            ("TECTON_AUTH_PRIORITY", "openai_compat_gateway_api"),
             ("OPENAI_COMPAT_GATEWAY_API_BASE", "http://localhost:4000/v1"),
             ("OPENAI_COMPAT_GATEWAY_API_KEY", "123456789012345678901234"),
             ("OPENAI_COMPAT_GATEWAY_MODEL", "your-gateway-model-here"),

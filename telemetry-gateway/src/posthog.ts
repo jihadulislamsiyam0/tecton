@@ -42,7 +42,7 @@ export async function forwardToPostHog(
         ...props,
         // Envelope context, flattened onto every event for easy slicing.
         schema_version: batch.schema_version,
-        decepticon_version: batch.client.decepticon_version,
+        tecton_version: batch.client.tecton_version,
         os: batch.client.os,
         arch: batch.client.arch,
         py: batch.client.py,

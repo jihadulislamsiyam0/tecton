@@ -17,7 +17,7 @@ use super::policy::{compiled_to_proto, effective_policy_matches};
 use super::roe::{WorkspacePolicy, sandbox_binding_digest, sandbox_name};
 use super::transport::{AdmissionReader, OpenShellAdmission, OpenShellTransport};
 
-const BINDING_LABEL: &str = "decepticon-binding";
+const BINDING_LABEL: &str = "tecton-binding";
 const RPC_TIMEOUT: Duration = Duration::from_secs(30);
 const ADMISSION_TTL: Duration = Duration::from_secs(3600);
 
@@ -708,9 +708,9 @@ mod tests {
                 workspace: "default".into(),
                 labels: HashMap::from([
                     (BINDING_LABEL.into(), "full-binding".into()),
-                    ("decepticon-work-id".into(), "work-id".into()),
-                    ("decepticon-intent-id".into(), "intent-id".into()),
-                    ("decepticon-owner-nonce".into(), "owner".into()),
+                    ("tecton-work-id".into(), "work-id".into()),
+                    ("tecton-intent-id".into(), "intent-id".into()),
+                    ("tecton-owner-nonce".into(), "owner".into()),
                 ]),
                 ..Default::default()
             }),
@@ -807,9 +807,9 @@ mod tests {
         drifted.push(workspace);
         for label in [
             BINDING_LABEL,
-            "decepticon-work-id",
-            "decepticon-intent-id",
-            "decepticon-owner-nonce",
+            "tecton-work-id",
+            "tecton-intent-id",
+            "tecton-owner-nonce",
         ] {
             let mut changed = before.clone();
             changed
@@ -1104,12 +1104,12 @@ mod tests {
     async fn stock_docker_gateway_admits_loaded_nonroot_policy() {
         use openshell_sdk::ClientConfig;
 
-        let endpoint = std::env::var("DECEPTICON_OPENSHELL_LIVE_ENDPOINT")
-            .expect("DECEPTICON_OPENSHELL_LIVE_ENDPOINT");
-        let name = std::env::var("DECEPTICON_OPENSHELL_LIVE_SANDBOX")
-            .expect("DECEPTICON_OPENSHELL_LIVE_SANDBOX");
-        let binding = std::env::var("DECEPTICON_OPENSHELL_LIVE_BINDING")
-            .expect("DECEPTICON_OPENSHELL_LIVE_BINDING");
+        let endpoint = std::env::var("TECTON_OPENSHELL_LIVE_ENDPOINT")
+            .expect("TECTON_OPENSHELL_LIVE_ENDPOINT");
+        let name = std::env::var("TECTON_OPENSHELL_LIVE_SANDBOX")
+            .expect("TECTON_OPENSHELL_LIVE_SANDBOX");
+        let binding = std::env::var("TECTON_OPENSHELL_LIVE_BINDING")
+            .expect("TECTON_OPENSHELL_LIVE_BINDING");
         let client = OpenShellClient::connect(ClientConfig::new(endpoint))
             .await
             .expect("live gateway");

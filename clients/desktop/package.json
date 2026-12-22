@@ -1,5 +1,5 @@
 {
-  "name": "@decepticon/desktop",
+  "name": "@tecton/desktop",
   "version": "0.0.0",
   "private": true,
   "type": "module",

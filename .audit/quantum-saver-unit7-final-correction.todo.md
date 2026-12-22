@@ -3,7 +3,7 @@
 - [x] Reproduce it yourself on the matching surface via the driver skill.
   - Legacy test-only checkpoint attachment and Resume API are present in the product module after the verified saver path became authoritative.
   - The full package gate fails because the synthetic v6 fixture leaves v9 saver triggers that reference the deliberately dropped `quantum_runs` table.
-  - RED command: `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_execution_reconciliation v6_legacy_hex_binding_is_preserved_by_v7_upgrade -- --exact --nocapture`.
+  - RED command: `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_execution_reconciliation v6_legacy_hex_binding_is_preserved_by_v7_upgrade -- --exact --nocapture`.
   - RED result: 0 passed, 1 failed. SQLite reported `error in trigger quantum_saver_writes_no_insert: no such table: main.quantum_runs`.
 - [x] Binary-search the cause.
   - The legacy API has no non-test caller. Tests were not migrated when the verified saver boundary landed.

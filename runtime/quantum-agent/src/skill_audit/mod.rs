@@ -1,4 +1,4 @@
-//! Native Rust port of `decepticon.skill_audit` and `decepticon.capabilities.contracts`.
+//! Native Rust port of `tecton.skill_audit` and `tecton.capabilities.contracts`.
 //!
 //! Validates `SKILL.md` YAML frontmatter, canonical subdomains, MITRE ATT&CK /
 //! ATLAS IDs, offensive skill attribution, duplicate skill names, and optional
@@ -31,7 +31,7 @@ pub use mitre::{MitreMatrix, classify_mitre_id, coerce_mitre_list};
 pub use path_kind::is_offensive_path;
 pub use rules::{RuleId, Violation, validate_skill_file};
 
-/// Process exit codes matching `python -m decepticon.skill_audit`.
+/// Process exit codes matching `python -m tecton.skill_audit`.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 #[repr(u8)]
 pub enum AuditExitCode {
@@ -159,7 +159,7 @@ fn extract_frontmatter_name(text: &str) -> Option<String> {
     None
 }
 
-/// Format a human-readable report matching `python -m decepticon.skill_audit`.
+/// Format a human-readable report matching `python -m tecton.skill_audit`.
 pub fn format_report(report: &CorpusReport) -> String {
     let mut lines: Vec<String> = report
         .violations

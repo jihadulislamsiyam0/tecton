@@ -37,7 +37,7 @@ The full `containers/sandbox.Dockerfile` built through the shared slot in
 1,315,411,757 bytes, created at `2026-12-21T11:02:34+09:00`. Peak host build
 command RSS was 60,912 KiB. The Docker build itself ran the installed scanner
 help command; a separate container invocation returned the expected
-`decepticon-sandbox-scanner [OPTIONS] <ROOT>` interface.
+`tecton-sandbox-scanner [OPTIONS] <ROOT>` interface.
 
 ## Native OpenShell boundary
 
@@ -68,11 +68,11 @@ turn under the protected engagement scope.
 ## Actual server inventory
 
 The current `server` binary started against the healthy OpenShell gateway with
-`DECEPTICON_PLUGINS=standard,plugins`. `GET /ok` returned 200,
-`/_decepticon/bundles` reported 21 enabled standard graphs and six enabled
+`TECTON_PLUGINS=standard,plugins`. `GET /ok` returned 200,
+`/_tecton/bundles` reported 21 enabled standard graphs and six enabled
 plugin graphs, and `/assistants/search` with `limit=100` returned 28 graphs:
 those 27 graphs plus the engagement-intake graph. The same binary then started
-without OpenShell using `DECEPTICON_PLUGINS=standard`; it reported standard
+without OpenShell using `TECTON_PLUGINS=standard`; it reported standard
 enabled, plugins disabled, 22 assistants including intake, and no plugin graph
 IDs. Both processes drained and stopped cleanly.
 

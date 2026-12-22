@@ -1,6 +1,6 @@
 //! Path-based inference of whether a `SKILL.md` describes an offensive skill.
 //!
-//! Parity port of `decepticon.skill_audit.path_kind`: anything under
+//! Parity port of `tecton.skill_audit.path_kind`: anything under
 //! `/skills/<source>/reporting/` or `/skills/<source>/analyst/` is non-offensive;
 //! everything else is offensive.
 

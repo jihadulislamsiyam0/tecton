@@ -8,7 +8,7 @@ import sys
 from typing import Any
 from urllib.parse import quote
 
-REPO = "BitterSecurity/Decepticon"
+REPO = "BitterSecurity/Tecton"
 API = f"repos/{REPO}"
 WEB = f"https://github.com/{REPO}"
 Row = dict[str, Any]

@@ -21,16 +21,16 @@ func TestBindRuntimeEngagementDeclaresTheNameForEverySurface(t *testing.T) {
 		{name: "attach", serve: true},
 		{name: "serve for a host client", serve: true},
 		{name: "serve for Desktop with a model runtime", serve: true, desktop: map[string]string{
-			"DECEPTICON_DESKTOP_PROVIDER": "openai",
-			"DECEPTICON_DESKTOP_MODEL":    "openai/gpt-5",
-			"DECEPTICON_DESKTOP_API_KEY":  strings.Repeat("k", 24),
+			"TECTON_DESKTOP_PROVIDER": "openai",
+			"TECTON_DESKTOP_MODEL":    "openai/gpt-5",
+			"TECTON_DESKTOP_API_KEY":  strings.Repeat("k", 24),
 		}},
 	}
 	for _, surface := range surfaces {
 		t.Run(surface.name, func(t *testing.T) {
 			for _, key := range []string{
-				"DECEPTICON_DESKTOP_PROVIDER", "DECEPTICON_DESKTOP_MODEL",
-				"DECEPTICON_DESKTOP_API_KEY", "DECEPTICON_DESKTOP_AUTH_FILE",
+				"TECTON_DESKTOP_PROVIDER", "TECTON_DESKTOP_MODEL",
+				"TECTON_DESKTOP_API_KEY", "TECTON_DESKTOP_AUTH_FILE",
 			} {
 				t.Setenv(key, surface.desktop[key])
 			}

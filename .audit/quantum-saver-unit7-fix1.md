@@ -78,5 +78,5 @@ Exact pre-fix head `19460193` plus the regression tests produced these intended 
 - `resume_dispatch_postcommit_failure_returns_dispatch_authority`: the error type was bare
   `QuantumRunError`, while the stored attempt remained `running` and its dispatch authority was lost.
 
-Each command ran through `scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime` and
+Each command ran through `scripts/dev-rust.sh --focused test -p tecton-quantum-runtime` and
 failed at its behavioral assertion after successful compilation.

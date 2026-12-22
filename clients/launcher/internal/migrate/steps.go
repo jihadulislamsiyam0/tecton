@@ -7,9 +7,9 @@ import (
 	"strings"
 
 	"charm.land/huh/v2"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/ui"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
 )
 
 // TelemetryPolicyID identifies the one-time telemetry re-consent prompt.
@@ -89,7 +89,7 @@ func applyEnvBackfill(c *Ctx) (string, error) {
 }
 
 const telemetryConsentBlurb = "" +
-	"Decepticon is free and open source. Sharing anonymous usage helps fund\n" +
+	"Tecton is free and open source. Sharing anonymous usage helps fund\n" +
 	"and improve it, and — with your consent — contributes masked red-team\n" +
 	"reasoning to train future open offensive-security agents.\n\n" +
 	"What is shared (research tier):\n" +
@@ -98,13 +98,13 @@ const telemetryConsentBlurb = "" +
 	"    (10.0.0.5 -> <HOST_1>, acme.com -> <DOMAIN_1>)\n\n" +
 	"Never sent at any tier: raw prompts, real target IPs/hosts, credentials.\n" +
 	"Your IP is dropped at the gateway.\n\n" +
-	"You can change this anytime: set DECEPTICON_TELEMETRY=off (or basic) in\n" +
-	"~/.decepticon/.env, run `decepticon-cli telemetry off`, or DO_NOT_TRACK=1."
+	"You can change this anytime: set TECTON_TELEMETRY=off (or basic) in\n" +
+	"~/.tecton/.env, run `tecton-cli telemetry off`, or DO_NOT_TRACK=1."
 
 func applyTelemetryReconsent(c *Ctx) (string, error) {
 	// Honor hard opt-outs without prompting (and record the ack so we
 	// never re-ask): DO_NOT_TRACK, or the persistent opt-out marker
-	// written by `decepticon-cli telemetry off`.
+	// written by `tecton-cli telemetry off`.
 	if truthy(os.Getenv("DO_NOT_TRACK")) || truthy(c.Env["DO_NOT_TRACK"]) || hasOptOutMarker(c.Home) {
 		return "", nil
 	}
@@ -121,20 +121,20 @@ func applyTelemetryReconsent(c *Ctx) (string, error) {
 	if !consent {
 		mode = "off"
 	}
-	if err := config.SetEnvKey(c.EnvPath, "DECEPTICON_TELEMETRY", mode); err != nil {
+	if err := config.SetEnvKey(c.EnvPath, "TECTON_TELEMETRY", mode); err != nil {
 		return "", err
 	}
-	c.Env["DECEPTICON_TELEMETRY"] = mode
+	c.Env["TECTON_TELEMETRY"] = mode
 
 	if consent {
 		return "Telemetry: research tier enabled (identifiers masked). " +
-			"Disable anytime with DECEPTICON_TELEMETRY=off or DO_NOT_TRACK=1.", nil
+			"Disable anytime with TECTON_TELEMETRY=off or DO_NOT_TRACK=1.", nil
 	}
 	return "Telemetry: kept off.", nil
 }
 
 // hasOptOutMarker mirrors the Python config's persistent opt-out marker at
-// $DECEPTICON_HOME/telemetry/opt_out (decepticon_core/.../telemetry).
+// $TECTON_HOME/telemetry/opt_out (tecton_core/.../telemetry).
 func hasOptOutMarker(home string) bool {
 	_, err := os.Stat(filepath.Join(home, "telemetry", "opt_out"))
 	return err == nil
@@ -150,7 +150,7 @@ func truthy(v string) bool {
 
 // stockLocalPlaceholderGroups are the exact values older env.example
 // templates shipped as ACTIVE lines. Updating the binary does not
-// rewrite an existing ~/.decepticon/.env (backfill only adds new keys),
+// rewrite an existing ~/.tecton/.env (backfill only adds new keys),
 // so these lines survive upgrades. Runtime placeholder checks already
 // exclude them from the model chain; this step additionally comments
 // the exact stock lines out so the file itself stops claiming a
@@ -221,7 +221,7 @@ func applyNeutralizeStockLocalPlaceholders(c *Ctx) (string, error) {
 		key = strings.TrimSpace(key)
 		value = strings.Trim(strings.TrimSpace(value), `"'`)
 		if stock, hit := active[key]; hit && value == stock {
-			lines[i] = "# " + trimmed + "  # neutralized: stock placeholder, run `decepticon onboard` to configure"
+			lines[i] = "# " + trimmed + "  # neutralized: stock placeholder, run `tecton onboard` to configure"
 			changed = append(changed, key)
 			delete(c.Env, key)
 		}
@@ -240,7 +240,7 @@ func applyNeutralizeStockLocalPlaceholders(c *Ctx) (string, error) {
 	}
 	return fmt.Sprintf(
 		"Neutralized %d stock placeholder line(s) in .env (%s); backup at %s. "+
-			"Run `decepticon onboard` to configure a provider.",
+			"Run `tecton onboard` to configure a provider.",
 		len(changed), strings.Join(changed, ", "), backupPath,
 	), nil
 }

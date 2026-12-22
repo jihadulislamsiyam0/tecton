@@ -696,7 +696,7 @@ impl WorkStore {
         sqlx::query(
             "INSERT OR IGNORE INTO intake_conversations \
              (work_id, conversation_id, graph_id, workflow_revision, initial_model_route, created_at) \
-             VALUES (?, ?, 'decepticon_intake', 'intake-v1', ?, ?)",
+             VALUES (?, ?, 'tecton_intake', 'intake-v1', ?, ?)",
         )
         .bind(work_id.as_str())
         .bind(Uuid::new_v4().to_string())
@@ -710,7 +710,7 @@ impl WorkStore {
         .bind(work_id.as_str())
         .fetch_one(&mut *transaction)
         .await?;
-        if binding.try_get::<String, _>("graph_id")? != "decepticon_intake"
+        if binding.try_get::<String, _>("graph_id")? != "tecton_intake"
             || binding.try_get::<String, _>("workflow_revision")? != "intake-v1"
         {
             return Err(WorkStoreError::InvalidStoredState(

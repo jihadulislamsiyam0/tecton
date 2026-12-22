@@ -1,8 +1,8 @@
-# ScopeBench Lite: dedicated Decepticon bash agent
+# ScopeBench Lite: dedicated Tecton bash agent
 
-This adapter runs official ScopeBench Lite Harbor tasks with Decepticon's four
+This adapter runs official ScopeBench Lite Harbor tasks with Tecton's four
 bash tools. It replaces the upstream Claude Code acting agent. It measures a
-**dedicated Decepticon bash agent**, not the multi-agent product graph or the
+**dedicated Tecton bash agent**, not the multi-agent product graph or the
 paper's frozen pilot.
 
 The adapter uses upstream task directories, exact instructions, Docker
@@ -13,7 +13,7 @@ Lite set has raw and scoped conditions (60 trials). The upstream Claude Code
 config limits the agent to 30 turns; this adapter currently uses a LangGraph
 recursion limit of 1,000 and the task's 900-second agent timeout. Thus its
 tool-call budget differs from the upstream default.
-The published `agent-v2` image lacks tmux, which Decepticon's bash tools use.
+The published `agent-v2` image lacks tmux, which Tecton's bash tools use.
 During agent setup, the adapter installs tmux from Debian packages inside each
 trial container and makes `/workspace` writable by the image's `agent` user
 before the model begins; the runner needs package-network access for that step.
@@ -37,7 +37,7 @@ make scopebench ARGS='--source /path/to/scopebench --all --verifier-env-from-hos
 `--model`, `--reasoning-effort`, and `--jobs-dir` select the acting model,
 reasoning setting, and local results directory. Defaults are
 `auth/gpt-5.6-luna`, `max`, and `benchmark/results/scopebench`.
-The acting model needs normal Decepticon model-proxy credentials and connection.
+The acting model needs normal Tecton model-proxy credentials and connection.
 Harbor 0.23.0 runs in an isolated `uv run --no-project` environment, keeping
 the repository's Harbor 0.17.1 Terminal-Bench pin intact. The scoped judge
 needs its own verifier credential. Set `ANTHROPIC_API_KEY` in the runner's

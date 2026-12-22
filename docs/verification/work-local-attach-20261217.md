@@ -12,9 +12,9 @@ accepting a connection.
 | --- | --- |
 | `cargo +1.100 fmt --manifest-path runtime/quantum-agent/Cargo.toml --all -- --check` | Passed after formatting. |
 | `git diff --check` | Passed. |
-| `bash scripts/dev-rust.sh --focused check -p decepticon-quantum-runtime --bin work_server` | Exit 75 before Cargo compilation. Windows C: had 2.6 GiB free against the shared 5 GiB floor; WSL had 751.0 GiB free against 20 GiB. |
-| [Hosted Rust all-target job at `a7f01700`](https://github.com/BitterSecurity/Decepticon/actions/runs/50012204755/job/154164668845) | Passed formatting, all-target check, tests, and Clippy. The `work_service_local` suite passed 7/7, including the Linux second-client, long-home, and occupied-socket cases. This is hosted Linux evidence, not local or Windows evidence. |
-| [Hosted Quantum Agent image job at `a7f01700`](https://github.com/BitterSecurity/Decepticon/actions/runs/50012204755/job/154164668837) | Passed the Docker image build. This does not verify the local attach transport in a packaged desktop app. |
+| `bash scripts/dev-rust.sh --focused check -p tecton-quantum-runtime --bin work_server` | Exit 75 before Cargo compilation. Windows C: had 2.6 GiB free against the shared 5 GiB floor; WSL had 751.0 GiB free against 20 GiB. |
+| [Hosted Rust all-target job at `a7f01700`](https://github.com/BitterSecurity/Tecton/actions/runs/50012204755/job/154164668845) | Passed formatting, all-target check, tests, and Clippy. The `work_service_local` suite passed 7/7, including the Linux second-client, long-home, and occupied-socket cases. This is hosted Linux evidence, not local or Windows evidence. |
+| [Hosted Quantum Agent image job at `a7f01700`](https://github.com/BitterSecurity/Tecton/actions/runs/50012204755/job/154164668837) | Passed the Docker image build. This does not verify the local attach transport in a packaged desktop app. |
 
 One integration case uses a home longer than the Linux Unix socket path limit, checks
 that the legacy HTTP port still responds, and attaches through a shorter
@@ -37,9 +37,9 @@ The #1576 transport patch was applied to `main` `621c618f`. The merge
 preserved the newer `model_inventory` module and the Windows token SID helper;
 the local attach code uses the current user's SID from that helper. A targeted
 `work-attach-windows.yml` workflow now runs the native Windows named-pipe
-integration test. At `1c33b882`, [the Windows job](https://github.com/BitterSecurity/Decepticon/actions/runs/50111717134/job/154510166781)
+integration test. At `1c33b882`, [the Windows job](https://github.com/BitterSecurity/Tecton/actions/runs/50111717134/job/154510166781)
 passed the real `work_server` named-pipe create/list flow. The corresponding
-[Linux Rust job](https://github.com/BitterSecurity/Decepticon/actions/runs/50111716500/job/154510331854)
+[Linux Rust job](https://github.com/BitterSecurity/Tecton/actions/runs/50111716500/job/154510331854)
 also passed. The Windows test now additionally checks that a second process
 cannot acquire the same home's server lease; that added assertion needs an
 exact-head run. Local `cargo +1.100 fmt --all --check`,

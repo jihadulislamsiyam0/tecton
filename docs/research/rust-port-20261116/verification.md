@@ -17,18 +17,18 @@ Installed the repository's frozen dependency set in the isolated worktree:
 ```bash
 uv sync --frozen --extra mcp --extra neo4j --extra openshell
 uv run --frozen pytest -q \
-  packages/decepticon-core/tests \
-  packages/decepticon-sdk/tests \
-  packages/decepticon/tests/unit/middleware \
-  packages/decepticon/tests/unit/backends \
-  packages/decepticon/tests/unit/sandbox_kernel \
-  packages/decepticon/tests/unit/sandbox_server \
-  packages/decepticon/tests/unit/workflows \
-  packages/decepticon/tests/unit/runtime \
-  packages/decepticon/tests/unit/contracts \
-  packages/decepticon/tests/unit/agents \
-  packages/decepticon/tests/unit/llm \
-  packages/decepticon/tests/unit/mcp_server \
+  packages/tecton-core/tests \
+  packages/tecton-sdk/tests \
+  packages/tecton/tests/unit/middleware \
+  packages/tecton/tests/unit/backends \
+  packages/tecton/tests/unit/sandbox_kernel \
+  packages/tecton/tests/unit/sandbox_server \
+  packages/tecton/tests/unit/workflows \
+  packages/tecton/tests/unit/runtime \
+  packages/tecton/tests/unit/contracts \
+  packages/tecton/tests/unit/agents \
+  packages/tecton/tests/unit/llm \
+  packages/tecton/tests/unit/mcp_server \
   -n 4 -m 'not slow'
 ```
 
@@ -40,11 +40,11 @@ Those platform/UID paths were not qualified by this run.
 
 ```bash
 uv run --frozen pytest -q \
-  packages/decepticon/tests/unit/search_v2 \
-  packages/decepticon/tests/unit/artifacts \
-  packages/decepticon/tests/unit/reporting \
-  packages/decepticon/tests/unit/sandbox_browser \
-  packages/decepticon/tests/unit/sandbox_web \
+  packages/tecton/tests/unit/search_v2 \
+  packages/tecton/tests/unit/artifacts \
+  packages/tecton/tests/unit/reporting \
+  packages/tecton/tests/unit/sandbox_browser \
+  packages/tecton/tests/unit/sandbox_web \
   tests model-catalog/test_catalog.py \
   -n 4 -m 'not slow'
 ```
@@ -84,8 +84,8 @@ live test or every OS backend.
 ```bash
 npm ci --no-audit --no-fund
 bash /home/catow/.local/bin/with-build-slot \
-  npm run build --workspace=@decepticon/streaming
-npm run test --workspace=@decepticon/cli -- --maxWorkers=4
+  npm run build --workspace=@tecton/streaming
+npm run test --workspace=@tecton/cli -- --maxWorkers=4
 ```
 
 Install and shared-workspace TypeScript build succeeded. The first CLI suite
@@ -95,9 +95,9 @@ The failure is retained in this record; its root cause was not conclusively
 established. Scheduling sensitivity is an inference, not a demonstrated fix.
 
 ```bash
-npm run test --workspace=@decepticon/cli -- \
+npm run test --workspace=@tecton/cli -- \
   src/components/TranscriptPager.test.tsx --maxWorkers=1
-npm run test --workspace=@decepticon/cli -- --maxWorkers=1
+npm run test --workspace=@tecton/cli -- --maxWorkers=1
 ```
 
 The focused run passed both cases in 951 ms. The full serial run passed
@@ -137,7 +137,7 @@ Goose's former `block/goose` repository redirects to `aaif-goose/goose`;
 Pi's former `badlogic/pi-mono` redirects to `earendil-works/pi`.
 Official unversioned documentation is a dated observation, not a frozen API
 specification. Upstream framework tests and external memory benchmarks were
-not run. No candidate has passed Decepticon's proposed parity gates.
+not run. No candidate has passed Tecton's proposed parity gates.
 
 Ruff check and format check passed for the inventory script. Markdownlint CLI2
 0.24.1 (markdownlint 0.42.1) reported zero issues for the four changed/new guide

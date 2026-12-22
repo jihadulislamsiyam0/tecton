@@ -103,8 +103,8 @@ _PROJECTION_OUTCOME = TypeAdapter(ProjectionOutcome)
 
 _PROJECTION_SCRIPT = """
 import base64, hashlib, json, sys
-from decepticon.backends.openshell_local import resolve_local_binding
-from decepticon.middleware.policy_compiler import sandbox_binding_digest
+from tecton.backends.openshell_local import resolve_local_binding
+from tecton.middleware.policy_compiler import sandbox_binding_digest
 payload = json.loads(base64.b64decode(sys.argv[1]))
 paths = ['/workspace/plan/mission.md', '/workspace/plan/opplan.json']
 if sorted(payload) != sorted(paths):
@@ -142,8 +142,8 @@ else:
 
 _WORKSPACE_READ_SCRIPT = """
 import base64, hashlib, json, sys
-from decepticon.backends.openshell_local import resolve_local_binding
-from decepticon.middleware.policy_compiler import sandbox_binding_digest
+from tecton.backends.openshell_local import resolve_local_binding
+from tecton.middleware.policy_compiler import sandbox_binding_digest
 expected = json.loads(base64.b64decode(sys.argv[1]))
 path = sys.argv[2]
 if path not in {'/workspace/stage0-artifact.txt', '/workspace/recon/SUMMARY.md'}:
@@ -193,12 +193,12 @@ class NestedEngineIdentity(BaseModel):
 
     run_id: str
     container_id: str = Field(pattern=r"^[0-9a-f]{64}$")
-    container_name: str = Field(pattern=r"^decepticon-stage0-engine-[0-9a-f]{12}$")
+    container_name: str = Field(pattern=r"^tecton-stage0-engine-[0-9a-f]{12}$")
     endpoint: str
     host_gateway: str
     data_root: Path
     openshell_root: Path
-    task_volume: str = Field(pattern=r"^decepticon-stage0-root-[0-9a-f]{12}$")
+    task_volume: str = Field(pattern=r"^tecton-stage0-root-[0-9a-f]{12}$")
     launcher_path: Path
     docker_version: str
     image: str
@@ -368,12 +368,12 @@ class NestedDockerEngine:
     @staticmethod
     def _identity_name(root: Path) -> str:
         suffix = hashlib.sha256(os.fsencode(root)).hexdigest()[:12]
-        return f"decepticon-stage0-engine-{suffix}"
+        return f"tecton-stage0-engine-{suffix}"
 
     @staticmethod
     def _volume_name(root: Path) -> str:
         suffix = hashlib.sha256(b"task-volume\0" + os.fsencode(root)).hexdigest()[:12]
-        return f"decepticon-stage0-root-{suffix}"
+        return f"tecton-stage0-root-{suffix}"
 
     def _inspect(self, container_id: str) -> tuple[str, bool, str, str | None]:
         output = self.docker.run(
@@ -381,7 +381,7 @@ class NestedDockerEngine:
                 "docker",
                 "inspect",
                 "--format",
-                '{{.Id}} {{.State.Running}} {{index .Config.Labels "decepticon.stage0.engine"}} {{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}',
+                '{{.Id}} {{.State.Running}} {{index .Config.Labels "tecton.stage0.engine"}} {{range .NetworkSettings.Networks}}{{.Gateway}}{{end}}',
                 container_id,
             ]
         )
@@ -406,7 +406,7 @@ class NestedDockerEngine:
                 "--filter",
                 f"id={container_id}",
                 "--filter",
-                f"label=decepticon.stage0.engine={run_id}",
+                f"label=tecton.stage0.engine={run_id}",
             ]
         ).splitlines()
         if not matches:
@@ -430,7 +430,7 @@ class NestedDockerEngine:
                 "--filter",
                 f"name={task_volume}",
                 "--filter",
-                f"label=decepticon.stage0.engine={run_id}",
+                f"label=tecton.stage0.engine={run_id}",
             ]
         ).splitlines()
         if not matches:
@@ -443,7 +443,7 @@ class NestedDockerEngine:
                 "volume",
                 "inspect",
                 "--format",
-                '{{.Name}} {{index .Labels "decepticon.stage0.engine"}}',
+                '{{.Name}} {{index .Labels "tecton.stage0.engine"}}',
                 task_volume,
             ]
         ).split()
@@ -477,7 +477,7 @@ class NestedDockerEngine:
                     "volume",
                     "create",
                     "--label",
-                    f"decepticon.stage0.engine={run_id}",
+                    f"tecton.stage0.engine={run_id}",
                     task_volume,
                 ]
             )
@@ -492,7 +492,7 @@ class NestedDockerEngine:
                 "--name",
                 name,
                 "--label",
-                f"decepticon.stage0.engine={run_id}",
+                f"tecton.stage0.engine={run_id}",
                 "--env",
                 "DOCKER_TLS_CERTDIR=",
                 "--mount",
@@ -599,7 +599,7 @@ class NestedDockerEngine:
         root = self._safe_root(task_root)
         if root != identity.data_root.parent or self._volume_name(root) != identity.task_volume:
             raise NestedEngineError("nested engine task volume does not own this task root")
-        source = root / "decepticon-home"
+        source = root / "tecton-home"
         if not source.is_dir() or source.is_symlink():
             raise NestedEngineError("nested engine source home is missing or ambiguous")
         launcher = launcher.resolve(strict=True)
@@ -607,7 +607,7 @@ class NestedDockerEngine:
             raise NestedEngineError("nested engine launcher is missing or ambiguous")
         readonly_directories = " ".join(TASK_READONLY_DIRECTORIES)
         readonly_files = " ".join(
-            f"/destination/decepticon-home/{name}" for name in TASK_READONLY_FILES
+            f"/destination/tecton-home/{name}" for name in TASK_READONLY_FILES
         )
         self.docker.run(
             [
@@ -625,11 +625,11 @@ class NestedDockerEngine:
                 f"{DIND_IMAGE}@{DIND_IMAGE_DIGEST}",
                 "-c",
                 'set -eu; test -z "$(find /destination -mindepth 1 -print -quit)"; '
-                "mkdir /destination/decepticon-home; "
-                "cp -a /source/. /destination/decepticon-home/; "
+                "mkdir /destination/tecton-home; "
+                "cp -a /source/. /destination/tecton-home/; "
                 f"for name in {readonly_directories}; do "
-                "find /destination/decepticon-home/$name -type d -exec chmod 0555 {} +; "
-                "find /destination/decepticon-home/$name -type f -exec chmod 0444 {} +; "
+                "find /destination/tecton-home/$name -type d -exec chmod 0555 {} +; "
+                "find /destination/tecton-home/$name -type f -exec chmod 0444 {} +; "
                 "done; "
                 f"chmod 0444 {readonly_files}; "
                 "cp /launcher /destination/stage0-launcher; "
@@ -688,7 +688,7 @@ class NestedDockerEngine:
                 "docker",
                 "inspect",
                 "--format",
-                '{{.Id}} {{.State.Running}} {{.State.Pid}} {{index .Config.Labels "decepticon.stage0.engine"}}',
+                '{{.Id}} {{.State.Running}} {{.State.Pid}} {{index .Config.Labels "tecton.stage0.engine"}}',
                 identity.container_id,
             ]
         ).split()

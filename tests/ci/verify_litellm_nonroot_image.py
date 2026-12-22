@@ -37,14 +37,14 @@ def main(image: str) -> None:
         "x64) schema=schema-engine-debian-openssl-3.0.x ;; "
         "arm64) schema=schema-engine-linux-arm64-openssl-3.0.x ;; "
         "*) exit 1 ;; esac; "
-        "decepticon-prisma --version >/dev/null; "
-        '"/opt/decepticon-prisma/node_modules/@prisma/engines/$schema" --version; '
+        "tecton-prisma --version >/dev/null; "
+        '"/opt/tecton-prisma/node_modules/@prisma/engines/$schema" --version; '
         '"$PRISMA_QUERY_ENGINE_BINARY" --version',
     )
     assert "schema-engine-cli" in version, "Prisma schema engine did not execute"
     assert "query-engine" in version, "Prisma query engine did not execute"
 
-    with tempfile.TemporaryDirectory(prefix="decepticon-litellm-credential-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="tecton-litellm-credential-") as tmp:
         credential = Path(tmp) / "auth.json"
         credential.write_text('{"fixture": true}\n')
         credential.chmod(0o600)
@@ -58,11 +58,11 @@ def main(image: str) -> None:
             "--user",
             host_user,
             "--env",
-            "HOME=/tmp/decepticon-home",
+            "HOME=/tmp/tecton-home",
             "--mount",
-            f"type=bind,source={credential},target=/run/decepticon/codex.auth.json,readonly",
+            f"type=bind,source={credential},target=/run/tecton/codex.auth.json,readonly",
             "--mount",
-            f"type=bind,source={claude_credential},target=/run/decepticon/claude.credentials.json,readonly",
+            f"type=bind,source={claude_credential},target=/run/tecton/claude.credentials.json,readonly",
             "--mount",
             f"type=bind,source={Path.cwd() / 'config/litellm.yaml'},target=/app/config.yaml,readonly",
             "--entrypoint",
@@ -70,16 +70,16 @@ def main(image: str) -> None:
             image,
             "-ec",
             "python -c 'from pathlib import Path; "
-            'assert Path("/run/decepticon/codex.auth.json").read_text() '
+            'assert Path("/run/tecton/codex.auth.json").read_text() '
             '== "{\\"fixture\\": true}\\n"\'; '
             "python -c 'from pathlib import Path; "
-            'assert Path("/run/decepticon/claude.credentials.json").read_text() '
+            'assert Path("/run/tecton/claude.credentials.json").read_text() '
             '== "{\\"claude_fixture\\": true}\\n"\'; '
             'python -c \'import sys; sys.path.insert(0, "/app"); '
             "from litellm_dynamic_config import write_dynamic_config; "
             'write_dynamic_config("/app/config.yaml", '
-            '"/tmp/decepticon-litellm/config.generated.yaml")\'; '
-            "stat -c '%a %u' /tmp/decepticon-litellm/config.generated.yaml",
+            '"/tmp/tecton-litellm/config.generated.yaml")\'; '
+            "stat -c '%a %u' /tmp/tecton-litellm/config.generated.yaml",
         )
         assert observed.splitlines()[-1] == f"600 {os.getuid()}"
 
@@ -91,13 +91,13 @@ def main(image: str) -> None:
                 "--user",
                 host_user,
                 "--env",
-                "CODEX_AUTH_PATH=/run/decepticon/codex.auth.json",
+                "CODEX_AUTH_PATH=/run/tecton/codex.auth.json",
                 "--env",
-                "CLAUDE_CODE_CREDENTIALS_PATH=/run/decepticon/claude.credentials.json",
+                "CLAUDE_CODE_CREDENTIALS_PATH=/run/tecton/claude.credentials.json",
                 "--mount",
-                f"type=bind,source={credential},target=/run/decepticon/codex.auth.json,readonly",
+                f"type=bind,source={credential},target=/run/tecton/codex.auth.json,readonly",
                 "--mount",
-                f"type=bind,source={claude_credential},target=/run/decepticon/claude.credentials.json,readonly",
+                f"type=bind,source={claude_credential},target=/run/tecton/claude.credentials.json,readonly",
                 "--entrypoint",
                 "python",
                 image,
@@ -119,9 +119,9 @@ def main(image: str) -> None:
                 "--user",
                 f"{other_uid}:{other_uid}",
                 "--env",
-                "CODEX_AUTH_PATH=/run/decepticon/codex.auth.json",
+                "CODEX_AUTH_PATH=/run/tecton/codex.auth.json",
                 "--mount",
-                f"type=bind,source={credential},target=/run/decepticon/codex.auth.json,readonly",
+                f"type=bind,source={credential},target=/run/tecton/codex.auth.json,readonly",
                 "--entrypoint",
                 "python",
                 image,
@@ -141,7 +141,7 @@ def main(image: str) -> None:
             "run",
             "--rm",
             "--env",
-            "CODEX_AUTH_PATH=/run/decepticon/codex.auth.json",
+            "CODEX_AUTH_PATH=/run/tecton/codex.auth.json",
             "--entrypoint",
             "python",
             image,
@@ -161,9 +161,9 @@ def main(image: str) -> None:
             "run",
             "--rm",
             "--env",
-            "CODEX_AUTH_PATH=/run/decepticon/codex.auth.json",
+            "CODEX_AUTH_PATH=/run/tecton/codex.auth.json",
             "--mount",
-            "type=bind,source=/dev/null,target=/run/decepticon/codex.auth.json,readonly",
+            "type=bind,source=/dev/null,target=/run/tecton/codex.auth.json,readonly",
             "--entrypoint",
             "python",
             image,

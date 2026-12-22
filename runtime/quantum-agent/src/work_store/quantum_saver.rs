@@ -494,11 +494,11 @@ impl PreparedQuantumSaver {
         let config: Value = serde_json::from_str(&receipt.checkpoint_map_json)
             .map_err(|_| QuantumRunError::CheckpointConflict)?;
         let raw_namespace = config
-            .pointer("/decepticon/raw_checkpoint_namespace")
+            .pointer("/tecton/raw_checkpoint_namespace")
             .and_then(Value::as_str)
             .ok_or(QuantumRunError::CheckpointConflict)?;
         let frontier_object = config
-            .pointer("/decepticon/checkpoint_map")
+            .pointer("/tecton/checkpoint_map")
             .and_then(Value::as_object)
             .ok_or(QuantumRunError::CheckpointConflict)?;
         let frontier = frontier_object
@@ -1171,7 +1171,7 @@ impl WorkStore {
                 "checkpoint_ns": receipt_namespace,
                 "checkpoint_id": selection.addressed.checkpoint_id,
             },
-            "decepticon": {
+            "tecton": {
                 "raw_checkpoint_namespace": selection.addressed.namespace,
                 "checkpoint_map": checkpoint_map,
             },
@@ -1785,7 +1785,7 @@ async fn read_manifest_entry(
     if writes.len() > MAX_WRITES {
         return Err(QuantumRunError::CheckpointConflict);
     }
-    let mut transcript = Vec::from(&b"decepticon-quantum-writes-v1\0"[..]);
+    let mut transcript = Vec::from(&b"tecton-quantum-writes-v1\0"[..]);
     let mut writes_bytes = 0usize;
     for write in &writes {
         let task_path: String = write.try_get("task_path")?;
@@ -1955,7 +1955,7 @@ fn reserved_metadata_attempt(
     let metadata: Value =
         serde_json::from_slice(&entry.metadata).map_err(|_| QuantumRunError::CheckpointConflict)?;
     let reserved = metadata
-        .get("decepticon")
+        .get("tecton")
         .and_then(Value::as_object)
         .ok_or(QuantumRunError::CheckpointConflict)?;
     let attempt_id = reserved
@@ -1986,7 +1986,7 @@ fn checked_total(
 
 pub(super) fn receipt_namespace_key(raw_namespace: &str) -> String {
     let mut hasher = Sha256::new();
-    hasher.update(b"decepticon-quantum-ns-v1\0");
+    hasher.update(b"tecton-quantum-ns-v1\0");
     hasher.update((raw_namespace.len() as u64).to_be_bytes());
     hasher.update(raw_namespace.as_bytes());
     format!("qns_{}", lowercase_hex(&hasher.finalize()))
@@ -2012,7 +2012,7 @@ struct ManifestHeader<'a> {
 }
 
 fn manifest_digest(header: ManifestHeader<'_>) -> Sha256Digest {
-    let mut transcript = Vec::from(&b"decepticon-quantum-manifest-v1\0"[..]);
+    let mut transcript = Vec::from(&b"tecton-quantum-manifest-v1\0"[..]);
     transcript.extend_from_slice(&1u64.to_be_bytes());
     frame(&mut transcript, header.run_id.as_bytes());
     frame(&mut transcript, header.attempt_id.as_bytes());
@@ -2489,7 +2489,7 @@ impl BaseCheckpointSaver for ScopedSaverProxy {
                 .as_object_mut()
                 .ok_or_else(|| scope_error("checkpoint metadata must be an object"))?;
             object.insert(
-                "decepticon".into(),
+                "tecton".into(),
                 json!({
                     "run_id": core.run_id,
                     "attempt_id": core.attempt_id,

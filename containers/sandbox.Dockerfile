@@ -131,8 +131,8 @@ COPY runtime/sandbox-scanner/Cargo.toml runtime/sandbox-scanner/Cargo.lock ./
 COPY runtime/sandbox-scanner/src/ ./src/
 RUN --mount=type=cache,target=/usr/local/cargo/registry,sharing=locked,id=sandbox-scanner-cargo-registry \
     --mount=type=cache,target=/build/target,sharing=locked,id=sandbox-scanner-target \
-    CARGO_TARGET_DIR=/build/target cargo build --release --locked --bin decepticon-sandbox-scanner && \
-    install -Dm0755 /build/target/release/decepticon-sandbox-scanner /out/decepticon-sandbox-scanner
+    CARGO_TARGET_DIR=/build/target cargo build --release --locked --bin tecton-sandbox-scanner && \
+    install -Dm0755 /build/target/release/tecton-sandbox-scanner /out/tecton-sandbox-scanner
 
 FROM kalilinux/kali-rolling@sha256:ab7f9873e9d976d62f59e172350604dd980339f567bfb2eaa5c2bdfaa2dc42b7
 
@@ -246,9 +246,9 @@ COPY --from=go-tools --chmod=0755 /out/gobuster /usr/local/bin/gobuster
 # Obscura browser provider (empty when INSTALL_OBSCURA=false).
 COPY --from=obscura-build /out/ /usr/local/bin/
 
-COPY --from=sandbox-scanner-build --chmod=0755 /out/decepticon-sandbox-scanner /usr/local/bin/decepticon-sandbox-scanner
-RUN test -x /usr/local/bin/decepticon-sandbox-scanner \
-    && /usr/local/bin/decepticon-sandbox-scanner --help >/dev/null
+COPY --from=sandbox-scanner-build --chmod=0755 /out/tecton-sandbox-scanner /usr/local/bin/tecton-sandbox-scanner
+RUN test -x /usr/local/bin/tecton-sandbox-scanner \
+    && /usr/local/bin/tecton-sandbox-scanner --help >/dev/null
 
 # ── Tools NOT yet wired into apt-install ──
 # Deliberately deferred to follow-up PRs because they need either a
@@ -272,7 +272,7 @@ RUN test -x /usr/local/bin/decepticon-sandbox-scanner \
 # per-session RSS by ~60% vs the previous 50K.
 RUN echo "set-option -g history-limit 20000" > /root/.tmux.conf
 
-# Optional HTTP sandbox daemon — see decepticon_sandbox/server/.
+# Optional HTTP sandbox daemon — see tecton_sandbox/server/.
 #
 # The daemon is OFF by default. The existing dev / local-docker / GCE
 # Spot deployments use this image as before (host docker daemon
@@ -283,7 +283,7 @@ RUN echo "set-option -g history-limit 20000" > /root/.tmux.conf
 # instead of `docker exec`.
 #
 # Only `fastapi` + `uvicorn` + `deepagents` are pulled in here; the
-# heavier decepticon agent / LLM / langgraph SDKs are deliberately
+# heavier tecton agent / LLM / langgraph SDKs are deliberately
 # left out so the sandbox image doesn't bloat for the >95% of users
 # who never enable the daemon.
 # Preserve apt-owned packages without RECORD metadata, as in the web-engine layer below.
@@ -293,7 +293,7 @@ RUN pip3 install --break-system-packages --no-cache-dir --ignore-installed \
     "deepagents>=0.5.0"
 
 # ── Open-web acquisition engine (insane-search port, ADR-0010) ───────
-# decepticon_sandbox/web runs here, inside the dedicated OpenShell web
+# tecton_sandbox/web runs here, inside the dedicated OpenShell web
 # sandbox when called by the agent tools. Its public-address policy enforces
 # network egress. Python deps:
 #   * curl_cffi==0.15.0 — verified TLS-impersonation fetch tier with
@@ -319,7 +319,7 @@ RUN pip3 install --break-system-packages --no-cache-dir --ignore-installed \
 
 # Playwright browser tier — the engine's last escalation rung for JS/WAF
 # challenges (Cloudflare Turnstile, Akamai, DataDome) that the curl_cffi grid
-# can't clear. The node templates in `decepticon_sandbox/web/templates/` launch
+# can't clear. The node templates in `tecton_sandbox/web/templates/` launch
 # Chromium with the puppeteer-extra stealth stack; their npm deps are installed
 # LOCALLY in that dir AFTER the package is COPYed in (see below) — a global
 # install does not resolve the stealth plugin's nested evasion deps. node/npm
@@ -389,24 +389,24 @@ ENV GHIDRA_INSTALL_DIR=/opt/ghidra \
     GHIDRA_MCP_URL=http://127.0.0.1:8089 \
     JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
 
-# Sandbox runtime: decepticon_sandbox (kernel / server / web / browser).
+# Sandbox runtime: tecton_sandbox (kernel / server / web / browser).
 # Agent-side code (backends, agents, middleware, tools) stays in the langgraph
-# image. The runtime never imports the management-side ``decepticon`` package.
+# image. The runtime never imports the management-side ``tecton`` package.
 #
-# It is installed root-owned under /usr/local/lib/decepticon-sandbox — inside the
+# It is installed root-owned under /usr/local/lib/tecton-sandbox — inside the
 # read-only /usr baseline of an admitted OpenShell runtime — and registered on
-# sys.path with a .pth file. ``python3 -I -m decepticon_sandbox.<module>`` then
+# sys.path with a .pth file. ``python3 -I -m tecton_sandbox.<module>`` then
 # resolves in every session (managed OpenShell sessions inherit no PYTHONPATH)
 # while workspace files cannot shadow it.
-COPY packages/decepticon/decepticon_sandbox /usr/local/lib/decepticon-sandbox/decepticon_sandbox
-RUN python3 -c "import pathlib, sysconfig; pathlib.Path(sysconfig.get_paths()['purelib'], 'decepticon-sandbox.pth').write_text('/usr/local/lib/decepticon-sandbox\n')" \
-    && python3 -I -c "import decepticon_sandbox.server, decepticon_sandbox.web, decepticon_sandbox.browser"
+COPY packages/tecton/tecton_sandbox /usr/local/lib/tecton-sandbox/tecton_sandbox
+RUN python3 -c "import pathlib, sysconfig; pathlib.Path(sysconfig.get_paths()['purelib'], 'tecton-sandbox.pth').write_text('/usr/local/lib/tecton-sandbox\n')" \
+    && python3 -I -c "import tecton_sandbox.server, tecton_sandbox.web, tecton_sandbox.browser"
 
 # Install the Playwright templates' node deps LOCALLY (in their own dir) so the
 # stealth plugin's full nested evasion tree (incl. user-preferences) resolves —
 # a global install + NODE_PATH does not. The executor shells `node` here, so node
 # resolves require() from templates/node_modules.
-RUN cd /usr/local/lib/decepticon-sandbox/decepticon_sandbox/web/templates \
+RUN cd /usr/local/lib/tecton-sandbox/tecton_sandbox/web/templates \
     && npm install --no-fund --no-audit --omit=optional \
     && npm cache clean --force
 
@@ -422,7 +422,7 @@ WORKDIR /workspace
 # langgraph container (see ``containers/langgraph.Dockerfile``), where
 # they are read in-process by ``FilesystemBackend`` via the
 # ``CompositeBackend`` route declared in
-# ``decepticon/backends/__init__.py:make_agent_backend``. Skills are
+# ``tecton/backends/__init__.py:make_agent_backend``. Skills are
 # read-only knowledge — they don't need the sandbox's isolated
 # execution environment, and avoiding the HTTP round-trip per skill
 # read saves agent-init latency.

@@ -1,4 +1,4 @@
-use decepticon_quantum_runtime::work_store::{Work, WorkId, WorkState, WorkStore, WorkStoreError};
+use tecton_quantum_runtime::work_store::{Work, WorkId, WorkState, WorkStore, WorkStoreError};
 use sqlx::{Connection, SqliteConnection, SqlitePool, sqlite::SqliteConnectOptions};
 use std::{fs, path::Path};
 
@@ -410,7 +410,7 @@ async fn actual_v7_upgrade_preserves_work_intent_and_binding_rows() {
     .bind(&roe_sha256)
     .bind(&policy_sha256)
     .bind(format!(
-        "registry.example/decepticon@sha256:{}",
+        "registry.example/tecton@sha256:{}",
         "55".repeat(32)
     ))
     .bind(now)

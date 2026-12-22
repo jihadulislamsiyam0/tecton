@@ -7,11 +7,11 @@ import (
 	"slices"
 	"testing"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/runtime"
 )
 
 func TestResumeHelperProcess(t *testing.T) {
-	path := os.Getenv("DECEPTICON_RESUME_TEST_CAPTURE")
+	path := os.Getenv("TECTON_RESUME_TEST_CAPTURE")
 	if path == "" {
 		return
 	}
@@ -29,10 +29,10 @@ func TestRunInteractiveForwardsResumeToContainer(t *testing.T) {
 	// Given a subprocess standing in for the container runtime.
 	home := t.TempDir()
 	capture := filepath.Join(home, "argv.json")
-	t.Setenv("DECEPTICON_RESUME_TEST_CAPTURE", capture)
+	t.Setenv("TECTON_RESUME_TEST_CAPTURE", capture)
 	c := &Compose{Home: home, ComposeFile: filepath.Join(home, "compose.yml"), EnvFile: filepath.Join(home, ".env"), Runtime: runtime.Runtime{Bin: os.Args[0], ComposeArgs: []string{"-test.run=TestResumeHelperProcess", "--"}}}
 	// When launching the real Compose adapter with a selected thread.
-	err := c.RunInteractive([]string{"cli"}, "cli", map[string]string{"DECEPTICON_THREAD_ID": "thread-123"})
+	err := c.RunInteractive([]string{"cli"}, "cli", map[string]string{"TECTON_THREAD_ID": "thread-123"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -45,7 +45,7 @@ func TestRunInteractiveForwardsResumeToContainer(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Then the thread is a container environment option before the service.
-	index := slices.Index(args, "DECEPTICON_THREAD_ID=thread-123")
+	index := slices.Index(args, "TECTON_THREAD_ID=thread-123")
 	if index < 1 || args[index-1] != "-e" || args[len(args)-1] != "cli" {
 		t.Fatalf("incorrect container invocation: %v", args)
 	}

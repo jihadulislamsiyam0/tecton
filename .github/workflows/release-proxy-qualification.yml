@@ -31,9 +31,9 @@ jobs:
           file: containers/litellm.Dockerfile
           load: true
           push: false
-          tags: decepticon-litellm:qualification
+          tags: tecton-litellm:qualification
       - name: Verify custom route and reject placeholder providers
         run: |
           set -euo pipefail
-          id=$(docker image inspect --format '{{.Id}}' decepticon-litellm:qualification)
+          id=$(docker image inspect --format '{{.Id}}' tecton-litellm:qualification)
           python3 scripts/maintenance/qualify_proxy.py "$id"

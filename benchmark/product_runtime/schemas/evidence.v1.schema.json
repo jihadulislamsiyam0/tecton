@@ -574,7 +574,7 @@
       "type": "object"
     }
   },
-  "$id": "https://decepticon.local/schemas/evidence.v1.schema.json",
+  "$id": "https://tecton.local/schemas/evidence.v1.schema.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
@@ -639,8 +639,8 @@
       "type": "string"
     },
     "schema": {
-      "const": "decepticon.product-runtime-evidence/v1",
-      "default": "decepticon.product-runtime-evidence/v1",
+      "const": "tecton.product-runtime-evidence/v1",
+      "default": "tecton.product-runtime-evidence/v1",
       "title": "Schema",
       "type": "string"
     },

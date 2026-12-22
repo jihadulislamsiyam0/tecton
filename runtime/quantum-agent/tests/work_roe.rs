@@ -1,8 +1,8 @@
 use std::fs;
 
 #[cfg(unix)]
-use decepticon_quantum_runtime::work_store::WorkState;
-use decepticon_quantum_runtime::work_store::{
+use tecton_quantum_runtime::work_store::WorkState;
+use tecton_quantum_runtime::work_store::{
     ApprovalPreview, ExpectedCandidate, ExpectedTurn, ScopeDraft, WorkStore, WorkStoreError,
 };
 use sqlx::SqlitePool;
@@ -26,7 +26,7 @@ fn scope() -> ScopeDraft {
 async fn ready() -> (
     tempfile::TempDir,
     WorkStore,
-    decepticon_quantum_runtime::work_store::WorkId,
+    tecton_quantum_runtime::work_store::WorkId,
     ExpectedTurn,
 ) {
     let home = tempfile::tempdir().unwrap();
@@ -52,7 +52,7 @@ async fn ready() -> (
     (home, store, work.id, expected)
 }
 
-fn preview(candidate: &decepticon_quantum_runtime::work_store::RoeCandidate) -> ApprovalPreview {
+fn preview(candidate: &tecton_quantum_runtime::work_store::RoeCandidate) -> ApprovalPreview {
     ApprovalPreview {
         candidate_id: candidate.id.clone(),
         candidate_version: candidate.version,

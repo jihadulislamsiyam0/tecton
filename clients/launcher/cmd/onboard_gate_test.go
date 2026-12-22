@@ -23,7 +23,7 @@ func gateProblemsContain(res onboardGateResult, substr string) bool {
 func TestEvaluateOnboardGate_OAuthBlankOnlyBlocks(t *testing.T) {
 	res := evaluateOnboardGate(onboardGateInput{
 		Methods: []string{methodAnthropicOAuth},
-		Env:     map[string]string{"DECEPTICON_AUTH_CLAUDE_CODE": "true"},
+		Env:     map[string]string{"TECTON_AUTH_CLAUDE_CODE": "true"},
 		HomeDir: t.TempDir(),
 	})
 	if !gateProblemsContain(res, "no usable model provider") {
@@ -38,7 +38,7 @@ func TestEvaluateOnboardGate_OAuthBlankWithAPIKeyWarnsOnly(t *testing.T) {
 	res := evaluateOnboardGate(onboardGateInput{
 		Methods: []string{methodAnthropicOAuth, methodAnthropicAPI},
 		Env: map[string]string{
-			"DECEPTICON_AUTH_CLAUDE_CODE": "true",
+			"TECTON_AUTH_CLAUDE_CODE": "true",
 			"ANTHROPIC_API_KEY":           gateRealKey,
 		},
 		HomeDir: t.TempDir(),

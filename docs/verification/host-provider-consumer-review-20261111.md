@@ -1,6 +1,6 @@
 # Independent host integration consumer review — 2026-11-11
 
-For [OSS #1170](https://github.com/BitterSecurity/Decepticon/pull/1170), tested
+For [OSS #1170](https://github.com/BitterSecurity/Tecton/pull/1170), tested
 head820858495f9705cd278d35bde496ba34357fd192 against freshly fetched main
 d26ddaa1e3b0ccaffd50b982fcc2debeb650c840. The complete60-path status/hash
 manifest and process/artifact hashes are in [the receipt](host-provider-consumer-review-20261111.json).
@@ -18,7 +18,7 @@ documentation; they do not change the tested runtime source.
   authority. Dispatch and result revocation use the provider's opaque handle;
   a failed required provider cannot reach ordinary model/tool composition.
 - All four removed vendor modules and the policy/real-HTTP regressions are
-  preserved in the private adapter merged by [SaaS #1709](https://github.com/BitterSecurity/decepticon-saas/pull/1709).
+  preserved in the private adapter merged by [SaaS #1709](https://github.com/BitterSecurity/tecton-saas/pull/1709).
   Its59connected cases include four real compiled-agent/provider/tool HTTP
   profiles; five actual built-wheel entry-point profiles separately qualify
   discovery, settings and missing-provider/policy refusals without SaaS bootstrap.

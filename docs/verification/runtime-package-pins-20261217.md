@@ -2,7 +2,7 @@
 
 Branch head before the Blue registry correction: `9b93164c`. The Compose command was rendered with `docker compose --env-file .env.example config --format json` using a disposable copy of `.env.example` as `.env`. A shell fixture ran that rendered command with only `uv`, `python`, and `langgraph` stubbed. The fixture did not start an image or install AutoBot.
 
-The original command used `python -m decepticon.graph_registry 2>/dev/null || echo '{}'` inside command substitution. With a successful installer, a failing registry process exited the startup command with status 0 and started `langgraph`. A registry that returned `{}` also exited 0 and started `langgraph`. Both violate the requested Blue capability contract in [Blue Cell integration](../features/blue-cell.md), which says `/mode blue` selects the `autobot` graph.
+The original command used `python -m tecton.graph_registry 2>/dev/null || echo '{}'` inside command substitution. With a successful installer, a failing registry process exited the startup command with status 0 and started `langgraph`. A registry that returned `{}` also exited 0 and started `langgraph`. Both violate the requested Blue capability contract in [Blue Cell integration](../features/blue-cell.md), which says `/mode blue` selects the `autobot` graph.
 
 The correction requires a successful registry command and a JSON object with a nonempty string `autobot` entry before exporting `LANGSERVE_GRAPHS`. The regression test renders the Compose command, applies Compose's runtime `$$` to `$` expansion, and executes it under `/bin/sh` with only the installer, registry call, and server process stubbed. The older strict-async test only searched command text and could split at an unrelated `else`; it now checks the launched command's arguments. `python3 -m pytest tests/test_compose_langgraph_command.py -q` passed 7 tests. The rendered-command fixture produced:
 
@@ -48,18 +48,18 @@ server settings, corrected built-in paths, required AutoBot, and a failed
 config-render path. At `ebfd8f5c`, LangGraph used that generated config but
 failed to load AutoBot. AutoBot 0.1.1 declares `autobot.agent.autobot:graph`,
 yet supplies `graph` through module `__getattr__`; the LangGraph loader looks
-for a concrete export. Decepticon now points the Blue graph to a small adapter
+for a concrete export. Tecton now points the Blue graph to a small adapter
 that exports a real `graph` from AutoBot's public factory. At `29a195e5`,
 the factory then failed because the smoke supplied an Ollama standalone model
 without the optional `langchain-ollama` integration. AutoBot's documented
-co-deploy path uses `DECEPTICON_LLM__PROXY_URL`, proxy key, and
-`DECEPTICON_BLUE_MODEL` through `langchain-openai`, which the LangGraph image
+co-deploy path uses `TECTON_LLM__PROXY_URL`, proxy key, and
+`TECTON_BLUE_MODEL` through `langchain-openai`, which the LangGraph image
 already carries. The smoke now supplies that gateway configuration and checks
 registration without inference. Startup requires either the gateway model or
 an explicitly configured standalone `AUTOBOT_MODEL`. This correction needs an
 exact-head hosted API result.
 
-At `da48ad68`, [the Blue smoke](https://github.com/BitterSecurity/Decepticon/actions/runs/50105681145/job/154488835051)
+At `da48ad68`, [the Blue smoke](https://github.com/BitterSecurity/Tecton/actions/runs/50105681145/job/154488835051)
 passed: the container installed `bs-autobot==0.1.1`, served `/ok` by probe 11,
 returned `autobot.agent.autobot:graph` from plugin discovery, and advertised
 the AutoBot assistant through the live API. The smoke did not invoke the graph

@@ -13,10 +13,10 @@ import (
 	"regexp"
 	"time"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/health"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/health"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/infracontrol"
+	containerruntime "github.com/BitterSecurity/Tecton/clients/launcher/internal/runtime"
 	"github.com/spf13/cobra"
 )
 
@@ -39,7 +39,7 @@ func init() {
 	command := &cobra.Command{
 		Use:   "doctor",
 		Short: "Read-only installation and service diagnostics",
-		Long: `Run read-only diagnostics on the Decepticon installation.
+		Long: `Run read-only diagnostics on the Tecton installation.
 
 It checks (in order): the selected container runtime and Compose,
 configuration (.env and docker-compose.yml) and
@@ -47,16 +47,16 @@ authentication, LangGraph readiness, the opscontrol Unix socket and
 daemon health, and optional blue-team monitoring endpoints.
 
 With --deep, read-only runtime diagnostics also run inside the
-langgraph container (python -m decepticon.diagnostics): KG store
+langgraph container (python -m tecton.diagnostics): KG store
 reachability, Skillogy health, HITL/model-fallback slot resolution and
 the MCP auth mode.
 
 Nothing is modified. The command exits non-zero when a required check
 fails; optional checks are reported but do not affect the exit code.`,
-		Example: `  decepticon doctor           Run all diagnostics and print a report
-  decepticon doctor --json    Print a machine-readable report for CI
-  decepticon doctor --share   Preview a report suitable for sharing
-  decepticon doctor --deep    Also run the in-container runtime diagnostics`,
+		Example: `  tecton doctor           Run all diagnostics and print a report
+  tecton doctor --json    Print a machine-readable report for CI
+  tecton doctor --share   Preview a report suitable for sharing
+  tecton doctor --deep    Also run the in-container runtime diagnostics`,
 		Args: cobra.NoArgs,
 	}
 	command.Flags().Bool("json", false, "Print a machine-readable report")
@@ -138,35 +138,35 @@ func diagnose(ctx context.Context) (doctorReport, containerruntime.Runtime) {
 	} else {
 		runtimeDetail = rt.Name + " container runtime responds"
 	}
-	add("runtime", true, runtimeErr == nil, runtimeDetail, "Install or start Docker, Podman, or nerdctl; retry `decepticon doctor`")
+	add("runtime", true, runtimeErr == nil, runtimeDetail, "Install or start Docker, Podman, or nerdctl; retry `tecton doctor`")
 	composeOK := false
 	if runtimeErr == nil {
 		composeOK = doctorExec(ctx, rt, append(append([]string{}, rt.ComposeArgs...), "version")...) == nil
 	}
 	add("compose", true, composeOK, "Selected runtime Compose response (3s timeout)", "Install or enable Compose for the selected container runtime")
 	env, configErr := config.LoadEnv(config.EnvPath())
-	_, composeErr := os.Stat(filepath.Join(config.DecepticonHome(), "docker-compose.yml"))
-	add("config", true, configErr == nil && composeErr == nil, "Readable configuration and Compose file presence", "Run `decepticon onboard` for a new install; for existing installs inspect `decepticon status` before changing configuration")
+	_, composeErr := os.Stat(filepath.Join(config.TectonHome(), "docker-compose.yml"))
+	add("config", true, configErr == nil && composeErr == nil, "Readable configuration and Compose file presence", "Run `tecton onboard` for a new install; for existing installs inspect `tecton status` before changing configuration")
 	authOK := configErr == nil && config.ValidateAuth(env) == nil
-	add("auth", true, authOK, "Configured authentication method (presence only; provider login validity is not tested)", "Run `decepticon onboard` to configure an authentication method")
+	add("auth", true, authOK, "Configured authentication method (presence only; provider login validity is not tested)", "Run `tecton onboard` to configure an authentication method")
 	client := &http.Client{Timeout: 3 * time.Second, CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse }}
 	graphCtx, cancelGraph := context.WithTimeout(ctx, 3*time.Second)
 	graphErr := health.ProbeLangGraph(graphCtx, env)
 	cancelGraph()
-	graphDetail := "Host LangGraph HTTP and decepticon assistant ready"
+	graphDetail := "Host LangGraph HTTP and tecton assistant ready"
 	if graphErr != nil {
 		graphDetail = graphErr.Error()
 	}
-	add("langgraph", true, graphErr == nil, graphDetail, "Inspect LANGGRAPH_PORT and published ports; compare host connectivity with container health using `decepticon logs langgraph`; retry `decepticon start --no-update`")
+	add("langgraph", true, graphErr == nil, graphDetail, "Inspect LANGGRAPH_PORT and published ports; compare host connectivity with container health using `tecton logs langgraph`; retry `tecton start --no-update`")
 	socket := infracontrol.HostSocketPath()
 	info, socketErr := os.Stat(socket)
-	add("opscontrol_socket", false, socketErr == nil && info.Mode()&os.ModeSocket != 0, "Opscontrol Unix socket presence", "Run `decepticon infracontrol status`; start with `decepticon start --no-update`")
+	add("opscontrol_socket", false, socketErr == nil && info.Mode()&os.ModeSocket != 0, "Opscontrol Unix socket presence", "Run `tecton infracontrol status`; start with `tecton start --no-update`")
 	transport := &http.Transport{DialContext: func(ctx context.Context, _, _ string) (net.Conn, error) {
 		return (&net.Dialer{Timeout: 3 * time.Second}).DialContext(ctx, "unix", socket)
 	}}
 	defer transport.CloseIdleConnections()
 	opsClient := &http.Client{Transport: transport, Timeout: 3 * time.Second}
-	add("opscontrol", false, doctorHTTP(ctx, opsClient, "http://opscontrol/v1/health"), "Opscontrol daemon health response", "Run `decepticon infracontrol status`; inspect `decepticon logs`")
+	add("opscontrol", false, doctorHTTP(ctx, opsClient, "http://opscontrol/v1/health"), "Opscontrol daemon health response", "Run `tecton infracontrol status`; inspect `tecton logs`")
 	for _, component := range []struct{ name, key, fallback string }{{"blue_sensor", "BLUE_SENSOR_URL", "http://127.0.0.1:18081"}, {"blue_monitor", "BLUE_MONITOR_URL", "http://127.0.0.1:18085"}} {
 		endpoint := config.Get(env, component.key, component.fallback)
 		detail := "No host endpoint configured; monitoring status unknown"
@@ -175,7 +175,7 @@ func diagnose(ctx context.Context) (doctorReport, containerruntime.Runtime) {
 			ok = doctorHTTP(ctx, client, endpoint+"/metrics")
 			detail = "Configured host endpoint health response"
 		}
-		add(component.name, false, ok, detail, "Run `decepticon logs`; configure a host-reachable "+component.key+" and retry `decepticon doctor`")
+		add(component.name, false, ok, detail, "Run `tecton logs`; configure a host-reachable "+component.key+" and retry `tecton doctor`")
 	}
 	return report, rt
 }

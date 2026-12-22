@@ -1,6 +1,6 @@
 //! Canonical subdomain list loaded from the embedded `subdomains.yaml` asset.
 //!
-//! Parity port of `decepticon.skill_audit.canonical`.
+//! Parity port of `tecton.skill_audit.canonical`.
 
 use std::collections::HashSet;
 use std::sync::LazyLock;

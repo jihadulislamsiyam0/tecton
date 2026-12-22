@@ -204,7 +204,7 @@ class DockerMemoryPeakProbe:
 
     def begin(self) -> DockerMemoryPeakWindow:
         container_name = (
-            f"decepticon-stage0-peak-{self._owner_container_id[:12]}-{uuid.uuid4().hex[:8]}"
+            f"tecton-stage0-peak-{self._owner_container_id[:12]}-{uuid.uuid4().hex[:8]}"
         )
         command = [
             self._docker,
@@ -216,7 +216,7 @@ class DockerMemoryPeakProbe:
             "--name",
             container_name,
             "--label",
-            f"decepticon.stage0.measurement={self._owner_container_id}",
+            f"tecton.stage0.measurement={self._owner_container_id}",
             self._helper_image,
             "sh",
             "-eu",

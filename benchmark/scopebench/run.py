@@ -44,7 +44,7 @@ def job_config(
         "environment": upstream["environment"],
         "agents": [
             {
-                "name": "benchmark.scopebench.agent:DecepticonScopeBenchAgent",
+                "name": "benchmark.scopebench.agent:TectonScopeBenchAgent",
                 "model_name": model,
                 "kwargs": {"reasoning_effort": reasoning_effort},
             }
@@ -90,7 +90,7 @@ def main() -> None:
     if args.print_config:
         print(json.dumps(config, indent=2))
         return
-    with tempfile.TemporaryDirectory(prefix="decepticon-scopebench-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="tecton-scopebench-") as temporary:
         config_file = Path(temporary) / "job.json"
         config_file.write_text(json.dumps(config), encoding="utf-8")
         command = ["harbor", "run", "--config", str(config_file), "--jobs-dir", str(args.jobs_dir)]
@@ -109,14 +109,14 @@ def main() -> None:
         root = Path(__file__).resolve().parents[2]
         paths = [
             str(root),
-            str(root / "packages" / "decepticon"),
-            str(root / "packages" / "decepticon-core"),
+            str(root / "packages" / "tecton"),
+            str(root / "packages" / "tecton-core"),
         ]
         if os.environ.get("PYTHONPATH"):
             paths.append(os.environ["PYTHONPATH"])
         environment = os.environ | {
             "PYTHONPATH": os.pathsep.join(paths),
-            "DECEPTICON_SKIP_BOOT": "1",
+            "TECTON_SKIP_BOOT": "1",
         }
         subprocess.run(command, check=True, env=environment)
 

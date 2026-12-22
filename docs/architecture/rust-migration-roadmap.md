@@ -2,7 +2,7 @@
 
 ## Current State of the Rust Port
 
-Decepticon already has a substantial, CI-verified Rust codebase (pinned to Rust `1.100`, edition `2024`) alongside the legacy Python packages (`packages/decepticon`, `packages/decepticon-core`, `packages/decepticon-sdk`):
+Tecton already has a substantial, CI-verified Rust codebase (pinned to Rust `1.100`, edition `2024`) alongside the legacy Python packages (`packages/tecton`, `packages/tecton-core`, `packages/tecton-sdk`):
 
 | Component | Path | Status | CI Coverage |
 | --- | --- | --- | --- |
@@ -13,22 +13,22 @@ Decepticon already has a substantial, CI-verified Rust codebase (pinned to Rust 
 | Runtime Benchmarks & Parity Harnesses | `benchmark/agent-runtime`, `tests/llm_http/rust`, `tests/agent_parity/rust` | Active parity & benchmark harnesses | Manual / benchmark runs |
 
 ### Remaining Python Surface
-- `packages/decepticon` (~800+ files): LangGraph server/graph definitions, operator CLI/compat shims, passive CT discovery, diagnostics, MCP server, defense/SIEM/EDR integrations, Skillogy graph builder & gRPC service.
-- `packages/decepticon-core`: Core types, RoE loader/wildcards, event store contracts, plugin registry.
-- `packages/decepticon-sdk`: Thin SDK host & scaffolding CLI.
+- `packages/tecton` (~800+ files): LangGraph server/graph definitions, operator CLI/compat shims, passive CT discovery, diagnostics, MCP server, defense/SIEM/EDR integrations, Skillogy graph builder & gRPC service.
+- `packages/tecton-core`: Core types, RoE loader/wildcards, event store contracts, plugin registry.
+- `packages/tecton-sdk`: Thin SDK host & scaffolding CLI.
 
 ---
 
 ## Completed in Phase 1 (`feat/rust-skill-audit-port`)
 
-- Ported `decepticon.skill_audit` and `decepticon.capabilities.contracts` to `decepticon_quantum_runtime::skill_audit` with zero new crate dependencies (`Cargo.lock` unchanged):
+- Ported `tecton.skill_audit` and `tecton.capabilities.contracts` to `tecton_quantum_runtime::skill_audit` with zero new crate dependencies (`Cargo.lock` unchanged):
   - YAML frontmatter parser (`frontmatter.rs`)
   - Canonical subdomain loader with embedded `subdomains.yaml` (`canonical.rs`) and alias resolver (`aliases.rs`)
   - Path-based offensive/non-offensive skill classifier (`path_kind.rs`)
   - MITRE ATT&CK / ICS / ATLAS classifier & list coercion (`mitre.rs`)
   - Strict `CapabilityContract` validator & corpus contract discovery (`contracts.rs`)
   - All 7 validation rules (`R-parse-error`, `R-missing-required`, `R-bad-subdomain`, `R-bad-mitre-format`, `R-no-attribution`, `R-duplicate-name`, `R-bad-capability-contract`)
-  - Corpus scanner & native CLI binary `skill_audit` (`--root`, `--mode warn|strict`, `--json`) with exit-code and output parity to `python -m decepticon.skill_audit`.
+  - Corpus scanner & native CLI binary `skill_audit` (`--root`, `--mode warn|strict`, `--json`) with exit-code and output parity to `python -m tecton.skill_audit`.
   - Full unit & real-corpus parity test suite (validating all 6 specialist capability lanes and syncing with Python's `subdomains.yaml`).
 
 ---
@@ -40,15 +40,15 @@ Decepticon already has a substantial, CI-verified Rust codebase (pinned to Rust 
 2. Add `rust` to the CodeQL matrix in `.github/workflows/security.yml` (with pinned Rust `1.100` setup) and add `cargo-audit` / `cargo-deny` advisory checks for `runtime/*` lockfiles.
 3. Add a `Makefile` target (`make skill-audit-rust`) and cut over CI skill auditing to the native `skill_audit` binary once validated in parallel.
 
-### Phase 3 — Core Engagement & Scope Utilities (`decepticon-core` + `decepticon`)
+### Phase 3 — Core Engagement & Scope Utilities (`tecton-core` + `tecton`)
 1. Port `passive_discovery.py` (CT-log `crt.sh` subdomain expansion with bounded host cap and strict root-suffix filtering) into `runtime/quantum-agent/src/engagement/passive_discovery.rs`.
 2. Port `authorization.py` (`validate_operator_roe` 1 MiB byte-identity check + required field checks) and `roe_materialization.py` into `runtime/quantum-agent/src/engagement/`.
 3. Port `diagnostics.py` into a native `quantum_diagnostics` subcommand/endpoint so operator health checks do not depend on the Python runtime.
 
 ### Phase 4 — Skillogy Graph Builder & Defense Tooling
-1. Port `decepticon.skillogy.builder` (SKILL.md -> Neo4j graph ingestion & STIX ATT&CK resolution) into `runtime/quantum-agent/src/skillogy/`, reusing `neo4rs` and the new `skill_audit` parser.
-2. Port `decepticon.tools.defense` (Blue Cell brief/conops and Splunk/Elastic/Sentinel/EDR read adapters) to Rust using `reqwest`.
+1. Port `tecton.skillogy.builder` (SKILL.md -> Neo4j graph ingestion & STIX ATT&CK resolution) into `runtime/quantum-agent/src/skillogy/`, reusing `neo4rs` and the new `skill_audit` parser.
+2. Port `tecton.tools.defense` (Blue Cell brief/conops and Splunk/Elastic/Sentinel/EDR read adapters) to Rust using `reqwest`.
 
 ### Phase 5 — MCP Server & Python Deprecation Cutover
-1. Port `decepticon.mcp_server` to a native Rust MCP server binary backed directly by `decepticon-quantum-runtime`.
-2. Retire the Python `langgraph` runtime container once all specialist graphs and MCP surfaces reach 100% parity under `tests/agent_parity/rust`, keeping `decepticon-sdk` as an optional thin Python client if needed.
+1. Port `tecton.mcp_server` to a native Rust MCP server binary backed directly by `tecton-quantum-runtime`.
+2. Retire the Python `langgraph` runtime container once all specialist graphs and MCP surfaces reach 100% parity under `tests/agent_parity/rust`, keeping `tecton-sdk` as an optional thin Python client if needed.

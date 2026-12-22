@@ -17,8 +17,8 @@
  * For ``plugins`` that means ``vulnresearch`` becomes selectable.
  *
  * Persistence: runtime-only. Bundles activated here do NOT survive a
- * ``decepticon restart``. To make a selection permanent, set
- * ``DECEPTICON_PLUGINS=standard,plugins`` in ``~/.decepticon/.env``.
+ * ``tecton restart``. To make a selection permanent, set
+ * ``TECTON_PLUGINS=standard,plugins`` in ``~/.tecton/.env``.
  */
 
 import type { Command } from "./types.js";
@@ -42,7 +42,7 @@ interface ToggleResponse {
 }
 
 function apiBase(): string {
-  return process.env.DECEPTICON_API_URL || "http://localhost:2024";
+  return process.env.TECTON_API_URL || "http://localhost:2024";
 }
 
 function formatList(data: ListResponse): string {
@@ -66,9 +66,9 @@ function formatList(data: ListResponse): string {
   lines.push("  /agent <orchestrator>     Switch active orchestrator after enabling");
   lines.push("");
   lines.push(
-    "Activations are runtime-only. To persist across `decepticon restart`,",
+    "Activations are runtime-only. To persist across `tecton restart`,",
   );
-  lines.push("set DECEPTICON_PLUGINS in ~/.decepticon/.env (e.g. standard,plugins).");
+  lines.push("set TECTON_PLUGINS in ~/.tecton/.env (e.g. standard,plugins).");
   return lines.join("\n");
 }
 
@@ -101,12 +101,12 @@ const plugins: Command = {
     if (!sub) {
       void (async () => {
         try {
-          const data = await getJson<ListResponse>(`${apiBase()}/_decepticon/bundles`);
+          const data = await getJson<ListResponse>(`${apiBase()}/_tecton/bundles`);
           ctx.addSystemEvent(formatList(data));
         } catch (err) {
           ctx.addSystemEvent(
             `Could not reach plugin bundles API at ${apiBase()}: ${err instanceof Error ? err.message : String(err)}\n` +
-              "Is the decepticon stack running?",
+              "Is the tecton stack running?",
           );
         }
       })();
@@ -128,12 +128,12 @@ const plugins: Command = {
 
     void (async () => {
       try {
-        const inventory = await getJson<ListResponse>(`${apiBase()}/_decepticon/bundles`);
+        const inventory = await getJson<ListResponse>(`${apiBase()}/_tecton/bundles`);
         if (inventory.toggle_supported === false) {
           ctx.addSystemEvent("Bundle changes are unavailable in this Rust runtime. Plugin graphs and runtime activation are not implemented yet.");
           return;
         }
-        const url = `${apiBase()}/_decepticon/bundles/${encodeURIComponent(bundle)}/${sub}`;
+        const url = `${apiBase()}/_tecton/bundles/${encodeURIComponent(bundle)}/${sub}`;
         const data = await getJson<ToggleResponse>(url, { method: "POST" });
 
         const verb = sub === "enable" ? "enabled" : "disabled";

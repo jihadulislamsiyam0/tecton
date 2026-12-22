@@ -18,10 +18,10 @@ use crate::work_store::{
     SandboxBinding, SandboxBindingInput, SandboxReconciliationClaim, WorkStore, WorkStoreError,
 };
 
-const BINDING_LABEL: &str = "decepticon-binding";
-const WORK_ID_LABEL: &str = "decepticon-work-id";
-const OWNER_NONCE_LABEL: &str = "decepticon-owner-nonce";
-const INTENT_ID_LABEL: &str = "decepticon-intent-id";
+const BINDING_LABEL: &str = "tecton-binding";
+const WORK_ID_LABEL: &str = "tecton-work-id";
+const OWNER_NONCE_LABEL: &str = "tecton-owner-nonce";
+const INTENT_ID_LABEL: &str = "tecton-intent-id";
 const PAGE_SIZE: i32 = 1_000;
 const RPC_TIMEOUT: Duration = Duration::from_secs(30);
 
@@ -834,11 +834,11 @@ mod tests {
                 operator_action_id: "00000000-0000-4000-8000-000000000076".into(),
                 roe_sha256: format!("{:x}", Sha256::digest(&roe_document)),
                 policy_sha256: compiled.canonical_hash,
-                sandbox_image: PinnedSandboxImage::parse("ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa").unwrap(),
+                sandbox_image: PinnedSandboxImage::parse("ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa").unwrap(),
                 created_at: "2026-12-21T00:00:00Z".into(),
             },
             attempt_id: "00000000-0000-4000-8000-000000000077".into(),
-            canonical_workspace: std::env::temp_dir().join("decepticon-unit3"),
+            canonical_workspace: std::env::temp_dir().join("tecton-unit3"),
             roe_document,
         }
     }

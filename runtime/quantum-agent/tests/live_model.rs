@@ -1,7 +1,7 @@
 use std::{collections::BTreeSet, env, fs, time::Duration};
 
-use decepticon_quantum_runtime::model_inventory::fetch_proxy_routes;
-use decepticon_quantum_runtime::role_models::RoleModelCatalog;
+use tecton_quantum_runtime::model_inventory::fetch_proxy_routes;
+use tecton_quantum_runtime::role_models::RoleModelCatalog;
 use quantum_agent_harness::prelude::{ChatModel, ChatOpenAi, OpenAiConfig};
 use quantum_agent_harness::quantum_agent_llm::chat_model::ModelRequest;
 use serde_json::{Value, json};
@@ -31,8 +31,8 @@ fn has_content(message: &Value) -> bool {
 #[tokio::test]
 #[ignore = "requires a running LiteLLM proxy with only the test Ollama model registered"]
 async fn live_ollama_only_inventory_selects_local_model() {
-    let base_url = required("DECEPTICON_LIVE_MODEL_BASE_URL");
-    let key = required("DECEPTICON_LIVE_MODEL_KEY");
+    let base_url = required("TECTON_LIVE_MODEL_BASE_URL");
+    let key = required("TECTON_LIVE_MODEL_KEY");
     let model = required("OLLAMA_MODEL");
     let expected = format!("ollama_chat/{model}");
     let routes = fetch_proxy_routes(&base_url, &key)
@@ -54,32 +54,32 @@ async fn live_ollama_only_inventory_selects_local_model() {
 #[tokio::test]
 #[ignore = "requires a live OpenAI-compatible provider and an API key file"]
 async fn configured_role_completes_with_real_model() {
-    let base_url = required("DECEPTICON_LIVE_MODEL_BASE_URL");
-    let explicit_model = env::var("DECEPTICON_LIVE_MODEL_MODEL")
+    let base_url = required("TECTON_LIVE_MODEL_BASE_URL");
+    let explicit_model = env::var("TECTON_LIVE_MODEL_MODEL")
         .ok()
         .filter(|value| !value.trim().is_empty());
-    let key_file = required("DECEPTICON_LIVE_MODEL_KEY_FILE");
-    let role = env::var("DECEPTICON_LIVE_MODEL_ROLE").unwrap_or_else(|_| "decepticon".into());
+    let key_file = required("TECTON_LIVE_MODEL_KEY_FILE");
+    let role = env::var("TECTON_LIVE_MODEL_ROLE").unwrap_or_else(|_| "tecton".into());
 
     assert!(
         fs::read_to_string(&key_file).is_ok_and(|key| !key.trim().is_empty()),
-        "DECEPTICON_LIVE_MODEL_KEY_FILE must name a readable nonempty file"
+        "TECTON_LIVE_MODEL_KEY_FILE must name a readable nonempty file"
     );
     if explicit_model.is_none() {
         assert_eq!(
-            env::var("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE").as_deref(),
+            env::var("TECTON_QUANTUM_MODEL_ROUTE_MODE").as_deref(),
             Ok("litellm"),
-            "profile-selected aliases require DECEPTICON_QUANTUM_MODEL_ROUTE_MODE=litellm"
+            "profile-selected aliases require TECTON_QUANTUM_MODEL_ROUTE_MODE=litellm"
         );
     }
     let env = |key: &str| match key {
-        "DECEPTICON_FORCED_MODEL" | "DECEPTICON_DESKTOP_MODEL" => None,
-        "DECEPTICON_QUANTUM_MODEL" => explicit_model.clone(),
+        "TECTON_FORCED_MODEL" | "TECTON_DESKTOP_MODEL" => None,
+        "TECTON_QUANTUM_MODEL" => explicit_model.clone(),
         _ => env::var(key).ok(),
     };
     let catalog = RoleModelCatalog::builtin();
     let assignments =
-        if env::var("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE").as_deref() == Ok("litellm") {
+        if env::var("TECTON_QUANTUM_MODEL_ROUTE_MODE").as_deref() == Ok("litellm") {
             let key = fs::read_to_string(&key_file).expect("read proxy key");
             let routes = fetch_proxy_routes(&base_url, &key)
                 .await
@@ -91,7 +91,7 @@ async fn configured_role_completes_with_real_model() {
         .expect("role model assignment must resolve");
     let assignment = assignments
         .get(&role)
-        .unwrap_or_else(|| panic!("unknown DECEPTICON_LIVE_MODEL_ROLE: {role}"));
+        .unwrap_or_else(|| panic!("unknown TECTON_LIVE_MODEL_ROLE: {role}"));
     if let Some(model_name) = &explicit_model {
         assert_eq!(&assignment.primary, model_name);
     }

@@ -1,6 +1,6 @@
 # Host seam integration with current OSS main — 2026-11-11
 
-For [#1170](https://github.com/BitterSecurity/Decepticon/pull/1170), source
+For [#1170](https://github.com/BitterSecurity/Tecton/pull/1170), source
 `895f649ef40ab86e9efa5480b0700e283417b428` combines fetched main
 `fcfc9281e556e4963d578ad895feb75b73c5cf7e` with reviewed PR head
 `2107a90108ef7be10086b360de491c3953e7be10`. Only `CHAGELOG.md` conflicted;
@@ -14,7 +14,7 @@ CLI and shared streaming package remain. SaaS uses its own dashboard; its
 source search revealed no consumer of the removed OSS dashboard entry points.
 The seven host-seam consumers and strict discovery/refusal semantics retain
 the reviewed implementation. The private provider is separately integrated by
-[SaaS #1709](https://github.com/BitterSecurity/decepticon-saas/pull/1709);
+[SaaS #1709](https://github.com/BitterSecurity/tecton-saas/pull/1709);
 consuming a seam-bearing engine still requires that provider in the actual image.
 
 ## Direct qualification

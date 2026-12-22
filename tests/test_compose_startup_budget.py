@@ -43,9 +43,9 @@ def _rendered_services(tmp_path: Path, env: dict[str, str]) -> dict:
 @pytest.mark.parametrize("budget", [None, "", "600", "1200"])
 def test_health_startup_grace_respects_operator_budget(tmp_path: Path, budget: str | None) -> None:
     env = os.environ.copy()
-    env.pop("DECEPTICON_STARTUP_TIMEOUT_SECONDS", None)
+    env.pop("TECTON_STARTUP_TIMEOUT_SECONDS", None)
     if budget is not None:
-        env["DECEPTICON_STARTUP_TIMEOUT_SECONDS"] = budget
+        env["TECTON_STARTUP_TIMEOUT_SECONDS"] = budget
     services = _rendered_services(tmp_path, env)
     for name in ("litellm", "langgraph"):
         health = services[name]["healthcheck"]
@@ -70,14 +70,14 @@ def test_time_window_resumer_health_probes_the_langgraph_service(tmp_path: Path)
 
 def test_langgraph_memory_limits_default_and_override(tmp_path: Path) -> None:
     env = os.environ.copy()
-    env.pop("DECEPTICON_LANGGRAPH_MEM_LIMIT", None)
-    env.pop("DECEPTICON_LANGGRAPH_MEMSWAP_LIMIT", None)
+    env.pop("TECTON_LANGGRAPH_MEM_LIMIT", None)
+    env.pop("TECTON_LANGGRAPH_MEMSWAP_LIMIT", None)
     default_lg = _rendered_services(tmp_path, env)["langgraph"]
     assert default_lg["mem_limit"] == 4 * 1024**3
     assert default_lg["memswap_limit"] == 8 * 1024**3
 
-    env["DECEPTICON_LANGGRAPH_MEM_LIMIT"] = "6g"
-    env["DECEPTICON_LANGGRAPH_MEMSWAP_LIMIT"] = "12g"
+    env["TECTON_LANGGRAPH_MEM_LIMIT"] = "6g"
+    env["TECTON_LANGGRAPH_MEMSWAP_LIMIT"] = "12g"
     custom_lg = _rendered_services(tmp_path, env)["langgraph"]
     assert custom_lg["mem_limit"] == 6 * 1024**3
     assert custom_lg["memswap_limit"] == 12 * 1024**3

@@ -347,7 +347,7 @@ impl WorkRuntime {
             Connection::Owned(child) => self
                 .client
                 .request(method, format!("http://127.0.0.1:{}{path}", child.port))
-                .header("x-decepticon-work-auth", &child.token),
+                .header("x-tecton-work-auth", &child.token),
             Connection::Attached(client) => {
                 client.request(method, format!("http://localhost{path}"))
             }
@@ -603,9 +603,9 @@ mod tests {
 
     #[tokio::test]
     async fn native_work_host_attaches_to_existing_service() {
-        let binary = PathBuf::from(std::env::var_os("DECEPTICON_DESKTOP_WORK_SERVER").unwrap());
+        let binary = PathBuf::from(std::env::var_os("TECTON_DESKTOP_WORK_SERVER").unwrap());
         let temporary = tempfile::tempdir().unwrap();
-        let home = temporary.path().join("decepticon-home");
+        let home = temporary.path().join("tecton-home");
         let first = WorkRuntime::new(binary.clone(), home.clone());
         let created: WorkView = first
             .request(

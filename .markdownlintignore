@@ -4,4 +4,4 @@ dist/
 build/
 .next/
 **/CHAGELOG.md
-packages/decepticon/decepticon/skills/standard/decepticon/engagement-bundle/
+packages/tecton/tecton/skills/standard/tecton/engagement-bundle/

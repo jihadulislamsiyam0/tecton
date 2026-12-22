@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
 )
 
 type desktopModelRuntime struct {
@@ -81,10 +81,10 @@ func parseDesktopRuntime(serve bool) (*desktopModelRuntime, error) {
 	if !serve {
 		return nil, nil
 	}
-	provider := os.Getenv("DECEPTICON_DESKTOP_PROVIDER")
-	model := os.Getenv("DECEPTICON_DESKTOP_MODEL")
-	key := os.Getenv("DECEPTICON_DESKTOP_API_KEY")
-	authFile := os.Getenv("DECEPTICON_DESKTOP_AUTH_FILE")
+	provider := os.Getenv("TECTON_DESKTOP_PROVIDER")
+	model := os.Getenv("TECTON_DESKTOP_MODEL")
+	key := os.Getenv("TECTON_DESKTOP_API_KEY")
+	authFile := os.Getenv("TECTON_DESKTOP_AUTH_FILE")
 	if provider == "" && model == "" && key == "" && authFile == "" {
 		return nil, nil
 	}
@@ -104,7 +104,7 @@ func parseDesktopRuntime(serve bool) (*desktopModelRuntime, error) {
 		if !strings.HasPrefix(model, "ollama_chat/") || key != "" {
 			return nil, fmt.Errorf("Desktop Ollama requires an ollama_chat model and no API key")
 		}
-		base := os.Getenv("DECEPTICON_DESKTOP_OLLAMA_BASE")
+		base := os.Getenv("TECTON_DESKTOP_OLLAMA_BASE")
 		if base != "" {
 			endpoint, err := url.Parse(base)
 			if err != nil || endpoint.Scheme != "http" || endpoint.User != nil || endpoint.Path != "" || endpoint.RawQuery != "" || endpoint.Fragment != "" {
@@ -157,9 +157,9 @@ func applyDesktopAccountFile(selected *desktopModelRuntime, credentialFallback s
 }
 
 func writeDesktopRuntimeOverlay(home string, selected *desktopModelRuntime) (string, error) {
-	image := os.Getenv("DECEPTICON_DESKTOP_AGENT_IMAGE")
+	image := os.Getenv("TECTON_DESKTOP_AGENT_IMAGE")
 	if image != "" {
-		const prefix = "decepticon-desktop-agent:sha-"
+		const prefix = "tecton-desktop-agent:sha-"
 		revision := strings.TrimPrefix(image, prefix)
 		if !strings.HasPrefix(image, prefix) || len(revision) != 40 || strings.Trim(revision, "0123456789abcdef") != "" {
 			return "", fmt.Errorf("invalid native Desktop agent image")
@@ -175,8 +175,8 @@ func writeDesktopRuntimeOverlay(home string, selected *desktopModelRuntime) (str
 	}
 	path := file.Name()
 	defer file.Close()
-	model := "${DECEPTICON_DESKTOP_MODEL:?Desktop model missing}"
-	serviceEnv := "      DECEPTICON_MODEL: " + model + "\n" + "      DECEPTICON_DESKTOP_MODEL: " + model + "\n"
+	model := "${TECTON_DESKTOP_MODEL:?Desktop model missing}"
+	serviceEnv := "      TECTON_MODEL: " + model + "\n" + "      TECTON_DESKTOP_MODEL: " + model + "\n"
 	if selected.provider == "ollama" {
 		base := selected.ollamaBase
 		if base == "" {
@@ -185,20 +185,20 @@ func writeDesktopRuntimeOverlay(home string, selected *desktopModelRuntime) (str
 		serviceEnv += "      OLLAMA_API_BASE: " + base + "\n"
 		serviceEnv += "      OLLAMA_MODEL: " + strings.TrimPrefix(selected.model, "ollama_chat/") + "\n"
 	} else if selected.provider == "chatgpt" {
-		serviceEnv += "      DECEPTICON_AUTH_CHATGPT: 'true'\n"
-		serviceEnv += "      DECEPTICON_AUTH_PRIORITY: openai_oauth\n"
+		serviceEnv += "      TECTON_AUTH_CHATGPT: 'true'\n"
+		serviceEnv += "      TECTON_AUTH_PRIORITY: openai_oauth\n"
 	} else if selected.provider == "claude_code" {
-		serviceEnv += "      DECEPTICON_AUTH_CLAUDE_CODE: 'true'\n"
-		serviceEnv += "      DECEPTICON_AUTH_PRIORITY: anthropic_oauth\n"
+		serviceEnv += "      TECTON_AUTH_CLAUDE_CODE: 'true'\n"
+		serviceEnv += "      TECTON_AUTH_PRIORITY: anthropic_oauth\n"
 	} else {
-		serviceEnv += "      " + selected.keyEnv + ": ${DECEPTICON_DESKTOP_API_KEY:?Desktop credential missing}\n"
+		serviceEnv += "      " + selected.keyEnv + ": ${TECTON_DESKTOP_API_KEY:?Desktop credential missing}\n"
 		if selected.provider == "google" {
-			serviceEnv += "      GEMINI_API_KEY: ${DECEPTICON_DESKTOP_API_KEY:?Desktop credential missing}\n"
+			serviceEnv += "      GEMINI_API_KEY: ${TECTON_DESKTOP_API_KEY:?Desktop credential missing}\n"
 		}
 	}
 	agentEnv := serviceEnv
 	if selected.provider == "ollama" {
-		agentEnv += "      DECEPTICON_LLM__TIMEOUT: '600'\n"
+		agentEnv += "      TECTON_LLM__TIMEOUT: '600'\n"
 	}
 	agentService := "  langgraph:\n"
 	if image != "" {

@@ -65,12 +65,12 @@ pub async fn resolve(
     env: &impl Fn(&str) -> Option<String>,
     skip_inventory: bool,
 ) -> Result<ResolvedModelRoute, String> {
-    let mode = RouteMode::parse(env("DECEPTICON_QUANTUM_MODEL_ROUTE_MODE"))?;
-    let base_url = env("DECEPTICON_QUANTUM_MODEL_BASE_URL")
+    let mode = RouteMode::parse(env("TECTON_QUANTUM_MODEL_ROUTE_MODE"))?;
+    let base_url = env("TECTON_QUANTUM_MODEL_BASE_URL")
         .filter(|value| !value.trim().is_empty())
         .ok_or("Quantum model base URL is not configured")?;
     validate_url(&base_url, mode)?;
-    let key_file = env("DECEPTICON_QUANTUM_MODEL_KEY_FILE")
+    let key_file = env("TECTON_QUANTUM_MODEL_KEY_FILE")
         .filter(|value| !value.trim().is_empty())
         .ok_or("Quantum model key file is not configured")?;
     let key =
@@ -80,9 +80,9 @@ pub async fn resolve(
     }
     if mode == RouteMode::Direct
         && [
-            "DECEPTICON_FORCED_MODEL",
-            "DECEPTICON_DESKTOP_MODEL",
-            "DECEPTICON_QUANTUM_MODEL",
+            "TECTON_FORCED_MODEL",
+            "TECTON_DESKTOP_MODEL",
+            "TECTON_QUANTUM_MODEL",
         ]
         .iter()
         .all(|name| env(name).is_none_or(|value| value.trim().is_empty()))

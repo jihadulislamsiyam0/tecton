@@ -10,7 +10,7 @@ use crate::sandbox::client::{SandboxDaemonClient, normalize_workspace};
 use crate::sandbox::local::LocalBindingResolver;
 use crate::sandbox::shell::shell_quote;
 
-const ENGINE: &str = "/usr/local/bin/decepticon-sandbox-scanner";
+const ENGINE: &str = "/usr/local/bin/tecton-sandbox-scanner";
 const DEFAULT_TIMEOUT: i64 = 120;
 
 type ClientResolver =
@@ -321,7 +321,7 @@ mod tests {
         assert_eq!(calls[0].2, 130.0);
         assert_eq!(
             calls[0].1["command"],
-            "/usr/local/bin/decepticon-sandbox-scanner '/workspace/eng/a'\"'\"'; touch /tmp/escaped; #' --shard-idx 0 --shard-total 1 --extensions 'py'\"'\"'; touch /tmp/escaped; #' --max-files 5000 --max-hits 400"
+            "/usr/local/bin/tecton-sandbox-scanner '/workspace/eng/a'\"'\"'; touch /tmp/escaped; #' --shard-idx 0 --shard-total 1 --extensions 'py'\"'\"'; touch /tmp/escaped; #' --max-files 5000 --max-hits 400"
         );
     }
 
@@ -403,10 +403,10 @@ mod tests {
         use crate::sandbox::roe::{PolicyOptions, read_workspace_policy, sandbox_name};
         use openshell_sdk::{ClientConfig, DeleteOptions, OpenShellClient};
 
-        let endpoint = std::env::var("DECEPTICON_OPENSHELL_ENDPOINT")
-            .expect("set DECEPTICON_OPENSHELL_ENDPOINT for the live scanner test");
-        let image = std::env::var("DECEPTICON_OPENSHELL_IMAGE")
-            .expect("set DECEPTICON_OPENSHELL_IMAGE for the live scanner test");
+        let endpoint = std::env::var("TECTON_OPENSHELL_ENDPOINT")
+            .expect("set TECTON_OPENSHELL_ENDPOINT for the live scanner test");
+        let image = std::env::var("TECTON_OPENSHELL_IMAGE")
+            .expect("set TECTON_OPENSHELL_IMAGE for the live scanner test");
         let fixture = tempfile::tempdir().expect("unique live scanner workspace");
         std::fs::create_dir(fixture.path().join("plan")).expect("plan directory");
         std::fs::write(
@@ -431,7 +431,7 @@ mod tests {
             .await
             .expect("connect to isolated OpenShell gateway");
         let options = PolicyOptions::from_values(&HashMap::from([(
-            "DECEPTICON_OSINT_EGRESS_HOSTS".into(),
+            "TECTON_OSINT_EGRESS_HOSTS".into(),
             String::new(),
         )]))
         .expect("local-only policy options");

@@ -22,7 +22,7 @@ it("shows only configured routes and never includes credential text", () => {
 
 it("requires the OAuth opt-in and excludes placeholder keys", () => {
   expect(isConfiguredModel("auth/gpt-6.1-sol", {})).toBe(false);
-  expect(isConfiguredModel("auth/gpt-6.1-sol", { DECEPTICON_AUTH_CHATGPT: "true" })).toBe(true);
+  expect(isConfiguredModel("auth/gpt-6.1-sol", { TECTON_AUTH_CHATGPT: "true" })).toBe(true);
   expect(isConfiguredModel("anthropic/claude-sonnet-4-6", { ANTHROPIC_API_KEY: "your-anthropic-key-here" })).toBe(false);
   expect(isConfiguredModel("anthropic/claude-sonnet-4-6", { ANTHROPIC_API_KEY: `sk-ant-${"example".repeat(5)}` })).toBe(false);
 });
@@ -30,7 +30,7 @@ it("requires the OAuth opt-in and excludes placeholder keys", () => {
 it("preserves locally configured Ollama and custom endpoint IDs", () => {
   const groups = configuredModelGroups(models, { OLLAMA_API_BASE: "http://localhost:11434", OLLAMA_MODEL: "qwen3-coder:30b",
     CUSTOM_OPENAI_API_BASE: "http://localhost:9000/v1", CUSTOM_OPENAI_API_KEY: "x".repeat(30),
-    DECEPTICON_LITELLM_MODELS: "custom/my-model" });
+    TECTON_LITELLM_MODELS: "custom/my-model" });
   expect(groups.Local).toEqual(["ollama_chat/qwen3-coder:30b"]);
   expect(groups["Configured custom / local"]).toContain("custom/my-model");
 });
@@ -47,21 +47,21 @@ it("rejects every shared placeholder form in keys", () => {
 it("blocks LM Studio when a real base sits next to a placeholder model", () => {
   // The shipped-template shape behind first-response drop-off.
   const template = { LMSTUDIO_API_BASE: "http://localhost:1234/v1", LMSTUDIO_MODEL: "your-lmstudio-model-here",
-    DECEPTICON_MODEL: "lm_studio/qwen2.5-coder-7b-instruct" };
+    TECTON_MODEL: "lm_studio/qwen2.5-coder-7b-instruct" };
   expect(isConfiguredModel("lm_studio/qwen2.5-coder-7b-instruct", template)).toBe(false);
   expect(configuredModelGroups(models, template)).toEqual({});
   // Placeholder base + real model is equally unconfigured.
   expect(isConfiguredModel("lm_studio/qwen2.5-coder-7b-instruct",
     { LMSTUDIO_API_BASE: "your-lmstudio-base-here", LMSTUDIO_MODEL: "qwen2.5-coder-7b-instruct",
-      DECEPTICON_MODEL: "lm_studio/qwen2.5-coder-7b-instruct" })).toBe(false);
+      TECTON_MODEL: "lm_studio/qwen2.5-coder-7b-instruct" })).toBe(false);
   // Base only (empty model) and model only (empty base) stay configured.
   expect(isConfiguredModel("lm_studio/qwen2.5-coder-7b-instruct",
-    { LMSTUDIO_API_BASE: "http://localhost:1234/v1", DECEPTICON_MODEL: "lm_studio/qwen2.5-coder-7b-instruct" })).toBe(true);
+    { LMSTUDIO_API_BASE: "http://localhost:1234/v1", TECTON_MODEL: "lm_studio/qwen2.5-coder-7b-instruct" })).toBe(true);
   expect(isConfiguredModel("lm_studio/my-loaded-model",
-    { LMSTUDIO_MODEL: "my-loaded-model", DECEPTICON_MODEL: "lm_studio/my-loaded-model" })).toBe(true);
+    { LMSTUDIO_MODEL: "my-loaded-model", TECTON_MODEL: "lm_studio/my-loaded-model" })).toBe(true);
   // A placeholder model id itself is never selectable.
   expect(isConfiguredModel("lm_studio/your-lmstudio-model-here",
-    { LMSTUDIO_API_BASE: "http://localhost:1234/v1", DECEPTICON_MODEL: "lm_studio/your-lmstudio-model-here" })).toBe(false);
+    { LMSTUDIO_API_BASE: "http://localhost:1234/v1", TECTON_MODEL: "lm_studio/your-lmstudio-model-here" })).toBe(false);
 });
 
 it("applies the same semantics to Ollama and llama.cpp", () => {
@@ -76,15 +76,15 @@ it("applies the same semantics to Ollama and llama.cpp", () => {
     .toEqual(["ollama_chat/qwen3-coder:30b"]);
   expect(isConfiguredModel("llamacpp/qwen2.5-coder-7b-instruct-q4_k_m",
     { LLAMACPP_API_BASE: "http://localhost:8080/v1", LLAMACPP_MODEL: "your-llamacpp-model-here",
-      DECEPTICON_MODEL: "llamacpp/qwen2.5-coder-7b-instruct-q4_k_m" })).toBe(false);
+      TECTON_MODEL: "llamacpp/qwen2.5-coder-7b-instruct-q4_k_m" })).toBe(false);
   expect(isConfiguredModel("llamacpp/qwen2.5-coder-7b-instruct-q4_k_m",
     { LLAMACPP_API_BASE: "http://localhost:8080/v1",
-      DECEPTICON_MODEL: "llamacpp/qwen2.5-coder-7b-instruct-q4_k_m" })).toBe(true);
+      TECTON_MODEL: "llamacpp/qwen2.5-coder-7b-instruct-q4_k_m" })).toBe(true);
 });
 
 it("blocks custom, Ollama Cloud, and compat placeholders", () => {
   const custom = { CUSTOM_OPENAI_API_BASE: "http://localhost:9000/v1", CUSTOM_OPENAI_API_KEY: "x".repeat(30),
-    DECEPTICON_LITELLM_MODELS: "custom/my-model" };
+    TECTON_LITELLM_MODELS: "custom/my-model" };
   expect(isConfiguredModel("custom/my-model", custom)).toBe(true);
   expect(isConfiguredModel("custom/my-model", { ...custom, CUSTOM_OPENAI_MODEL: "your-custom-model-here" })).toBe(false);
   expect(isConfiguredModel("custom/my-model", { ...custom, CUSTOM_OPENAI_MODEL: "my-model" })).toBe(true);
@@ -112,7 +112,7 @@ it("blocks custom, Ollama Cloud, and compat placeholders", () => {
 
 it("never offers placeholder dynamic model ids", () => {
   const groups = configuredModelGroups(models, {
-    DECEPTICON_LITELLM_MODELS: "lm_studio/your-model-here,custom/real-model",
+    TECTON_LITELLM_MODELS: "lm_studio/your-model-here,custom/real-model",
     CUSTOM_OPENAI_API_BASE: "http://localhost:9000/v1", CUSTOM_OPENAI_API_KEY: "x".repeat(30),
     VLLM_API_BASE: "http://localhost:8000/v1", VLLM_MODEL: "your-vllm-model-here",
   });
@@ -145,15 +145,15 @@ it("requires real companion fields for Azure, Vertex, and Cloudflare", () => {
 
 it("rejects placeholder OAuth env tokens", () => {
   expect(isConfiguredModel("auth/claude-sonnet-5",
-    { DECEPTICON_AUTH_CLAUDE_CODE: "true", ANTHROPIC_OAUTH_TOKEN: "your-claude-oauth-token-here" })).toBe(false);
+    { TECTON_AUTH_CLAUDE_CODE: "true", ANTHROPIC_OAUTH_TOKEN: "your-claude-oauth-token-here" })).toBe(false);
   expect(isConfiguredModel("auth/claude-sonnet-5",
-    { DECEPTICON_AUTH_CLAUDE_CODE: "true", ANTHROPIC_OAUTH_TOKEN: "x".repeat(30) })).toBe(true);
+    { TECTON_AUTH_CLAUDE_CODE: "true", ANTHROPIC_OAUTH_TOKEN: "x".repeat(30) })).toBe(true);
   // Empty token stays neutral: the credential file lives on the host.
-  expect(isConfiguredModel("auth/claude-sonnet-5", { DECEPTICON_AUTH_CLAUDE_CODE: "true" })).toBe(true);
+  expect(isConfiguredModel("auth/claude-sonnet-5", { TECTON_AUTH_CLAUDE_CODE: "true" })).toBe(true);
   expect(isConfiguredModel("gemini-sub/gemini-2.5-pro",
-    { DECEPTICON_AUTH_GEMINI: "true", GEMINI_ACCESS_TOKEN: "your-gemini-access-token-here" })).toBe(false);
+    { TECTON_AUTH_GEMINI: "true", GEMINI_ACCESS_TOKEN: "your-gemini-access-token-here" })).toBe(false);
   expect(isConfiguredModel("copilot/gpt-5.5",
-    { DECEPTICON_AUTH_COPILOT: "true", COPILOT_ACCESS_TOKEN: "your-copilot-token-here",
+    { TECTON_AUTH_COPILOT: "true", COPILOT_ACCESS_TOKEN: "your-copilot-token-here",
       COPILOT_REFRESH_TOKEN: "x".repeat(30) })).toBe(true);
 });
 
@@ -162,7 +162,7 @@ it("reads the mounted Compose config without returning keys in model choices", (
   const path = join(directory, ".env");
   const secret = `sk-ant-${"b".repeat(40)}`;
   writeFileSync(path, `ANTHROPIC_API_KEY=${secret}\n`);
-  vi.stubEnv("DECEPTICON_COMPOSE_ENV_FILE", path);
+  vi.stubEnv("TECTON_COMPOSE_ENV_FILE", path);
   try {
     expect(configuredModelGroups(models, modelEnvironment()).Anthropic).toEqual(["anthropic/claude-sonnet-4-6"]);
   } finally { rmSync(directory, { recursive: true, force: true }); }

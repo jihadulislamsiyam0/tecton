@@ -9,7 +9,7 @@ import (
 
 func TestComposeOverlayRequiresExistingSocket(t *testing.T) {
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("TECTON_HOME", home)
 	if err := writeComposeOverlay(); err != nil {
 		t.Fatal(err)
 	}
@@ -18,7 +18,7 @@ func TestComposeOverlayRequiresExistingSocket(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, required := range []string{
-		"${DECEPTICON_OPSCONTROL_SOCK_HOST}:/var/run/decepticon-ops.sock",
+		"${TECTON_OPSCONTROL_SOCK_HOST}:/var/run/tecton-ops.sock",
 	} {
 		if !strings.Contains(string(body), required) {
 			t.Errorf("socket overlay missing %q: %s", required, body)

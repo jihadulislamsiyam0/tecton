@@ -23,28 +23,28 @@ jobs:
       - name: Install pinned Rust toolchain
         run: rustup toolchain install 1.100 --profile minimal
       - name: Build LiteLLM image
-        run: docker build -f containers/litellm.Dockerfile -t decepticon-litellm:inventory-ci .
+        run: docker build -f containers/litellm.Dockerfile -t tecton-litellm:inventory-ci .
       - name: Start Ollama-only proxy
         run: |
-          docker run -d --name decepticon-litellm-inventory-ci \
+          docker run -d --name tecton-litellm-inventory-ci \
             -p 127.0.0.1:4000:4000 \
             -v "$PWD/config/litellm.yaml:/app/config.yaml:ro" \
-            -e LITELLM_MASTER_KEY=sk-decepticon-inventory-ci \
+            -e LITELLM_MASTER_KEY=sk-tecton-inventory-ci \
             -e OLLAMA_MODEL=qwen2.5:0.5b \
             -e OLLAMA_API_BASE=http://host.docker.internal:11434 \
-            --entrypoint python decepticon-litellm:inventory-ci \
+            --entrypoint python tecton-litellm:inventory-ci \
             /app/litellm_startup.py --config /app/config.yaml --port 4000
       - name: Query live proxy and resolve Rust roles
         working-directory: runtime/quantum-agent
         env:
-          DECEPTICON_LIVE_MODEL_BASE_URL: http://127.0.0.1:4000/v1
-          DECEPTICON_LIVE_MODEL_KEY: sk-decepticon-inventory-ci
+          TECTON_LIVE_MODEL_BASE_URL: http://127.0.0.1:4000/v1
+          TECTON_LIVE_MODEL_KEY: sk-tecton-inventory-ci
           OLLAMA_MODEL: qwen2.5:0.5b
         run: |
           ready=0
           for attempt in {1..90}; do
-            if curl -fsS -H "Authorization: Bearer $DECEPTICON_LIVE_MODEL_KEY" \
-              "$DECEPTICON_LIVE_MODEL_BASE_URL/models" >/dev/null 2>&1; then
+            if curl -fsS -H "Authorization: Bearer $TECTON_LIVE_MODEL_KEY" \
+              "$TECTON_LIVE_MODEL_BASE_URL/models" >/dev/null 2>&1; then
               ready=1
               break
             fi
@@ -59,5 +59,5 @@ jobs:
       - name: Proxy logs and cleanup
         if: always()
         run: |
-          docker logs decepticon-litellm-inventory-ci || true
-          docker rm -f decepticon-litellm-inventory-ci || true
+          docker logs tecton-litellm-inventory-ci || true
+          docker rm -f tecton-litellm-inventory-ci || true

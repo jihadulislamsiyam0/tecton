@@ -2,13 +2,13 @@
 
 Status: implementation contract for the step after the merged v2 intake
 timeline. The private `WorkStore` is the authority for intake turns. The
-existing `decepticon_intake` Quantum graph has no tools and cannot grant RoE
+existing `tecton_intake` Quantum graph has no tools and cannot grant RoE
 or sandbox access.
 
 ## Conversation ownership
 
 One generated work ID owns one logical intake conversation pinned to
-`decepticon_intake` and a workflow revision. The conversation ID is generated
+`tecton_intake` and a workflow revision. The conversation ID is generated
 by the trusted service, never supplied by a renderer. The graph is invoked
 with the complete bounded work transcript for each turn. For this tool-free
 graph, the trusted work timeline is the sole durable conversation checkpoint;

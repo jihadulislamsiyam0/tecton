@@ -71,9 +71,9 @@ jobs:
               - 'runtime/sandbox-scanner/**'
               - '.github/workflows/ci.yml'
             python:
-              - 'packages/decepticon/**'
-              - 'packages/decepticon-core/**'
-              - 'packages/decepticon-sdk/**'
+              - 'packages/tecton/**'
+              - 'packages/tecton-core/**'
+              - 'packages/tecton-sdk/**'
               - 'pyproject.toml'
               - 'uv.lock'
               - 'scripts/export_audit_requirements.py'
@@ -112,9 +112,9 @@ jobs:
               - 'containers/langgraph.Dockerfile'
               - 'scripts/blue_autobot_graph.py'
               - 'scripts/render_langgraph_runtime_config.py'
-              - 'packages/decepticon/**'
-              - 'packages/decepticon-core/**'
-              - 'packages/decepticon-sdk/**'
+              - 'packages/tecton/**'
+              - 'packages/tecton-core/**'
+              - 'packages/tecton-sdk/**'
               - 'pyproject.toml'
               - 'uv.lock'
               - '.github/workflows/ci.yml'
@@ -130,10 +130,10 @@ jobs:
               - 'runtime/sandbox-scanner/Cargo.lock'
               - 'runtime/sandbox-scanner/src/**'
               # Skills no longer ship in the sandbox image — they live under
-              # packages/decepticon/src/decepticon/skills and are read
+              # packages/tecton/src/tecton/skills and are read
               # in-process by the langgraph service (see
-              # packages/decepticon/src/decepticon/backends/__init__.py).
-              # Skill changes rebuild langgraph (via the packages/decepticon/**
+              # packages/tecton/src/tecton/backends/__init__.py).
+              # Skill changes rebuild langgraph (via the packages/tecton/**
               # filter above), not the sandbox.
               - '.github/workflows/ci.yml'
             cli:
@@ -148,9 +148,9 @@ jobs:
               - '.github/workflows/ci.yml'
             skillogy:
               - 'containers/skillogy.Dockerfile'
-              - 'packages/decepticon/decepticon/skillogy/**'
-              - 'packages/decepticon/decepticon/skill_audit/**'
-              - 'packages/decepticon/decepticon/skills/.graph/**'
+              - 'packages/tecton/tecton/skillogy/**'
+              - 'packages/tecton/tecton/skill_audit/**'
+              - 'packages/tecton/tecton/skills/.graph/**'
               - '.github/workflows/ci.yml'
             c2-havoc:
               - 'containers/c2-havoc.Dockerfile'
@@ -159,7 +159,7 @@ jobs:
             quantum-agent:
               - 'containers/quantum-agent.Dockerfile'
               - 'runtime/quantum-agent/**'
-              - 'packages/decepticon/decepticon/skills/**'
+              - 'packages/tecton/tecton/skills/**'
               - '.github/workflows/ci.yml'
             rea:
               - 'containers/rea.Dockerfile'
@@ -230,7 +230,7 @@ jobs:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
       # The compose files reference a project-local ``.env`` for the
       # runtime stack. CI doesn't ship one (and shouldn't — keys live
-      # in the user's $DECEPTICON_HOME), so the validator runs against
+      # in the user's $TECTON_HOME), so the validator runs against
       # an empty .env so it only catches YAML/structure drift.
       - name: Stub empty .env for config-only validation
         run: touch .env
@@ -243,12 +243,12 @@ jobs:
       - name: Validate base + Havoc
         run: docker compose -f docker-compose.yml -f docker-compose.havoc.yml config > /dev/null
       - name: Validate base + Quantum
-        run: DECEPTICON_QUANTUM_UID=1000 DECEPTICON_QUANTUM_GID=1000 DECEPTICON_QUANTUM_MODEL=ci-validation docker compose -f docker-compose.yml -f docker-compose.quantum.yml config > /dev/null
+        run: TECTON_QUANTUM_UID=1000 TECTON_QUANTUM_GID=1000 TECTON_QUANTUM_MODEL=ci-validation docker compose -f docker-compose.yml -f docker-compose.quantum.yml config > /dev/null
 
   python:
     # ubuntu-only by design: the Python backend ships and runs inside the
     # langgraph Docker image (python:3.13-slim — Linux), never natively on
-    # a developer's macOS/Windows host. The pip-installable `decepticon`
+    # a developer's macOS/Windows host. The pip-installable `tecton`
     # SDK is a thin client that routes execution to those Linux services
     # over HTTP, so there is no macOS/Windows Python runtime to validate.
     # Testing Python on macOS only bought 10x CI minutes, flakiness, and a
@@ -302,7 +302,7 @@ jobs:
       - name: Skill corpus audit (strict mode)
         run: make audit-skills-strict
       - name: Capability contracts and held-out scorecards
-        run: uv run pytest -q packages/decepticon/tests/unit/capabilities
+        run: uv run pytest -q packages/tecton/tests/unit/capabilities
       # Phase 1a graph builder — assert the checked-in skills.cypher
       # matches what the builder produces from the current SKILL.md +
       # seed YAML + pinned MITRE STIX bundle. Authors who edit a
@@ -316,8 +316,8 @@ jobs:
           ec=$?
           if [ $ec -ne 0 ]; then
             echo "::group::Diff against checked-in dump"
-            uv run python -m decepticon.skillogy.builder --frozen-built-at --out /tmp/built.cypher
-            diff -u packages/decepticon/decepticon/skills/.graph/skills.cypher /tmp/built.cypher | head -200 || true
+            uv run python -m tecton.skillogy.builder --frozen-built-at --out /tmp/built.cypher
+            diff -u packages/tecton/tecton/skills/.graph/skills.cypher /tmp/built.cypher | head -200 || true
             echo "::endgroup::"
             exit $ec
           fi
@@ -482,12 +482,12 @@ jobs:
             macOS-X64)   npm install --no-save @rollup/rollup-darwin-x64 ;;
             Windows-X64) npm install --no-save @rollup/rollup-win32-x64-msvc ;;
           esac
-      # @decepticon/streaming now ships as a built ESM package
+      # @tecton/streaming now ships as a built ESM package
       # (package.json main → dist/index.js). cli's tsc resolves the
       # workspace by walking that main, so the dist has to exist before
       # the downstream build runs.
       - name: Build shared streaming workspace
-        run: npm run build --workspace=@decepticon/streaming
+        run: npm run build --workspace=@tecton/streaming
       - run: cd clients/cli && npm run typecheck
       - name: Run CLI tests
         run: cd clients/cli && npm test --if-present
@@ -548,21 +548,21 @@ jobs:
           file: containers/${{ matrix.image }}.Dockerfile
           push: false
           load: true
-          tags: decepticon-${{ matrix.image }}:ci
+          tags: tecton-${{ matrix.image }}:ci
           cache-from: type=gha
           cache-to: type=gha,mode=${{ github.event_name == 'push' && 'max' || 'min' }}
       - name: LiteLLM authenticated Ollama-only inventory smoke
         if: matrix.image == 'litellm'
         run: |
-          docker run -d --name decepticon-litellm-inventory-ci \
+          docker run -d --name tecton-litellm-inventory-ci \
             -p 127.0.0.1:4000:4000 \
             -v "$PWD/config/litellm.yaml:/app/config.yaml:ro" \
-            -e LITELLM_MASTER_KEY=sk-decepticon-inventory-ci \
+            -e LITELLM_MASTER_KEY=sk-tecton-inventory-ci \
             -e OLLAMA_MODEL=qwen2.5:0.5b \
             -e OLLAMA_API_BASE=http://host.docker.internal:11434 \
-            --entrypoint python decepticon-litellm:ci \
+            --entrypoint python tecton-litellm:ci \
             /app/litellm_startup.py --config /app/config.yaml --port 4000
-          trap 'docker logs decepticon-litellm-inventory-ci; docker rm -f decepticon-litellm-inventory-ci' EXIT
+          trap 'docker logs tecton-litellm-inventory-ci; docker rm -f tecton-litellm-inventory-ci' EXIT
           python - <<'PY'
           import json
           import time
@@ -574,7 +574,7 @@ jobs:
               try:
                   request = urllib.request.Request(
                       url,
-                      headers={'Authorization': 'Bearer sk-decepticon-inventory-ci'},
+                      headers={'Authorization': 'Bearer sk-tecton-inventory-ci'},
                   )
                   with urllib.request.urlopen(request, timeout=3) as response:
                       names = {item['id'] for item in json.load(response)['data']}
@@ -596,7 +596,7 @@ jobs:
       - name: Trivy image scan
         uses: aquasecurity/trivy-action@57a97c7e7821a5776cebc9bb87c984fa69cba8f1 # 0.35.0
         with:
-          image-ref: decepticon-${{ matrix.image }}:ci
+          image-ref: tecton-${{ matrix.image }}:ci
           format: sarif
           output: trivy-${{ matrix.image }}.sarif
           severity: CRITICAL,HIGH
@@ -644,7 +644,7 @@ jobs:
           # Dockerfile path on the target arch.
           load: false
           platforms: linux/arm64
-          tags: decepticon-${{ matrix.image }}:ci-arm64
+          tags: tecton-${{ matrix.image }}:ci-arm64
           cache-from: type=gha,scope=arm64
           cache-to: type=gha,mode=${{ github.event_name == 'push' && 'max' || 'min' }},scope=arm64
 

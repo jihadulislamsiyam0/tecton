@@ -683,7 +683,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "decepticon-oss-desktop"
+name = "tecton-oss-desktop"
 version = "0.0.0"
 dependencies = [
  "data-encoding",

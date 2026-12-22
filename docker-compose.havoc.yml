@@ -1,10 +1,10 @@
 services:
   c2-havoc:
-    image: ghcr.io/bittersecurity/decepticon-c2-havoc:${DECEPTICON_VERSION:-stable}
+    image: ghcr.io/bittersecurity/tecton-c2-havoc:${TECTON_VERSION:-stable}
     build:
       context: .
       dockerfile: containers/c2-havoc.Dockerfile
-    container_name: decepticon${DECEPTICON_STACK_NAME:+-${DECEPTICON_STACK_NAME}}-c2-havoc
+    container_name: tecton${TECTON_STACK_NAME:+-${TECTON_STACK_NAME}}-c2-havoc
     profiles: ["c2-havoc"]
     networks:
       - sandbox-net
@@ -18,8 +18,8 @@ services:
     environment:
       - HAVOC_OPERATOR_PASSWORD_FILE=/run/secrets/havoc_operator_password
     labels:
-      - "decepticon.workload=c2-havoc"
-      - "decepticon.dynamic=true"
+      - "tecton.workload=c2-havoc"
+      - "tecton.dynamic=true"
     healthcheck:
       test: ["CMD", "curl", "-ksS", "--output", "/dev/null", "--connect-timeout", "3", "https://127.0.0.1:40056/"]
       interval: 15s

@@ -23,7 +23,7 @@ class LifecycleModel(BaseModel):
 class StackIdentity(LifecycleModel):
     run_id: str = Field(pattern=r"^stage0-[0-9a-f]{16}$")
     stack_name: str = Field(pattern=r"^stage0-[0-9a-f]{8}$")
-    project: str = Field(pattern=r"^decepticon-stage0-[0-9a-f]{8}$")
+    project: str = Field(pattern=r"^tecton-stage0-[0-9a-f]{8}$")
     engagement: str = Field(pattern=r"^stage0-target-[0-9a-f]{8}$")
     home: Path
     compose_files: tuple[Path, ...]
@@ -76,7 +76,7 @@ def _claim_resource(
         expected_binding = sandbox_bindings.get(resource.immutable_id)
         if expected_binding is None:
             return None
-        if resource.labels.get("decepticon-binding") != expected_binding:
+        if resource.labels.get("tecton-binding") != expected_binding:
             raise StackLifecycleError(
                 f"registered sandbox binding changed: {resource.immutable_id}"
             )

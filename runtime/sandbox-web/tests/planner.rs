@@ -1,5 +1,5 @@
-use decepticon_sandbox_web::planner::{Candidate, DeviceClass, PriorityRoute, build_plan};
-use decepticon_sandbox_web::waf_detector::{DetectionHit, ProfileCatalog};
+use tecton_sandbox_web::planner::{Candidate, DeviceClass, PriorityRoute, build_plan};
+use tecton_sandbox_web::waf_detector::{DetectionHit, ProfileCatalog};
 use serde::Deserialize;
 use std::collections::HashMap;
 

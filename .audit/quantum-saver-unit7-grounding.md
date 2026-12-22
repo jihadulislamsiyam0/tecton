@@ -2,7 +2,7 @@
 
 ## Objective
 
-Qualify and integrate the durable local Quantum checkpoint saver used by one exact Decepticon
+Qualify and integrate the durable local Quantum checkpoint saver used by one exact Tecton
 Quantum run. A saver checkpoint may become resumable only through the immutable receipt and graph
 pin already owned by the WorkStore. This unit must work on Linux and native Windows and must not
 add invocation, a Python fallback, PostgreSQL as the local default, or a second authorization model.
@@ -35,7 +35,7 @@ add invocation, a Python fallback, PostgreSQL as the local default, or a second 
   on 2026-12-22. It owns a dedicated SQLite thread and `checkpoints`/`writes` tables. Each awaited
   write returns after its SQLite operation. A caller-opened connection can set durability pragmas.
 - That crate pins `rusqlite 0.37` with bundled SQLite and therefore `libsqlite3-sys 0.35.0`.
-  Decepticon's current lock selects `libsqlite3-sys 0.40.0` for SQLx 0.9.1. A disposable Cargo
+  Tecton's current lock selects `libsqlite3-sys 0.40.0` for SQLx 0.9.1. A disposable Cargo
   resolution proved that both stacks can unify on 0.35.0, so this is not an intrinsic links
   conflict. It would, however, downgrade the locked SQLx SQLite FFI and add a second driver plus a
   bundled native library; the exact product lock, builds, and both platforms must qualify it.
@@ -66,7 +66,7 @@ add invocation, a Python fallback, PostgreSQL as the local default, or a second 
 
 - Published `SqliteSaver` on the WorkStore database.
 - Published `SqliteSaver` on a separate protected per-run or shared saver database.
-- A Decepticon `BaseCheckpointSaver` implemented on the existing SQLx/SQLite ownership boundary.
+- A Tecton `BaseCheckpointSaver` implemented on the existing SQLx/SQLite ownership boundary.
 - A separate saver process is admissible only if it is demonstrably smaller and safer than the
   in-process choices; IPC must not create a second runtime authority.
 

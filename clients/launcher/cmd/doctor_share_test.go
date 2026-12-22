@@ -13,14 +13,14 @@ import (
 	"testing"
 	"text/template"
 
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	containerruntime "github.com/BitterSecurity/Tecton/clients/launcher/internal/runtime"
 	"github.com/spf13/cobra"
 )
 
 func TestDoctorShareNeverPrintsDetailedProbeInputs(t *testing.T) {
 	const private = "private-host.example/secret-path?token=secret"
 	home := t.TempDir()
-	t.Setenv("DECEPTICON_HOME", home)
+	t.Setenv("TECTON_HOME", home)
 	if err := os.WriteFile(filepath.Join(home, "docker-compose.yml"), []byte(private), 0o600); err != nil {
 		t.Fatal(err)
 	}
@@ -132,14 +132,14 @@ func TestDoctorShareInspectsOnlyTheSelectedStack(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("inspect fixture uses a Unix shell")
 	}
-	t.Setenv("DECEPTICON_STACK_NAME", "share-fixture")
-	t.Setenv("DECEPTICON_COMPOSE_PROJECT", "support-fixture")
+	t.Setenv("TECTON_STACK_NAME", "share-fixture")
+	t.Setenv("TECTON_COMPOSE_PROJECT", "support-fixture")
 	bin := filepath.Join(t.TempDir(), "fake-engine")
 	if err := os.WriteFile(bin, []byte(`#!/bin/sh
 [ "$1" = inspect ] || exit 2
 case "$3" in
   image) printf '%s\n' "$DOCTOR_SHARE_IMAGE_FIXTURE" ;;
-  container) [ "$6" = decepticon-share-fixture-langgraph ] || exit 2
+  container) [ "$6" = tecton-share-fixture-langgraph ] || exit 2
              printf '%s\n' "$DOCTOR_SHARE_FIXTURE" ;;
   *) exit 2 ;;
 esac
@@ -152,8 +152,8 @@ esac
 	oldVersion := version
 	version = "2.2.2"
 	t.Cleanup(func() { version = oldVersion })
-	t.Setenv("DOCTOR_SHARE_IMAGE_FIXTURE", `{"architecture":"arm64","digests":["private.example/image@sha256:`+imageID+`","ghcr.io/bittersecurity/decepticon-langgraph@sha256:`+digest+`"]}`)
-	t.Setenv("DOCTOR_SHARE_FIXTURE", `{"project":"support-fixture","image":"`+imageID+`","image_ref":"ghcr.io/bittersecurity/decepticon-langgraph:2.2.1","memory":2147483648,"state":{"Status":"exited","OOMKilled":true,"ExitCode":137,"Health":{"Status":"unhealthy","Log":[{"Output":"private token"}]}}}`)
+	t.Setenv("DOCTOR_SHARE_IMAGE_FIXTURE", `{"architecture":"arm64","digests":["private.example/image@sha256:`+imageID+`","ghcr.io/bittersecurity/tecton-langgraph@sha256:`+digest+`"]}`)
+	t.Setenv("DOCTOR_SHARE_FIXTURE", `{"project":"support-fixture","image":"`+imageID+`","image_ref":"ghcr.io/bittersecurity/tecton-langgraph:2.2.1","memory":2147483648,"state":{"Status":"exited","OOMKilled":true,"ExitCode":137,"Health":{"Status":"unhealthy","Log":[{"Output":"private token"}]}}}`)
 	got := inspectDoctorShareService(context.Background(), rt, "langgraph")
 	if got.State != "exited" || got.Health != "unhealthy" || got.ImageID != "sha256:"+imageID ||
 		got.ImageDigest != "sha256:"+digest || got.Architecture != "arm64" ||

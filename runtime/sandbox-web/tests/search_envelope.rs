@@ -1,9 +1,9 @@
 use std::cell::RefCell;
 use std::rc::Rc;
 
-use decepticon_sandbox_web::planner::DeviceClass;
-use decepticon_sandbox_web::reporting::FetchResult;
-use decepticon_sandbox_web::search_envelope::{
+use tecton_sandbox_web::planner::DeviceClass;
+use tecton_sandbox_web::reporting::FetchResult;
+use tecton_sandbox_web::search_envelope::{
     SearchFetchRequest, SearchOptions, SearchScope, search_envelope,
 };
 use serde_json::json;

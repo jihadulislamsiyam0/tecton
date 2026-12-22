@@ -1154,7 +1154,7 @@ async fn migrate_v4(transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>) -> Re
         "CREATE TABLE intake_conversations (\
          work_id TEXT PRIMARY KEY NOT NULL REFERENCES works(id), \
          conversation_id TEXT NOT NULL UNIQUE, \
-         graph_id TEXT NOT NULL CHECK (graph_id = 'decepticon_intake'), \
+         graph_id TEXT NOT NULL CHECK (graph_id = 'tecton_intake'), \
          workflow_revision TEXT NOT NULL, initial_model_route TEXT NOT NULL, created_at TEXT NOT NULL)",
     )
     .execute(&mut **transaction)
@@ -1214,7 +1214,7 @@ async fn verify_v4(transaction: &mut sqlx::Transaction<'_, sqlx::Sqlite>) -> Res
     .fetch_one(&mut **transaction)
     .await?;
     let invalid_conversations: i64 = sqlx::query_scalar(
-        "SELECT COUNT(*) FROM intake_conversations WHERE graph_id != 'decepticon_intake' \
+        "SELECT COUNT(*) FROM intake_conversations WHERE graph_id != 'tecton_intake' \
          OR workflow_revision != 'intake-v1' OR initial_model_route = ''",
     )
     .fetch_one(&mut **transaction)

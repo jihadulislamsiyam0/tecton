@@ -20,12 +20,12 @@ interface BookmarkScope {
 }
 
 export function blueBookmarkScope(): BookmarkScope | null {
-  const engagement = process.env.DECEPTICON_ENGAGEMENT?.trim();
+  const engagement = process.env.TECTON_ENGAGEMENT?.trim();
   if (!engagement) return null;
-  const workspace = resolve(process.env.DECEPTICON_WORKSPACE_PATH || runtimeWorkspace());
-  const blueWorkspace = process.env.DECEPTICON_BLUE_WORKSPACE?.trim();
+  const workspace = resolve(process.env.TECTON_WORKSPACE_PATH || runtimeWorkspace());
+  const blueWorkspace = process.env.TECTON_BLUE_WORKSPACE?.trim();
   const key = createHash("sha256").update(JSON.stringify([engagement, workspace, blueWorkspace ? resolve(blueWorkspace) : null])).digest("hex");
-  const base = process.env.DECEPTICON_STATE_DIR ?? process.env.DECEPTICON_HOME ?? join(homedir(), ".decepticon");
+  const base = process.env.TECTON_STATE_DIR ?? process.env.TECTON_HOME ?? join(homedir(), ".tecton");
   return { key, path: join(base, "blue-bookmarks", key) };
 }
 

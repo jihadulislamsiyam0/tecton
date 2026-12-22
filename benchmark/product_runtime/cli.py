@@ -70,7 +70,7 @@ def _instrumentation_path(path: str) -> bool:
         or path
         in {
             "docs/verification/product-runtime-baseline.md",
-            "packages/decepticon/tests/unit/benchmark/test_product_runtime.py",
+            "packages/tecton/tests/unit/benchmark/test_product_runtime.py",
         }
     )
 
@@ -151,13 +151,13 @@ def doctor(
         raise DoctorError("docker and systemd-run are required")
     docker_server = _command(docker, "version", "--format", "{{.Server.Version}}", cwd=source_root)
     compose = _command(docker, "compose", "version", "--short", cwd=source_root)
-    launcher_path = launcher or (Path(found) if (found := shutil.which("decepticon")) else None)
+    launcher_path = launcher or (Path(found) if (found := shutil.which("tecton")) else None)
     if (
         launcher_path is None
         or not launcher_path.is_file()
         or not os.access(launcher_path, os.X_OK)
     ):
-        raise DoctorError("a built executable Decepticon launcher is required")
+        raise DoctorError("a built executable Tecton launcher is required")
     return {
         "status": "diagnostic_only" if dirty else "ready",
         "qualifying": not dirty,

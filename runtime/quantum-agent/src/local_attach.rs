@@ -71,7 +71,7 @@ mod linux {
         let canonical = home.canonicalize()?;
         let digest = Sha256::digest(canonical.as_os_str().as_bytes());
         let hash = data_encoding::HEXLOWER.encode(&digest);
-        Ok(directory.join(format!("decepticon-work-{}.sock", &hash[..32])))
+        Ok(directory.join(format!("tecton-work-{}.sock", &hash[..32])))
     }
 
     fn runtime_directory(uid: u32) -> io::Result<PathBuf> {
@@ -95,7 +95,7 @@ mod linux {
                 "unsafe runtime root",
             ));
         }
-        let directory = PathBuf::from(format!("/tmp/decepticon-work-{uid}"));
+        let directory = PathBuf::from(format!("/tmp/tecton-work-{uid}"));
         match std::fs::DirBuilder::new().mode(0o700).create(&directory) {
             Ok(()) => {}
             Err(error) if error.kind() == io::ErrorKind::AlreadyExists => {}
@@ -207,7 +207,7 @@ mod windows {
         let normalized = canonical.as_os_str().to_string_lossy().to_lowercase();
         let digest = Sha256::digest(normalized.as_bytes());
         let hash = data_encoding::HEXLOWER.encode(&digest);
-        Ok(format!(r"\\.\pipe\decepticon-work-{}-{}", sid, &hash[..32]))
+        Ok(format!(r"\\.\pipe\tecton-work-{}-{}", sid, &hash[..32]))
     }
 
     fn create(name: &str, sid: &str, first: bool) -> io::Result<NamedPipeServer> {

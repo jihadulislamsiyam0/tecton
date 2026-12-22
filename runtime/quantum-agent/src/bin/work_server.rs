@@ -7,8 +7,8 @@ use std::{
 };
 
 #[cfg(any(target_os = "linux", windows))]
-use decepticon_quantum_runtime::local_attach::{LocalListener, serve_local_with_execution_runtime};
-use decepticon_quantum_runtime::{
+use tecton_quantum_runtime::local_attach::{LocalListener, serve_local_with_execution_runtime};
+use tecton_quantum_runtime::{
     sandbox::work_reconciliation::openshell_reconciliation_runner,
     work_intake::IntakeEngine,
     work_service::{self, WorkExecutionRuntime, WorkRuntimeRegistry},
@@ -17,24 +17,24 @@ use decepticon_quantum_runtime::{
 use openshell_sdk::{ClientConfig, OpenShellClient, ServiceStatus};
 
 fn sandbox_image_from_env() -> Result<Option<PinnedSandboxImage>, Box<dyn std::error::Error>> {
-    match std::env::var("DECEPTICON_OPENSHELL_IMAGE") {
+    match std::env::var("TECTON_OPENSHELL_IMAGE") {
         Ok(value) if value.is_empty() => Ok(None),
         Ok(value) => PinnedSandboxImage::parse(&value)
             .map(Some)
-            .map_err(|_| "invalid DECEPTICON_OPENSHELL_IMAGE; expected a pinned OCI digest".into()),
+            .map_err(|_| "invalid TECTON_OPENSHELL_IMAGE; expected a pinned OCI digest".into()),
         Err(std::env::VarError::NotPresent) => Ok(None),
         Err(std::env::VarError::NotUnicode(_)) => {
-            Err("DECEPTICON_OPENSHELL_IMAGE must be valid UTF-8".into())
+            Err("TECTON_OPENSHELL_IMAGE must be valid UTF-8".into())
         }
     }
 }
 
 fn openshell_endpoint_from_env() -> Result<Option<String>, Box<dyn std::error::Error>> {
-    let endpoint = match std::env::var("DECEPTICON_OPENSHELL_ENDPOINT") {
+    let endpoint = match std::env::var("TECTON_OPENSHELL_ENDPOINT") {
         Ok(value) => value.trim().to_owned(),
         Err(std::env::VarError::NotPresent) => return Ok(None),
         Err(std::env::VarError::NotUnicode(_)) => {
-            return Err("DECEPTICON_OPENSHELL_ENDPOINT must be valid UTF-8".into());
+            return Err("TECTON_OPENSHELL_ENDPOINT must be valid UTF-8".into());
         }
     };
     if endpoint.is_empty() {
@@ -96,11 +96,11 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
             return Err("absolute home required".into());
         }
         #[cfg(target_os = "linux")]
-        let endpoint = decepticon_quantum_runtime::local_attach::linux_endpoint(&home)?
+        let endpoint = tecton_quantum_runtime::local_attach::linux_endpoint(&home)?
             .to_string_lossy()
             .into_owned();
         #[cfg(windows)]
-        let endpoint = decepticon_quantum_runtime::local_attach::windows_endpoint(&home)?;
+        let endpoint = tecton_quantum_runtime::local_attach::windows_endpoint(&home)?;
         println!("{}", serde_json::json!({"endpoint": endpoint}));
         return Ok(());
     }

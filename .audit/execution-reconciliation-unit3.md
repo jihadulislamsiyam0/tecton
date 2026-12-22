@@ -85,7 +85,7 @@ characters. Both names are 19 characters and satisfy the observed OpenShell
 limit. Longer historical `dcpt-<uuid>` names are rejected.
 
 The pre-existing `sandbox_binding_digest(canonical_path, policy_hash,
-approval_hash)` remains the create-time `decepticon-binding` label and the
+approval_hash)` remains the create-time `tecton-binding` label and the
 stored binding digest because live admission already verifies that exact
 contract. Observed sandbox ID and runtime generation remain separate immutable
 receipt fields. `image_evidence` may contain only the exact digest-pinned image
@@ -102,7 +102,7 @@ driver image digest.
 - The focused Rust suites, Clippy with warnings denied, fmt, and diff check run
   through `scripts/dev-rust.sh`.
 - An isolated live test uses the retained pinned OpenShell 0.1.12 gateway and
-  digest-pinned verified Decepticon sandbox image. It must create, replay,
+  digest-pinned verified Tecton sandbox image. It must create, replay,
   verify, bind, and clean its own resources with empty final owned inventory.
 - Native Windows covers WorkStore transitions and request construction. The
   OpenShell Docker gateway live path remains a Linux integration boundary.
@@ -142,7 +142,7 @@ follow-up:
 - Work reconciliation module tests: 3 passed, 0 failed.
 - Existing `work_execution_intent`: 14 passed, 0 failed.
 - Expiry-before-binding private regression: 1 passed, 0 failed.
-- Full `decepticon-quantum-runtime` package: 623 passed, 21 intentionally
+- Full `tecton-quantum-runtime` package: 623 passed, 21 intentionally
   ignored, 0 failed; all doctests passed.
 - Clippy for all targets with `-D warnings`: passed with no new lint
   suppression; one narrow test-module allow is inherited unchanged from base.
@@ -170,14 +170,14 @@ but correctly produced a new immutable manifest because BuildKit regenerated
 image and attestation creation metadata. No old digest was aliased.
 
 The replacement was explicitly promoted as
-`decepticon-sandbox-vulnresearch-d0dc70f0@sha256:2c6fd009b6b29128f998fc952c9925a825aded138efc850d7478a569f1603ee3`.
+`tecton-sandbox-vulnresearch-d0dc70f0@sha256:2c6fd009b6b29128f998fc952c9925a825aded138efc850d7478a569f1603ee3`.
 Its ID and RepoDigest match, its installed scanner help command passes, and
 stopped retention containers protect it plus the exact official supervisor
 `sha256:3750e2cb0dfda4b7985cec1e3975520174483b42561517a6971d838c1f47916f`
 and sandbox runtime
 `sha256:df6123b3de3b546e669165facec25e66fd949da08ba458effb90e48746f20362`.
 The retention receipt is
-`~/.local/state/storage-maintenance/decepticon-unit3-image-retention-20261221.json`.
+`~/.local/state/storage-maintenance/tecton-unit3-image-retention-20261221.json`.
 
 The final live test passed `1/1` in 7.41 seconds. It bound workspace
 `dw-5meqpy3r6ykw2xtl` (`600c5803-b7bd-4883-bb2c-af752d6d8100`) and sandbox
@@ -203,7 +203,7 @@ and incremental compilation disabled. `work_execution_reconciliation` passed
 7/7 with the live Docker test intentionally ignored on Windows; the focused
 Completed-runtime admission regression passed 1/1, and Windows library Clippy
 passed with `-D warnings`. The retained hashes and measured cleanup are recorded
-in `~/.local/state/storage-maintenance/decepticon-unit3-windows-cleanup-20261221.md`.
+in `~/.local/state/storage-maintenance/tecton-unit3-windows-cleanup-20261221.md`.
 Independent exact-head review remains pending. This unit still does not wire
 HTTP reconciliation, background scheduling, daemon attachment, tool execution,
 or Quantum dispatch.

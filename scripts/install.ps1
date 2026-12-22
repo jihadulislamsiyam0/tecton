@@ -1,21 +1,21 @@
 # ─────────────────────────────────────────────────────────────────────
-# Decepticon — Windows installer (PowerShell)
+# Tecton — Windows installer (PowerShell)
 #
 # The Windows-native counterpart of scripts/install.sh. Windows 10/11 ship
 # Windows PowerShell 5.1; this script also runs unchanged under PowerShell 7+.
 #
 # Usage (download and inspect before running):
-#   $installer = Join-Path $env:TEMP 'decepticon-install.ps1'
-#   Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
+#   $installer = Join-Path $env:TEMP 'tecton-install.ps1'
+#   Invoke-WebRequest https://tecton.red/install.ps1 -OutFile $installer
 #   $installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
 #   $installerSource
 #   & ([scriptblock]::Create($installerSource))
 #
 # Environment variables:
-#   DECEPTICON_VERSION   — install a specific version (default: latest)
-#   DECEPTICON_HOME      — install directory (default: %USERPROFILE%\.decepticon)
+#   TECTON_VERSION   — install a specific version (default: latest)
+#   TECTON_HOME      — install directory (default: %USERPROFILE%\.tecton)
 #   SKIP_PULL            — set to "true" to skip the Docker image pull
-#   DECEPTICON_SKIP_VERIFY — set to "1" to opt out of checksum and signature
+#   TECTON_SKIP_VERIFY — set to "1" to opt out of checksum and signature
 #                            verification. The installer prints a warning and
 #                            does not ask again. Do not set this in CI by accident.
 # ─────────────────────────────────────────────────────────────────────
@@ -23,7 +23,7 @@
 Set-StrictMode -Version Latest
 $ErrorActionPreference = 'Stop'
 
-$Repo        = 'BitterSecurity/Decepticon'
+$Repo        = 'BitterSecurity/Tecton'
 $Branch      = if ($env:BRANCH) { $env:BRANCH } else { 'main' }
 $RawBase     = "https://raw.githubusercontent.com/$Repo/$Branch"
 $ReleaseBase = "https://github.com/$Repo/releases/download"
@@ -70,15 +70,15 @@ function Get-Arch {
 
 # ── Version resolution ───────────────────────────────────────────────
 function Resolve-Version {
-    if ($env:DECEPTICON_VERSION) { return $env:DECEPTICON_VERSION }
+    if ($env:TECTON_VERSION) { return $env:TECTON_VERSION }
     Write-Info 'Fetching latest version...'
     try {
         $rel = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" `
-            -Headers @{ 'User-Agent' = 'decepticon-installer' }
+            -Headers @{ 'User-Agent' = 'tecton-installer' }
         return ($rel.tag_name -replace '^v', '')
     } catch {
         Write-Err 'Could not resolve a release version automatically.'
-        Write-Err "Set DECEPTICON_VERSION explicitly from https://github.com/$Repo/releases"
+        Write-Err "Set TECTON_VERSION explicitly from https://github.com/$Repo/releases"
         exit 1
     }
 }
@@ -86,10 +86,10 @@ function Resolve-Version {
 # ── SHA-256 helpers ──────────────────────────────────────────────────
 function Get-Sha256 { param($Path) (Get-FileHash -Algorithm SHA256 -Path $Path).Hash.ToLower() }
 
-function Test-SkipVerify { $env:DECEPTICON_SKIP_VERIFY -eq '1' }
+function Test-SkipVerify { $env:TECTON_SKIP_VERIFY -eq '1' }
 
 function Write-SkipVerify {
-    Write-Warn 'DECEPTICON_SKIP_VERIFY=1 is set.'
+    Write-Warn 'TECTON_SKIP_VERIFY=1 is set.'
     Write-Warn 'Checksum and signature checks are off for this install.'
     Write-Warn 'A compromised release or download can then execute as your user.'
     Write-Warn 'Unset it unless you reviewed this script and the files it downloads.'
@@ -131,7 +131,7 @@ function Assert-AssetSignature {
         try {
             & cosign verify-blob --yes `
                 --bundle $bundle `
-                --certificate-identity-regexp '^https://github.com/BitterSecurity/Decepticon/\.github/workflows/release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' `
+                --certificate-identity-regexp '^https://github.com/BitterSecurity/Tecton/\.github/workflows/release\.yml@refs/tags/v[0-9]+\.[0-9]+\.[0-9]+$' `
                 --certificate-oidc-issuer 'https://token.actions.githubusercontent.com' `
                 $Path
             if ($LASTEXITCODE -eq 0) { $ok = $true }
@@ -181,7 +181,7 @@ function Assert-Sha256 {
 # ── Main ─────────────────────────────────────────────────────────────
 function Main {
     Write-Host ''
-    Write-Host 'Decepticon' -ForegroundColor White -NoNewline
+    Write-Host 'Tecton' -ForegroundColor White -NoNewline
     Write-Host ' - Windows Installer'
     Write-Host ''
 
@@ -190,10 +190,10 @@ function Main {
 
     $version    = Resolve-Version
     $arch       = Get-Arch
-    $installDir = if ($env:DECEPTICON_HOME) { $env:DECEPTICON_HOME } else { Join-Path $env:USERPROFILE '.decepticon' }
+    $installDir = if ($env:TECTON_HOME) { $env:TECTON_HOME } else { Join-Path $env:USERPROFILE '.tecton' }
     $binDir     = Join-Path $installDir 'bin'
 
-    Write-Info "Installing Decepticon $version  (windows/$arch)"
+    Write-Info "Installing Tecton $version  (windows/$arch)"
     Write-Info "Directory: $installDir"
     Write-Host ''
 
@@ -207,14 +207,14 @@ function Main {
     Invoke-WebRequest -Uri "$rawBase/config/litellm.yaml" -OutFile (Join-Path $installDir 'config\litellm.yaml')
 
     # Verify config files against the release-pinned manifest.
-    if ($env:DECEPTICON_SKIP_VERIFY -ne '1') {
+    if ($env:TECTON_SKIP_VERIFY -ne '1') {
         $manifestPath = Join-Path $installDir '.config-checksums.txt'
         try {
             Invoke-WebRequest -Uri "$ReleaseBase/v$version/config-checksums.txt" -OutFile $manifestPath
             Assert-AssetSignature 'config-checksums.txt' $manifestPath $version
         } catch {
             Write-Err "Failed to download config-checksums.txt for v$version (pre-1.0.27 release?)."
-            Write-Err 'Install a newer release or set DECEPTICON_SKIP_VERIFY=1 to opt out.'
+            Write-Err 'Install a newer release or set TECTON_SKIP_VERIFY=1 to opt out.'
             exit 1
         }
         Write-Info 'Verifying configuration files against release manifest...'
@@ -230,8 +230,8 @@ function Main {
     Write-Success 'Configuration files downloaded.'
 
     # ── Launcher binary ──────────────────────────────────────────────
-    $binaryName = "decepticon-windows-$arch.exe"
-    $binaryPath = Join-Path $binDir 'decepticon.exe'
+    $binaryName = "tecton-windows-$arch.exe"
+    $binaryPath = Join-Path $binDir 'tecton.exe'
     Write-Info "Downloading launcher binary ($binaryName)..."
     try {
         Invoke-WebRequest -Uri "$ReleaseBase/v$version/$binaryName" -OutFile $binaryPath
@@ -239,8 +239,8 @@ function Main {
         Write-Err "No launcher binary for windows/$arch in v$version."
         exit 1
     }
-    if ($env:DECEPTICON_SKIP_VERIFY -ne '1') {
-        $sumsPath = Join-Path $env:TEMP 'decepticon-checksums.txt'
+    if ($env:TECTON_SKIP_VERIFY -ne '1') {
+        $sumsPath = Join-Path $env:TEMP 'tecton-checksums.txt'
         try {
             Invoke-WebRequest -Uri "$ReleaseBase/v$version/checksums.txt" -OutFile $sumsPath
             Assert-AssetSignature 'checksums.txt' $sumsPath $version
@@ -252,7 +252,7 @@ function Main {
             Remove-Item $sumsPath -ErrorAction SilentlyContinue
             Assert-Sha256 $binaryPath $expected $binaryName
         } catch {
-            Write-Err 'Failed to verify launcher binary; set DECEPTICON_SKIP_VERIFY=1 to opt out.'
+            Write-Err 'Failed to verify launcher binary; set TECTON_SKIP_VERIFY=1 to opt out.'
             exit 1
         }
     }
@@ -273,19 +273,19 @@ function Main {
         Write-Host ''
         Write-Info 'Pulling Docker images (this may take a few minutes)...'
         Push-Location $installDir
-        $env:DECEPTICON_VERSION = $version
-        $env:DECEPTICON_HOME    = $installDir
-        try { docker compose --profile cli pull } catch { Write-Warn 'Warning: failed to pull some images - run "decepticon update" later.' }
+        $env:TECTON_VERSION = $version
+        $env:TECTON_HOME    = $installDir
+        try { docker compose --profile cli pull } catch { Write-Warn 'Warning: failed to pull some images - run "tecton update" later.' }
         Pop-Location
     }
 
     Write-Host ''
     Write-Success '─────────────────────────────────────────────'
-    Write-Success '  Decepticon installed successfully!'
+    Write-Success '  Tecton installed successfully!'
     Write-Success '─────────────────────────────────────────────'
     Write-Host ''
-    Write-Host '  1. Configure your API keys:  ' -NoNewline; Write-Host 'decepticon onboard' -ForegroundColor White
-    Write-Host '  2. Start Decepticon:         ' -NoNewline; Write-Host 'decepticon' -ForegroundColor White
+    Write-Host '  1. Configure your API keys:  ' -NoNewline; Write-Host 'tecton onboard' -ForegroundColor White
+    Write-Host '  2. Start Tecton:         ' -NoNewline; Write-Host 'tecton' -ForegroundColor White
     Write-Host ''
     Write-Info '  Open a new terminal so the updated PATH takes effect.'
     Write-Host ''

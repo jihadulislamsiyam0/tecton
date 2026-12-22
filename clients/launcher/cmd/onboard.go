@@ -7,12 +7,12 @@ import (
 	"time"
 
 	"charm.land/huh/v2"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/cmd/infracontrol"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/config"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/migrate"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/platform"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/starprompt"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/BitterSecurity/Tecton/clients/launcher/cmd/infracontrol"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/config"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/migrate"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/platform"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/starprompt"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/ui"
 	"github.com/spf13/cobra"
 )
 
@@ -26,13 +26,13 @@ var resetFlag bool
 
 var onboardCmd = &cobra.Command{
 	Use:   "onboard",
-	Short: "Configure Decepticon (auth methods, model profile, observability)",
-	Long: `Run the interactive setup wizard for Decepticon.
+	Short: "Configure Tecton (auth methods, model profile, observability)",
+	Long: `Run the interactive setup wizard for Tecton.
 
 It configures an authentication method (Anthropic, OpenAI, Gemini,
 OpenRouter, Ollama local, or a custom OpenAI-compatible endpoint), a
 model profile, and observability settings, then writes them to
-~/.decepticon/.env and downloads the configuration files needed to
+~/.tecton/.env and downloads the configuration files needed to
 boot the stack.
 
 The wizard only finishes once at least one selected method is
@@ -43,8 +43,8 @@ writing anything.
 Safe to re-run: with --reset it reconfigures even when .env already
 exists; without it the wizard is skipped when .env already holds a
 usable provider, and runs when it does not (e.g. placeholders only).`,
-	Example: `  decepticon onboard           Run the setup wizard for a new install
-  decepticon onboard --reset   Reconfigure an existing installation`,
+	Example: `  tecton onboard           Run the setup wizard for a new install
+  tecton onboard --reset   Reconfigure an existing installation`,
 	RunE: runOnboard,
 }
 
@@ -57,7 +57,7 @@ func init() {
 // `claude setup-token` (mint a long-lived 1-year OAuth token for headless use).
 const claudeSetupTokenDocsURL = "https://code.claude.com/docs/en/authentication"
 
-// AuthMethod identifiers — must match decepticon/llm/models.py::AuthMethod.
+// AuthMethod identifiers — must match tecton/llm/models.py::AuthMethod.
 const (
 	methodAnthropicOAuth  = "anthropic_oauth"
 	methodAnthropicAPI    = "anthropic_api"
@@ -104,7 +104,7 @@ const (
 
 // Default Ollama wiring shown to OSS users. `host.docker.internal`
 // is the universal answer regardless of where Ollama runs (macOS host,
-// WSL2 distro, native Linux): from inside Decepticon's containers it
+// WSL2 distro, native Linux): from inside Tecton's containers it
 // resolves to the host network namespace via the
 // `extra_hosts: [host.docker.internal:host-gateway]` entry on the
 // litellm service in docker-compose.yml. `localhost` is never the
@@ -122,7 +122,7 @@ const (
 )
 
 // methodOrder is the priority order surfaced in the wizard. The
-// resulting DECEPTICON_AUTH_PRIORITY preserves this order, filtered
+// resulting TECTON_AUTH_PRIORITY preserves this order, filtered
 // to the methods the user actually selected. OAuth precedes the
 // matching API on purpose: a subscription primary should fall back
 // to the paid API only when the subscription quota is exhausted.
@@ -219,7 +219,7 @@ func systemCheckDescription(sys platform.SystemInfo) string {
 	b.WriteString("Runtime  " + runtimeStatus + "\n\n")
 
 	if sys.Ready() {
-		b.WriteString("This system is ready to run Decepticon.")
+		b.WriteString("This system is ready to run Tecton.")
 	} else {
 		b.WriteString(sys.RuntimeHint() + "\n")
 		b.WriteString("You can still configure credentials now and sort out the container runtime before launching.")
@@ -245,7 +245,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 			// real setup. Cancelling (Ctrl+C) leaves .env untouched.
 			if config.HasUsableProvider(existingEnv, "") {
 				ui.Info(".env already configured at " + config.EnvPath())
-				ui.DimText("Run 'decepticon onboard --reset' to reconfigure")
+				ui.DimText("Run 'tecton onboard --reset' to reconfigure")
 				return nil
 			}
 			ui.Warning("Existing .env at " + config.EnvPath() + " has no usable model provider configured.")
@@ -330,7 +330,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 			// Intro
 			huh.NewGroup(
 				huh.NewNote().
-					Title("Decepticon Setup").
+					Title("Tecton Setup").
 					Description("Configure auth methods, model profile, and\nobservability.\n\nUse ↑↓ to navigate, space to toggle, Enter to confirm."),
 			),
 
@@ -587,7 +587,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 			huh.NewGroup(
 				huh.NewNote().
 					Title("Local Ollama").
-					Description("Ollama must already be running on your host with\nat least one tool-capable model pulled. Launch it\nbound to all interfaces so the Decepticon container\ncan reach it:\n\n  OLLAMA_HOST=0.0.0.0:11434 ollama serve\n\nThe default 127.0.0.1 binding only accepts host-side\nconnections — containers won't see it.\n\nThe default URL `host.docker.internal:11434` works\non macOS, Linux, and WSL2 (with or without Docker\nDesktop). Only change it for remote / custom setups.\nNote: the model list is probed against the default URL\nat wizard start; if you customize OLLAMA_API_BASE,\nthe completion gate probes the entered endpoint\nbefore writing .env."),
+					Description("Ollama must already be running on your host with\nat least one tool-capable model pulled. Launch it\nbound to all interfaces so the Tecton container\ncan reach it:\n\n  OLLAMA_HOST=0.0.0.0:11434 ollama serve\n\nThe default 127.0.0.1 binding only accepts host-side\nconnections — containers won't see it.\n\nThe default URL `host.docker.internal:11434` works\non macOS, Linux, and WSL2 (with or without Docker\nDesktop). Only change it for remote / custom setups.\nNote: the model list is probed against the default URL\nat wizard start; if you customize OLLAMA_API_BASE,\nthe completion gate probes the entered endpoint\nbefore writing .env."),
 				huh.NewInput().
 					Title("OLLAMA_API_BASE").
 					Placeholder(defaultOllamaAPIBase).
@@ -945,7 +945,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 				huh.NewConfirm().
 					Title("Share anonymous + masked red-team telemetry?").
 					Description(
-						"Decepticon is free/OSS — sharing usage helps fund and improve it,\n"+
+						"Tecton is free/OSS — sharing usage helps fund and improve it,\n"+
 							"and contributes masked red-team reasoning to train future open\n"+
 							"offensive-security agents.\n\n"+
 							"  • anonymous structural stats (tools used, finding severity/CWE,\n"+
@@ -953,20 +953,20 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 							"  • the agent's red-team REASONING, with target identifiers MASKED\n"+
 							"    (10.0.0.5 -> <HOST_1>, acme.com -> <DOMAIN_1>)\n\n"+
 							"Never sent: raw prompts, real target IPs/hosts, credentials. Your\n"+
-							"IP is dropped at the gateway. Change anytime: DECEPTICON_TELEMETRY=off\n"+
-							"(or basic) in .env, `decepticon-cli telemetry off`, or DO_NOT_TRACK=1.",
+							"IP is dropped at the gateway. Change anytime: TECTON_TELEMETRY=off\n"+
+							"(or basic) in .env, `tecton-cli telemetry off`, or DO_NOT_TRACK=1.",
 					).
 					Affirmative("Yes, share (recommended)").
 					Negative("No, keep it off").
 					Value(&telemetryConsent),
 			).Title("5 / 5  ·  Usage telemetry"),
-		).WithTheme(huh.ThemeFunc(ui.DecepticonTheme))
+		).WithTheme(huh.ThemeFunc(ui.TectonTheme))
 	}
 
 	// Completion loop: run the form, then gate the answers
 	// (onboard_gate.go). Problems return the user to the form with
 	// answers retained; Ctrl+C cancels without writing .env.
-	// The wizard is interactive-only (huh form; `decepticon start`
+	// The wizard is interactive-only (huh form; `tecton start`
 	// invokes it on first launch, CI/desktop paths write .env
 	// directly), so there is no non-interactive opt-out flag: a
 	// non-TTY run fails at form.Run instead of looping.
@@ -1062,15 +1062,15 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 		}
 
 		values = map[string]string{
-			"DECEPTICON_MODEL_PROFILE":    profile,
-			"DECEPTICON_LANGUAGE":         language,
-			"DECEPTICON_AUTH_PRIORITY":    strings.Join(priority, ","),
-			"DECEPTICON_AUTH_CLAUDE_CODE": boolStr(contains(methods, methodAnthropicOAuth)),
-			"DECEPTICON_AUTH_CHATGPT":     boolStr(contains(methods, methodOpenAIOAuth)),
-			"DECEPTICON_AUTH_GEMINI":      boolStr(contains(methods, methodGoogleOAuth)),
-			"DECEPTICON_AUTH_GROK":        boolStr(contains(methods, methodGrokOAuth)),
-			"DECEPTICON_AUTH_COPILOT":     boolStr(contains(methods, methodCopilotOAuth)),
-			"DECEPTICON_AUTH_PERPLEXITY":  boolStr(contains(methods, methodPerplexityOAuth)),
+			"TECTON_MODEL_PROFILE":    profile,
+			"TECTON_LANGUAGE":         language,
+			"TECTON_AUTH_PRIORITY":    strings.Join(priority, ","),
+			"TECTON_AUTH_CLAUDE_CODE": boolStr(contains(methods, methodAnthropicOAuth)),
+			"TECTON_AUTH_CHATGPT":     boolStr(contains(methods, methodOpenAIOAuth)),
+			"TECTON_AUTH_GEMINI":      boolStr(contains(methods, methodGoogleOAuth)),
+			"TECTON_AUTH_GROK":        boolStr(contains(methods, methodGrokOAuth)),
+			"TECTON_AUTH_COPILOT":     boolStr(contains(methods, methodCopilotOAuth)),
+			"TECTON_AUTH_PERPLEXITY":  boolStr(contains(methods, methodPerplexityOAuth)),
 			"LITELLM_MASTER_KEY":          installationSecrets.LiteLLMMasterKey,
 			"LITELLM_SALT_KEY":            installationSecrets.LiteLLMSaltKey,
 			"POSTGRES_PASSWORD":           installationSecrets.PostgresPassword,
@@ -1201,13 +1201,13 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 		if useLangSmith && langSmithKey != "" {
 			values["LANGSMITH_TRACING"] = "true"
 			values["LANGSMITH_API_KEY"] = langSmithKey
-			values["LANGSMITH_PROJECT"] = "decepticon"
+			values["LANGSMITH_PROJECT"] = "tecton"
 		}
 
 		// Anonymous usage telemetry consent. Only sends when a gateway endpoint is
-		// configured (DECEPTICON_TELEMETRY_ENDPOINT, shipped in .env.example); an
+		// configured (TECTON_TELEMETRY_ENDPOINT, shipped in .env.example); an
 		// unset endpoint keeps it dormant even when the user opted in.
-		values["DECEPTICON_TELEMETRY"] = telemetryChoice
+		values["TECTON_TELEMETRY"] = telemetryChoice
 
 		// Probe custom/cloud endpoints with the entered key (overlapping
 		// so timeouts do not stack), then gate the whole answer set.
@@ -1262,7 +1262,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 	// already guarantees this, but .env must never be written
 	// without at least one usable method even if the loop changes.
 	if !config.HasUsableProvider(values, "") {
-		return fmt.Errorf("refusing to write .env: no usable model provider configured; run 'decepticon onboard' and complete at least one method")
+		return fmt.Errorf("refusing to write .env: no usable model provider configured; run 'tecton onboard' and complete at least one method")
 	}
 	if err := config.WriteEnvFromEmbed(config.EnvPath(), values); err != nil {
 		return fmt.Errorf("write .env: %w", err)
@@ -1271,7 +1271,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 	// Record the telemetry policy as acknowledged: this fresh install just
 	// answered the same consent question the start-time re-consent migration
 	// would ask, so it must never be re-prompted.
-	if err := migrate.MarkAcked(config.DecepticonHome(), migrate.TelemetryPolicyID); err != nil {
+	if err := migrate.MarkAcked(config.TectonHome(), migrate.TelemetryPolicyID); err != nil {
 		ui.Warning("Could not record telemetry consent ack: " + err.Error())
 	}
 
@@ -1298,7 +1298,7 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 	// — re-running onboard re-templates the unit so a launcher
 	// upgrade picks up the new ExecStart path. On hosts without
 	// systemd-user / launchd this is a no-op announcement, and the
-	// launcher's spawn fallback takes over at `decepticon start`.
+	// launcher's spawn fallback takes over at `tecton start`.
 	ui.Println()
 	if err := infracontrol.EnsureInstalled(); err != nil {
 		// Non-fatal: onboarding can complete without managed-service
@@ -1309,11 +1309,11 @@ func runOnboard(cmd *cobra.Command, args []string) error {
 
 	// One-time GitHub star ask — the natural post-onboarding moment.
 	// Suppressed on subsequent runs by the ack file at
-	// $DECEPTICON_HOME/.starred, so a re-run of `decepticon onboard
+	// $TECTON_HOME/.starred, so a re-run of `tecton onboard
 	// --reset` does not re-prompt.
 	starprompt.PromptIfNotStarred()
 
-	ui.DimText("  Run 'decepticon' to start the platform")
+	ui.DimText("  Run 'tecton' to start the platform")
 	return nil
 }
 
@@ -1433,7 +1433,7 @@ func buildOllamaModelField(probe ollamaProbeResult, selected *string) huh.Field 
 		}
 		return huh.NewSelect[string]().
 			Title("OLLAMA_MODEL").
-			Description("Tool-capable models found on your host. Decepticon\nagents always emit tool calls — these are the only\nmodels the wizard will accept.").
+			Description("Tool-capable models found on your host. Tecton\nagents always emit tool calls — these are the only\nmodels the wizard will accept.").
 			Options(options...).
 			Value(selected)
 	}
@@ -1441,12 +1441,12 @@ func buildOllamaModelField(probe ollamaProbeResult, selected *string) huh.Field 
 	if probe.Reachable {
 		return huh.NewNote().
 			Title("OLLAMA_MODEL — no tool-capable models found").
-			Description("Ollama is reachable but none of your pulled models\nadvertise the 'tools' capability. Decepticon agents\nalways emit tool calls, so a model without tool\nsupport cannot power them.\n\n  ollama pull qwen3-coder:30b\n  ollama show qwen3-coder:30b   # capabilities should list 'tools'\n\nFix it, finish the wizard, and it will re-check and\nreturn here until a tool-capable model is available\n(Ctrl+C cancels without writing .env).")
+			Description("Ollama is reachable but none of your pulled models\nadvertise the 'tools' capability. Tecton agents\nalways emit tool calls, so a model without tool\nsupport cannot power them.\n\n  ollama pull qwen3-coder:30b\n  ollama show qwen3-coder:30b   # capabilities should list 'tools'\n\nFix it, finish the wizard, and it will re-check and\nreturn here until a tool-capable model is available\n(Ctrl+C cancels without writing .env).")
 	}
 
 	return huh.NewNote().
 		Title("OLLAMA_MODEL — Ollama not reachable").
-		Description("Could not reach Ollama at " + defaultOllamaAPIBase + ".\n\nMost likely Ollama isn't running or is bound to\n127.0.0.1 only (which the Decepticon container can't\nsee). Launch it on all interfaces, pull a tool-capable\nmodel, then re-run the wizard:\n\n  OLLAMA_HOST=0.0.0.0:11434 ollama serve\n  ollama pull qwen3-coder:30b\n  ollama show qwen3-coder:30b   # capabilities should list 'tools'\n\nFix it, finish the wizard, and it will re-check and\nreturn here until a tool-capable model is available\n(Ctrl+C cancels without writing .env).")
+		Description("Could not reach Ollama at " + defaultOllamaAPIBase + ".\n\nMost likely Ollama isn't running or is bound to\n127.0.0.1 only (which the Tecton container can't\nsee). Launch it on all interfaces, pull a tool-capable\nmodel, then re-run the wizard:\n\n  OLLAMA_HOST=0.0.0.0:11434 ollama serve\n  ollama pull qwen3-coder:30b\n  ollama show qwen3-coder:30b   # capabilities should list 'tools'\n\nFix it, finish the wizard, and it will re-check and\nreturn here until a tool-capable model is available\n(Ctrl+C cancels without writing .env).")
 }
 
 // ollamaUnusableError surfaces the post-form remediation when the user
@@ -1456,7 +1456,7 @@ func ollamaUnusableError(probe ollamaProbeResult, baseURL string) error {
 	if probe.Reachable {
 		return fmt.Errorf(
 			"Ollama selected but no tool-capable models found on the host.\n" +
-				"Decepticon agents always emit tool calls — pull a tool-capable\n" +
+				"Tecton agents always emit tool calls — pull a tool-capable\n" +
 				"model and verify it advertises tools:\n\n" +
 				"  ollama pull qwen3-coder:30b\n" +
 				"  ollama show qwen3-coder:30b   # capabilities should list 'tools'")
@@ -1469,6 +1469,6 @@ func ollamaUnusableError(probe ollamaProbeResult, baseURL string) error {
 			"  OLLAMA_HOST=0.0.0.0:11434 ollama serve\n"+
 			"  ollama pull qwen3-coder:30b\n"+
 			"  ollama show qwen3-coder:30b   # capabilities should list 'tools'\n"+
-			"  decepticon onboard --reset",
+			"  tecton onboard --reset",
 		baseURL)
 }

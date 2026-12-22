@@ -78,19 +78,19 @@ class CandidateIdentityTest(unittest.TestCase):
             self.verify()
 
     def test_wrong_image_tag_or_digest_inventory(self):
-        self.services["litellm"]["image"] = self.registry + "/decepticon-litellm:latest"
+        self.services["litellm"]["image"] = self.registry + "/tecton-litellm:latest"
         self.write_rendered()
         with self.assertRaisesRegex(ValueError, "image mismatch"):
             self.verify()
-        self.services["litellm"]["image"] = self.registry + "/decepticon-litellm:1.2.3"
+        self.services["litellm"]["image"] = self.registry + "/tecton-litellm:1.2.3"
         self.write_rendered()
-        del self.images["decepticon-litellm"]
+        del self.images["tecton-litellm"]
         self.write_record()
         with self.assertRaisesRegex(ValueError, "image mismatch"):
             self.verify()
 
     def test_new_default_project_service_requires_review(self):
-        self.services["new"] = {"image": self.registry + "/decepticon-new:1.2.3"}
+        self.services["new"] = {"image": self.registry + "/tecton-new:1.2.3"}
         self.write_rendered()
         with self.assertRaisesRegex(ValueError, "unexpected default"):
             self.verify()
@@ -100,8 +100,8 @@ class ProxyQualificationTest(unittest.TestCase):
     def test_rejects_mutable_or_malformed_image_references(self):
         checksum = "a" * 64
         for value in (
-            "decepticon-litellm:qualification",
-            "ghcr.io/bittersecurity/decepticon-litellm:latest",
+            "tecton-litellm:qualification",
+            "ghcr.io/bittersecurity/tecton-litellm:latest",
             "ghcr.io/bittersecurity/another-image@sha256:" + checksum,
             "sha256:" + checksum[:-1],
         ):
@@ -112,7 +112,7 @@ class ProxyQualificationTest(unittest.TestCase):
         checksum = "a" * 64
         self.assertTrue(proxy.immutable_image("sha256:" + checksum))
         self.assertTrue(
-            proxy.immutable_image("ghcr.io/bittersecurity/decepticon-litellm@sha256:" + checksum)
+            proxy.immutable_image("ghcr.io/bittersecurity/tecton-litellm@sha256:" + checksum)
         )
 
 

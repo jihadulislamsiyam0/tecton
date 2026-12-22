@@ -167,33 +167,33 @@ func TestHasUsableProvider(t *testing.T) {
 		}, "", false},
 
 		// OAuth: toggle alone never counts; placeholder tokens rejected.
-		{"claude toggle only", map[string]string{"DECEPTICON_AUTH_CLAUDE_CODE": "true"}, "", false},
+		{"claude toggle only", map[string]string{"TECTON_AUTH_CLAUDE_CODE": "true"}, "", false},
 		{"claude setup token", map[string]string{
-			"DECEPTICON_AUTH_CLAUDE_CODE": "true",
+			"TECTON_AUTH_CLAUDE_CODE": "true",
 			"ANTHROPIC_OAUTH_TOKEN":       "sk-ant-oat01-AbCdEfGhIjKlMnOpQrStUvWx",
 		}, "", true},
 		{"claude placeholder token", map[string]string{
-			"DECEPTICON_AUTH_CLAUDE_CODE": "true",
+			"TECTON_AUTH_CLAUDE_CODE": "true",
 			"ANTHROPIC_OAUTH_TOKEN":       "your-claude-token-here",
 		}, "", false},
-		{"claude credentials file", map[string]string{"DECEPTICON_AUTH_CLAUDE_CODE": "true"}, home, true},
-		{"chatgpt toggle only", map[string]string{"DECEPTICON_AUTH_CHATGPT": "true"}, "", false},
-		{"chatgpt auth.json", map[string]string{"DECEPTICON_AUTH_CHATGPT": "true"}, home, true},
+		{"claude credentials file", map[string]string{"TECTON_AUTH_CLAUDE_CODE": "true"}, home, true},
+		{"chatgpt toggle only", map[string]string{"TECTON_AUTH_CHATGPT": "true"}, "", false},
+		{"chatgpt auth.json", map[string]string{"TECTON_AUTH_CHATGPT": "true"}, home, true},
 		{"gemini placeholder cookie", map[string]string{
-			"DECEPTICON_AUTH_GEMINI":   "true",
+			"TECTON_AUTH_GEMINI":   "true",
 			"GEMINI_SESSION_COOKIES":   "your-gemini-cookies-here",
-			"DECEPTICON_AUTH_PRIORITY": "google_oauth",
+			"TECTON_AUTH_PRIORITY": "google_oauth",
 		}, "", false},
 		{"gemini real cookie", map[string]string{
-			"DECEPTICON_AUTH_GEMINI": "true",
+			"TECTON_AUTH_GEMINI": "true",
 			"GEMINI_SESSION_COOKIES": "NID=abc; __Secure-1PSID=def",
 		}, "", true},
-		{"gemini tokens.json", map[string]string{"DECEPTICON_AUTH_GEMINI": "true"}, home, true},
+		{"gemini tokens.json", map[string]string{"TECTON_AUTH_GEMINI": "true"}, home, true},
 		{"gemini token without toggle", map[string]string{
 			"GEMINI_SESSION_COOKIES": "NID=abc; __Secure-1PSID=def",
 		}, "", false},
 		{"copilot placeholder refresh token", map[string]string{
-			"DECEPTICON_AUTH_COPILOT": "true",
+			"TECTON_AUTH_COPILOT": "true",
 			"COPILOT_REFRESH_TOKEN":   "your-copilot-token-here",
 		}, "", false},
 	}
@@ -257,7 +257,7 @@ func TestValidateAuth_AlignedProviders(t *testing.T) {
 	fail := map[string]map[string]string{
 		"azure key only": {"AZURE_API_KEY": "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789"},
 		"oauth placeholder token": {
-			"DECEPTICON_AUTH_GROK": "true",
+			"TECTON_AUTH_GROK": "true",
 			"GROK_SESSION_TOKEN":   "your-grok-token-here",
 		},
 		"lmstudio placeholder model": {
@@ -275,7 +275,7 @@ func TestValidateAuth_AlignedProviders(t *testing.T) {
 
 	// Explicit-choice error surfaces the selected method's problem.
 	err := ValidateAuth(map[string]string{
-		"DECEPTICON_AUTH_PRIORITY": "azure_api",
+		"TECTON_AUTH_PRIORITY": "azure_api",
 		"AZURE_API_KEY":            "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789",
 	})
 	if err == nil || !strings.Contains(err.Error(), "AZURE_API_BASE") {

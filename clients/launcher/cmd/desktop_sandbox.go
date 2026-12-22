@@ -9,7 +9,7 @@ import (
 	"runtime"
 	"strings"
 
-	containerruntime "github.com/BitterSecurity/Decepticon/clients/launcher/internal/runtime"
+	containerruntime "github.com/BitterSecurity/Tecton/clients/launcher/internal/runtime"
 )
 
 type dockerMount struct {
@@ -53,7 +53,7 @@ func validateDesktopSandboxMounts(data []byte, expected string) error {
 }
 
 func checkDesktopSandboxMount(stackName, expected string) error {
-	container := "decepticon"
+	container := "tecton"
 	if stackName != "" {
 		container += "-" + stackName
 	}

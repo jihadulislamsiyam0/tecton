@@ -1,0 +1,21 @@
+[project]
+name = "tecton-example-agent"
+version = "0.0.1"
+description = "Tecton plugin scaffolded by tecton-sdk."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.13"
+
+dependencies = [
+    "tecton-sdk",
+]
+
+[project.entry-points."tecton.agents"]
+tecton_example_agent = "tecton_example_agent"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tecton_example_agent"]

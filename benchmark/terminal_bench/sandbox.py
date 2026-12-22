@@ -8,11 +8,11 @@ from pathlib import PurePosixPath
 
 import anyio
 from anyio import from_thread
-from decepticon_sandbox.kernel.jobs import BackgroundJob, BackgroundJobTracker
-from decepticon_sandbox.kernel.tmux import strip_terminal_noise
 from deepagents.backends.protocol import ExecuteResponse, FileUploadResponse
 from harbor.agents.terminus_2.tmux_session import TmuxSession
 from harbor.environments.base import BaseEnvironment
+from tecton_sandbox.kernel.jobs import BackgroundJob, BackgroundJobTracker
+from tecton_sandbox.kernel.tmux import strip_terminal_noise
 
 
 def _command_with_exit_marker(command: str, marker: str) -> str:
@@ -44,7 +44,7 @@ class HarborSandboxAdapter:
         tmux = TmuxSession(
             session_name=self._tmux_name(safe),
             environment=self._environment,
-            logging_path=PurePosixPath(f"/tmp/decepticon-{safe}.log"),
+            logging_path=PurePosixPath(f"/tmp/tecton-{safe}.log"),
             local_asciinema_recording_path=None,
             remote_asciinema_recording_path=None,
             extra_env=self._environment_env,
@@ -56,7 +56,7 @@ class HarborSandboxAdapter:
 
     @property
     def _environment_env(self) -> dict[str, str]:
-        return {"DECEPTICON_BENCHMARK": self._benchmark}
+        return {"TECTON_BENCHMARK": self._benchmark}
 
     async def execute_tmux_async(
         self,
@@ -76,7 +76,7 @@ class HarborSandboxAdapter:
             return strip_terminal_noise(await tmux.capture_pane(capture_entire=False))
 
         baseline = await tmux.capture_pane(capture_entire=True)
-        marker = f"/tmp/decepticon-command-{uuid.uuid4().hex}.done"
+        marker = f"/tmp/tecton-command-{uuid.uuid4().hex}.done"
         wrapped = _command_with_exit_marker(command, marker)
         await tmux.send_keys([wrapped, "Enter"])
         effective_timeout = timeout if timeout is not None else 120
@@ -154,7 +154,7 @@ class HarborSandboxAdapter:
         workspace_path: str | None = None,
     ) -> None:
         del workspace_path
-        marker = f"/tmp/decepticon-job-{uuid.uuid4().hex}.done"
+        marker = f"/tmp/tecton-job-{uuid.uuid4().hex}.done"
 
         async def start() -> None:
             tmux = await self._get_session(session)
@@ -218,7 +218,7 @@ class HarborSandboxAdapter:
 
     def session_log_path(self, session: str, workspace_path: str | None = None) -> str:
         del workspace_path
-        return f"/tmp/decepticon-{self._safe_session(session)}.log"
+        return f"/tmp/tecton-{self._safe_session(session)}.log"
 
 
 __all__ = ["HarborSandboxAdapter"]

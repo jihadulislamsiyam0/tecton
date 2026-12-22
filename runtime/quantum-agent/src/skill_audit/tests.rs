@@ -59,7 +59,7 @@ fn canonical_subdomains_contain_expected_and_exclude_aliases() {
 #[test]
 fn embedded_subdomains_yaml_matches_python_source_of_truth() {
     let py_yaml = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../packages/decepticon/decepticon/skill_audit/subdomains.yaml");
+        .join("../../packages/tecton/tecton/skill_audit/subdomains.yaml");
     if py_yaml.exists() {
         let py_raw = std::fs::read_to_string(&py_yaml).expect("read python subdomains.yaml");
         let py_set = parse_canonical_subdomains(&py_raw).expect("parse python subdomains.yaml");
@@ -71,7 +71,7 @@ fn embedded_subdomains_yaml_matches_python_source_of_truth() {
 fn path_kind_classifies_offensive_vs_non_offensive() {
     assert!(is_offensive_path("/skills/standard/recon/nmap/SKILL.md"));
     assert!(is_offensive_path(
-        "packages/decepticon/decepticon/skills/standard/web/sqli/SKILL.md"
+        "packages/tecton/tecton/skills/standard/web/sqli/SKILL.md"
     ));
     assert!(is_offensive_path(
         "skills/plugins/custom/exploit/rce/SKILL.md"
@@ -253,7 +253,7 @@ fn corpus_scanner_detects_duplicate_names_and_formats_report() {
 #[test]
 fn shipped_specialist_contracts_cover_every_supported_lane() {
     let skills_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"))
-        .join("../../packages/decepticon/decepticon/skills");
+        .join("../../packages/tecton/tecton/skills");
     if !skills_root.exists() {
         return;
     }

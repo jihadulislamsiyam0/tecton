@@ -33,8 +33,8 @@ window.__TAURI_INTERNALS__ = {
     }
   },
 };
-localStorage.setItem('decepticon-desktop-selected-work-v1', 'a');
-localStorage.removeItem('decepticon-desktop-work-drafts-v1');
+localStorage.setItem('tecton-desktop-selected-work-v1', 'a');
+localStorage.removeItem('tecton-desktop-work-drafts-v1');
 
 function assert(condition, detail) { if (!condition) throw new Error(detail); }
 async function until(predicate, detail) {

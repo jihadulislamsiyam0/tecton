@@ -7,14 +7,14 @@ use std::time::Duration;
 
 mod support;
 
-use decepticon_sandbox_web::fetch_tiers::{FetchTiersOutcome, run_phase0_then_grid};
-use decepticon_sandbox_web::phase0::{
+use tecton_sandbox_web::fetch_tiers::{FetchTiersOutcome, run_phase0_then_grid};
+use tecton_sandbox_web::phase0::{
     HttpRequest, HttpResponse, Phase0Client, YtDlpError, YtDlpOutput, YtDlpRequest,
 };
-use decepticon_sandbox_web::reporting::ResponseUrl;
-use decepticon_sandbox_web::safety::{DnsResolver, SafetyPolicy};
-use decepticon_sandbox_web::scheduler::{CurlRequest, GridClient, GridOptions, GridResponse};
-use decepticon_sandbox_web::waf_detector::ProfileCatalog;
+use tecton_sandbox_web::reporting::ResponseUrl;
+use tecton_sandbox_web::safety::{DnsResolver, SafetyPolicy};
+use tecton_sandbox_web::scheduler::{CurlRequest, GridClient, GridOptions, GridResponse};
+use tecton_sandbox_web::waf_detector::ProfileCatalog;
 use serde_json::{Value, json};
 
 const PROFILES: &str = r#"

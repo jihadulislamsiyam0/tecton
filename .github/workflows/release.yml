@@ -50,9 +50,9 @@ jobs:
         run: |
           # uv build --all-packages from the workspace root produces wheel
           # + sdist for every workspace member into ./dist/:
-          #   dist/decepticon_core-<v>-py3-none-any.whl  + .tar.gz
-          #   dist/decepticon-<v>-py3-none-any.whl       + .tar.gz
-          #   dist/decepticon_sdk-<v>-py3-none-any.whl   + .tar.gz
+          #   dist/tecton_core-<v>-py3-none-any.whl  + .tar.gz
+          #   dist/tecton-<v>-py3-none-any.whl       + .tar.gz
+          #   dist/tecton_sdk-<v>-py3-none-any.whl   + .tar.gz
           uv build --all-packages
 
       - name: Store candidate Python distributions
@@ -105,7 +105,7 @@ jobs:
         run: |
           set -euo pipefail
           sha256sum docker-compose.yml config/litellm.yaml .env.example > config-checksums.txt
-          sha256sum skills/decepticon/SKILL.md skills/decepticon/reference.md skills/decepticon/examples.md > agent-skill-checksums.txt
+          sha256sum skills/tecton/SKILL.md skills/tecton/reference.md skills/tecton/examples.md > agent-skill-checksums.txt
           cat config-checksums.txt
 
       - name: Upload integrity manifests to draft release
@@ -155,21 +155,21 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: decepticon-litellm
+          - image: tecton-litellm
             dockerfile: containers/litellm.Dockerfile
             platforms: linux/amd64,linux/arm64
-          - image: decepticon-langgraph
+          - image: tecton-langgraph
             dockerfile: containers/langgraph.Dockerfile
             platforms: linux/amd64,linux/arm64
-          - image: decepticon-cli
+          - image: tecton-cli
             dockerfile: containers/cli.Dockerfile
             platforms: linux/amd64,linux/arm64
           # Skillogy server: lean python:3.13-slim (no Kali/heavy apt layers),
           # so multi-arch under QEMU is cheap like cli/langgraph. The compose
           # `skillogy` service has no `profiles:`, so it is ALWAYS started by
-          # `decepticon start` — it MUST be published or every start fails to
-          # pull ghcr.io/bittersecurity/decepticon-skillogy:<version>.
-          - image: decepticon-skillogy
+          # `tecton start` — it MUST be published or every start fails to
+          # pull ghcr.io/bittersecurity/tecton-skillogy:<version>.
+          - image: tecton-skillogy
             dockerfile: containers/skillogy.Dockerfile
             platforms: linux/amd64,linux/arm64
     steps:
@@ -224,13 +224,13 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Verify shipped CLI package version
-        if: matrix.image == 'decepticon-cli'
+        if: matrix.image == 'tecton-cli'
         env:
           EXPECTED_VERSION: ${{ steps.version.outputs.version }}
         run: |
           set -euo pipefail
           actual="$(docker run --rm --platform linux/amd64 --entrypoint node \
-            "ghcr.io/bittersecurity/decepticon-cli:${EXPECTED_VERSION}" \
+            "ghcr.io/bittersecurity/tecton-cli:${EXPECTED_VERSION}" \
             -p "require('/app/package.json').version")"
           if [[ "${actual}" != "${EXPECTED_VERSION}" ]]; then
             echo "::error::CLI image package version ${actual} does not match ${EXPECTED_VERSION}"
@@ -256,7 +256,7 @@ jobs:
       # `--tlog-upload` flag controls whether the entry is also pushed to
       # the public Sigstore Rekor transparency log.
       #
-      # decepticon-sandbox: SBOM is ~7 MB (Kali rolling base + full pentest
+      # tecton-sandbox: SBOM is ~7 MB (Kali rolling base + full pentest
       # toolchain ⇒ thousands of dpkg components). Rekor's per-entry size
       # cap (~5 MiB) deterministically rejects the upload, so we attach
       # the attestation to the OCI artifact only. Verifiers can still run
@@ -277,9 +277,9 @@ jobs:
           target="ghcr.io/bittersecurity/${{ matrix.image }}@${DIGEST}"
           predicate="sbom-${{ matrix.image }}.cdx.json"
           extra=()
-          if [ "${{ matrix.image }}" = "decepticon-sandbox" ]; then
+          if [ "${{ matrix.image }}" = "tecton-sandbox" ]; then
             extra+=(--tlog-upload=false)
-            echo "decepticon-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
+            echo "tecton-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
           fi
           for attempt in 1 2 3 4 5; do
             echo "Attestation attempt ${attempt}/5 for ${target}"
@@ -318,23 +318,23 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - image: decepticon-sandbox
+          - image: tecton-sandbox
             dockerfile: containers/sandbox.Dockerfile
             platform: amd64
             runs-on: ubuntu-latest
-          - image: decepticon-sandbox
+          - image: tecton-sandbox
             dockerfile: containers/sandbox.Dockerfile
             platform: arm64
             runs-on: ubuntu-24.04-arm
-          - image: decepticon-c2-sliver
+          - image: tecton-c2-sliver
             dockerfile: containers/c2-sliver.Dockerfile
             platform: amd64
             runs-on: ubuntu-latest
-          - image: decepticon-c2-sliver
+          - image: tecton-c2-sliver
             dockerfile: containers/c2-sliver.Dockerfile
             platform: arm64
             runs-on: ubuntu-24.04-arm
-          - image: decepticon-rea
+          - image: tecton-rea
             dockerfile: containers/rea.Dockerfile
             platform: amd64
             runs-on: ubuntu-latest
@@ -362,7 +362,7 @@ jobs:
           file: ${{ matrix.dockerfile }}
           platforms: linux/${{ matrix.platform }}
           provenance: mode=max
-          sbom: ${{ matrix.image != 'decepticon-sandbox' }}
+          sbom: ${{ matrix.image != 'tecton-sandbox' }}
           outputs: type=image,name=ghcr.io/bittersecurity/${{ matrix.image }},push-by-digest=true,name-canonical=true,push=true
           cache-from: type=gha,scope=${{ matrix.image }}-${{ matrix.platform }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}-${{ matrix.platform }}
@@ -391,7 +391,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: [decepticon-sandbox, decepticon-c2-sliver, decepticon-rea]
+        image: [tecton-sandbox, tecton-c2-sliver, tecton-rea]
     runs-on: ubuntu-latest
     environment: pypi-release
     steps:
@@ -456,9 +456,9 @@ jobs:
           target="ghcr.io/bittersecurity/${{ matrix.image }}@${DIGEST}"
           predicate="sbom-${{ matrix.image }}.cdx.json"
           extra=()
-          if [ "${{ matrix.image }}" = "decepticon-sandbox" ]; then
+          if [ "${{ matrix.image }}" = "tecton-sandbox" ]; then
             extra+=(--tlog-upload=false)
-            echo "decepticon-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
+            echo "tecton-sandbox: SBOM exceeds Rekor entry size cap; attaching attestation to OCI only (--tlog-upload=false)."
           fi
           for attempt in 1 2 3 4 5; do
             echo "Attestation attempt ${attempt}/5 for ${target}"

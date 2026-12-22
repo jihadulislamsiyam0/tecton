@@ -4,12 +4,12 @@ use std::pin::Pin;
 use std::sync::Mutex;
 use std::time::Duration;
 
-use decepticon_sandbox_web::planner::PriorityRoute;
-use decepticon_sandbox_web::reporting::{Attempt, ReportProgress, ResponseUrl};
-use decepticon_sandbox_web::scheduler::{
+use tecton_sandbox_web::planner::PriorityRoute;
+use tecton_sandbox_web::reporting::{Attempt, ReportProgress, ResponseUrl};
+use tecton_sandbox_web::scheduler::{
     CurlRequest, GridClient, GridOptions, GridOutcome, GridResponse, run_grid,
 };
-use decepticon_sandbox_web::waf_detector::ProfileCatalog;
+use tecton_sandbox_web::waf_detector::ProfileCatalog;
 use serde_json::{Value, json};
 
 const PROFILES: &str = r#"

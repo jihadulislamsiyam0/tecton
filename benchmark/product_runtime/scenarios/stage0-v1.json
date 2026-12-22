@@ -1,5 +1,5 @@
 {
-  "schema": "decepticon.product-runtime-scenario/v1",
+  "schema": "tecton.product-runtime-scenario/v1",
   "id": "stage0-v1",
   "phases": [
     "startup",

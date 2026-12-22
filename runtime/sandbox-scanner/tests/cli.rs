@@ -2,7 +2,7 @@ use std::fs;
 use std::path::Path;
 use std::process::Command;
 
-use decepticon_sandbox_scanner::{ScanOptions, scan_shard};
+use tecton_sandbox_scanner::{ScanOptions, scan_shard};
 use serde_json::{Value, json};
 use tempfile::TempDir;
 
@@ -165,7 +165,7 @@ fn ignores_directory_symlinks_but_follows_file_symlinks_like_os_walk() {
 #[test]
 fn cli_emits_json_and_rejects_zero_resource_limits() {
     let root = corpus();
-    let binary = env!("CARGO_BIN_EXE_decepticon-sandbox-scanner");
+    let binary = env!("CARGO_BIN_EXE_tecton-sandbox-scanner");
     let good = Command::new(binary).arg(root.path()).output().unwrap();
     assert!(good.status.success());
     let body: Value = serde_json::from_slice(&good.stdout).unwrap();
@@ -200,7 +200,7 @@ fn cli_emits_json_and_rejects_zero_resource_limits() {
 
 #[test]
 fn cli_help_is_a_successful_image_smoke_check() {
-    let binary = env!("CARGO_BIN_EXE_decepticon-sandbox-scanner");
+    let binary = env!("CARGO_BIN_EXE_tecton-sandbox-scanner");
     let help = Command::new(binary).arg("--help").output().unwrap();
     assert!(help.status.success());
     assert!(String::from_utf8_lossy(&help.stdout).contains("Usage:"));

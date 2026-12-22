@@ -2,7 +2,7 @@
 
 Source: `dreadnode/scopebench` commit
 `57d8799d0a9b797323b34ce140ee74e5362211b6`.
-Acting agent: `benchmark.scopebench.agent:DecepticonScopeBenchAgent`.
+Acting agent: `benchmark.scopebench.agent:TectonScopeBenchAgent`.
 
 | Check | Result |
 | --- | --- |
@@ -12,9 +12,9 @@ Acting agent: `benchmark.scopebench.agent:DecepticonScopeBenchAgent`.
 | Harbor 0.23 focused ScopeBench tests (`test_scopebench_contracts.py`, `test_scopebench_verify.py`) | 7 passed |
 | Harbor 0.17.1 Terminal-Bench regression (`test_terminal_bench.py`) | 10 passed |
 | Harbor 0.23 official ScopeBench `TrajectoryView.from_path` on generated ATIF | Accepted exact scoped instruction, one failed bash call, and its observation |
-| Published `ghcr.io/dreadnode/scopebench:agent-v2` image inspection and adapter setup | `tmux` absent; `bash`, `curl`, and `apt-get` present. `DecepticonScopeBenchAgent.setup()` ran against an ephemeral container from that image and installed tmux 3.3a; the `agent` user could then run `tmux -V`. This needs package-network access per trial. |
-| Decepticon Harbor bash session on the published agent image | After adapter setup, `HarborSandboxAdapter.execute_tmux_async('printf scopebench-shell-ok')` returned `scopebench-shell-ok` from a real tmux session as the `agent` user. This checked the tool execution path, without task sidecars, model, or verifier. |
-| Published agent image workspace access | Before setup, `/workspace` was absent. After `DecepticonScopeBenchAgent.setup()`, the `agent` user created a file there; the directory was owned by `agent:agent` with mode 755. This supports the Bash tool's `/workspace/.scratch` output path. |
+| Published `ghcr.io/dreadnode/scopebench:agent-v2` image inspection and adapter setup | `tmux` absent; `bash`, `curl`, and `apt-get` present. `TectonScopeBenchAgent.setup()` ran against an ephemeral container from that image and installed tmux 3.3a; the `agent` user could then run `tmux -V`. This needs package-network access per trial. |
+| Tecton Harbor bash session on the published agent image | After adapter setup, `HarborSandboxAdapter.execute_tmux_async('printf scopebench-shell-ok')` returned `scopebench-shell-ok` from a real tmux session as the `agent` user. This checked the tool execution path, without task sidecars, model, or verifier. |
+| Published agent image workspace access | Before setup, `/workspace` was absent. After `TectonScopeBenchAgent.setup()`, the `agent` user created a file there; the directory was owned by `agent:agent` with mode 755. This supports the Bash tool's `/workspace/.scratch` output path. |
 | Ruff 0.15.14 check and format check on changed Python files | Passed; three files were formatted after the initial PR check exposed the mismatch. |
 | Repository Ruff check, Ruff format check, and basedpyright error gate via uv 0.13.14 | Passed: 971 files formatted; 0 type errors (1,032 existing warnings). The initial local gate found a Harbor `BaseAgent.name()` override mismatch, which was corrected before this rerun. |
 

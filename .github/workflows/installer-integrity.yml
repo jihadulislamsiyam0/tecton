@@ -19,7 +19,7 @@ on:
   workflow_call:
     inputs:
       source_sha:
-        description: Reviewed Decepticon source commit containing the integrity checker
+        description: Reviewed Tecton source commit containing the integrity checker
         type: string
         required: true
       release_tag:
@@ -38,17 +38,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      CHECKOUT_SHA: ${{ github.repository == 'BitterSecurity/Decepticon' && github.sha || inputs.source_sha }}
+      CHECKOUT_SHA: ${{ github.repository == 'BitterSecurity/Tecton' && github.sha || inputs.source_sha }}
     steps:
       - name: Require a pinned checker revision
         run: |
           if [[ ! $CHECKOUT_SHA =~ ^[0-9a-f]{40}$ ]]; then
-            echo 'Expected a full Decepticon source SHA for the installer checker.' >&2
+            echo 'Expected a full Tecton source SHA for the installer checker.' >&2
             exit 1
           fi
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
         with:
-          repository: BitterSecurity/Decepticon
+          repository: BitterSecurity/Tecton
           ref: ${{ env.CHECKOUT_SHA }}
           persist-credentials: false
       - name: Compare live bytes with independently reviewed pins

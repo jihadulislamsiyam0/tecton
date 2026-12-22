@@ -11,14 +11,14 @@ Two shapes were considered:
 | Link the Quantum runtime into Tauri and call `WorkStore` by IPC | Tauri process | Couples the desktop binary and build to the full agent runtime and its dependencies. |
 | Run a dedicated work service with a private loopback protocol | One long-lived host process | Keeps the desktop on one intended state owner and a narrow contract while the agent lifecycle evolves separately. |
 
-The second shape is implemented. `work_server` takes an absolute Decepticon
+The second shape is implemented. `work_server` takes an absolute Tecton
 home and a port (normally `0`), binds only IPv4 loopback, and reads exactly 32 raw
 secret bytes from stdin before listening. The host must close stdin after
 writing the secret and keep the resulting process and token private. Successful
 startup writes one bounded JSON line such as `{"port":49152}` to stdout after
 the store opens and the listener binds, then flushes it. Port 0 lets the
 service claim its own port without a reserve-and-release race. Every loopback
-request supplies the lowercase hex secret as `x-decepticon-work-auth`; the
+request supplies the lowercase hex secret as `x-tecton-work-auth`; the
 service compares it in constant time. No secret enters an argument, URL,
 environment variable, response or log. The protocol is private to the host,
 not an agent tool or a browser-facing public API.
@@ -85,7 +85,7 @@ occupy at most 1,048,576 UTF-8 bytes. An optional request ID uses the same
 or whitespace-only draft cannot carry a request ID. The existing wire-body
 cap and host-only authentication header apply to both draft routes.
 
-For [#1525](https://github.com/BitterSecurity/Decepticon/pull/1525), the host
+For [#1525](https://github.com/BitterSecurity/Tecton/pull/1525), the host
 seam is `clients/desktop/src-tauri/src/work.rs`: implement native
 `work_draft_get(id)` and `work_draft_save(id, content, request_id, revision)` through
 `WorkRuntime::request`, using `work_path(&id, "/draft")` and duplicating the
@@ -109,7 +109,7 @@ browser preview are outside this contract. The native Tauri package uses these e
 transport. The database upgrades to schema v4 in place, preserving works,
 turns, and v3 work drafts; older binaries cannot open the upgraded index.
 
-When the owned `work_server` has a configured Decepticon model, provisioning
+When the owned `work_server` has a configured Tecton model, provisioning
 or submitting a turn schedules the tool-free intake graph. The worker claims
 the turn before invocation, stores the assistant reply with `completed`, and
 marks interrupted claimed turns `uncertain` at startup. A model setup error

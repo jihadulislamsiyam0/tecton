@@ -11,7 +11,7 @@ Invariants
 1. **Operational services never join the management network.**
    The Kali sandbox, the C2 framework, and the optional Ghidra MCP
    sidecar are sandbox-net only. Adding any of them to
-   ``decepticon-net`` collapses the management/operational boundary
+   ``tecton-net`` collapses the management/operational boundary
    that the architecture is built around (see
    ``docs/security/sandbox-isolation.md``).
 
@@ -62,7 +62,7 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 COMPOSE = REPO_ROOT / "docker-compose.yml"
 
-MGMT_NET = "decepticon-net"
+MGMT_NET = "tecton-net"
 SANDBOX_NET = "sandbox-net"
 
 # Services that MUST NOT touch the management network under any
@@ -203,7 +203,7 @@ def _service_volumes(service: dict) -> list[str]:
 
 
 def test_operational_services_never_on_management_network():
-    """sandbox, c2-sliver, rea-mcp must never appear on decepticon-net.
+    """sandbox, c2-sliver, rea-mcp must never appear on tecton-net.
 
     A regression here collapses the management/operational boundary —
     a compromised target-facing container would gain a path to LiteLLM
@@ -282,7 +282,7 @@ def test_only_allowlisted_services_mount_docker_socket():
         msgs.append(
             f"services mounting docker.sock without an allowlist entry: {sorted(unexpected)}\n"
             "Fix: use the sandbox HTTP daemon (port 9999) instead of docker exec "
-            "(see packages/decepticon/decepticon/backends/), or — if the service runs "
+            "(see packages/tecton/tecton/backends/), or — if the service runs "
             "no agent code — add it to DOCKER_SOCKET_SERVICES with the reason."
         )
     if stale:
@@ -294,10 +294,10 @@ def test_only_allowlisted_services_mount_docker_socket():
 
 
 def test_cli_exposes_host_install_path_separately_from_container_path(monkeypatch):
-    monkeypatch.setenv("DECEPTICON_HOME", "/tmp/decepticon-operator-home")
+    monkeypatch.setenv("TECTON_HOME", "/tmp/tecton-operator-home")
     environment = _rendered_compose()["services"]["cli"]["environment"]
-    assert environment["DECEPTICON_HOME"] == "/decepticon-home"
-    assert environment["DECEPTICON_HOST_HOME"] == "/tmp/decepticon-operator-home"
+    assert environment["TECTON_HOME"] == "/tecton-home"
+    assert environment["TECTON_HOST_HOME"] == "/tmp/tecton-operator-home"
 
 
 def test_published_ports_bind_to_loopback():

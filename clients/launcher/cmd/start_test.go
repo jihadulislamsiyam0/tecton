@@ -9,8 +9,8 @@ import (
 	"runtime"
 	"testing"
 
-	opsinternal "github.com/BitterSecurity/Decepticon/clients/launcher/internal/infracontrol"
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/updater"
+	opsinternal "github.com/BitterSecurity/Tecton/clients/launcher/internal/infracontrol"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/updater"
 )
 
 // withProbeStubs swaps the WSL detection function variables for the
@@ -325,10 +325,10 @@ func TestCheckStartupUpdate_NoUpdateFlagAlwaysWins(t *testing.T) {
 
 func TestCheckDefaultCredentials_RefusesDefaults(t *testing.T) {
 	defaults := map[string][]string{
-		"LITELLM_MASTER_KEY": {"sk-decepticon-master"},
-		"LITELLM_SALT_KEY":   {"sk-decepticon-salt-change-me", "sk-decepticon-salt"},
-		"POSTGRES_PASSWORD":  {"decepticon"},
-		"NEO4J_PASSWORD":     {"decepticon-graph"},
+		"LITELLM_MASTER_KEY": {"sk-tecton-master"},
+		"LITELLM_SALT_KEY":   {"sk-tecton-salt-change-me", "sk-tecton-salt"},
+		"POSTGRES_PASSWORD":  {"tecton"},
+		"NEO4J_PASSWORD":     {"tecton-graph"},
 	}
 	custom := map[string]string{
 		"LITELLM_MASTER_KEY": "sk-9f2c1a7b3d5e",

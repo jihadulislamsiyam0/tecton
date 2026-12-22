@@ -1,6 +1,6 @@
 //! Composed validation rules for `SKILL.md` files.
 //!
-//! Parity port of `decepticon.skill_audit.rules`.
+//! Parity port of `tecton.skill_audit.rules`.
 
 use serde::{Deserialize, Serialize};
 use serde_yaml::{Mapping, Value};

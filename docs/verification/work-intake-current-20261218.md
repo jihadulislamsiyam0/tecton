@@ -13,7 +13,7 @@ The next hosted Rust run on `9aed6493` passed 473 runtime tests but failed two u
 | `cargo fmt --manifest-path runtime/quantum-agent/Cargo.toml --all -- --check` | Exit 0. |
 | `cargo metadata --manifest-path runtime/quantum-agent/Cargo.toml --locked --offline --no-deps --format-version 1` | Exit 0. |
 | `git diff --check HEAD` | Exit 0. |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime local_socket_provisions_and_persists_tool_free_reply --lib` | Exit 75 before compilation. C: 1.4 GiB free against 5 GiB shared floor; WSL 758.7 GiB free against 20 GiB floor. |
-| `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime work_intake::tests --lib` after route integration | Exit 75 before compilation. C: 1.4 GiB free; WSL 758.8 GiB free. |
+| `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime local_socket_provisions_and_persists_tool_free_reply --lib` | Exit 75 before compilation. C: 1.4 GiB free against 5 GiB shared floor; WSL 758.7 GiB free against 20 GiB floor. |
+| `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime work_intake::tests --lib` after route integration | Exit 75 before compilation. C: 1.4 GiB free; WSL 758.8 GiB free. |
 
 No Rust compile or model reply is claimed locally at the updated head. Exact-head Rust and native Windows checks plus an installed native app reply remain required. Native settings and live assistant observation in the renderer are separate changes. This runner does not approve RoE, admit a sandbox, start execution, or expose a model key to the renderer.

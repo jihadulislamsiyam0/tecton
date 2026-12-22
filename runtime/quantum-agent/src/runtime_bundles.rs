@@ -1,7 +1,7 @@
 use std::path::Path;
 
 pub const STANDARD_GRAPH_IDS: &[&str] = &[
-    "decepticon",
+    "tecton",
     "recon",
     "autohunt",
     "soundwave",
@@ -52,7 +52,7 @@ impl RuntimeBundles {
     pub fn require_admitted_plugins(self, admitted_openshell: bool) -> Result<Self, String> {
         if self.plugins && !admitted_openshell {
             return Err(
-                "plugins bundle requires an admitted OpenShell workspace; set DECEPTICON_OPENSHELL_ENDPOINT"
+                "plugins bundle requires an admitted OpenShell workspace; set TECTON_OPENSHELL_ENDPOINT"
                     .into(),
             );
         }
@@ -118,10 +118,10 @@ pub fn select_runtime_bundles_at(env: &str, cwd: &Path) -> RuntimeBundles {
         return selected;
     }
     for (file, keys) in [
-        (".decepticon.toml", &["plugins", "enabled"][..]),
+        (".tecton.toml", &["plugins", "enabled"][..]),
         (
             "pyproject.toml",
-            &["tool", "decepticon", "plugins", "enabled"][..],
+            &["tool", "tecton", "plugins", "enabled"][..],
         ),
     ] {
         let path = cwd.join(file);
@@ -161,7 +161,7 @@ pub fn selected_runtime_bundles() -> Result<RuntimeBundles, String> {
     let cwd = std::env::current_dir()
         .map_err(|error| format!("cannot resolve plugin configuration directory: {error}"))?;
     Ok(select_runtime_bundles_at(
-        &std::env::var("DECEPTICON_PLUGINS").unwrap_or_default(),
+        &std::env::var("TECTON_PLUGINS").unwrap_or_default(),
         &cwd,
     ))
 }
@@ -233,7 +233,7 @@ mod tests {
         let checkout = tempfile::tempdir().expect("checkout");
         std::fs::write(
             checkout.path().join("pyproject.toml"),
-            "[tool.decepticon.plugins]\nenabled = ['plugins']\n",
+            "[tool.tecton.plugins]\nenabled = ['plugins']\n",
         )
         .expect("project config");
         assert_eq!(
@@ -244,7 +244,7 @@ mod tests {
             }
         );
         std::fs::write(
-            checkout.path().join(".decepticon.toml"),
+            checkout.path().join(".tecton.toml"),
             "[plugins]\nenabled = ['standard']\n",
         )
         .expect("checkout config");
@@ -259,7 +259,7 @@ mod tests {
                 plugins: true,
             }
         );
-        std::fs::write(checkout.path().join(".decepticon.toml"), "invalid = [\n")
+        std::fs::write(checkout.path().join(".tecton.toml"), "invalid = [\n")
             .expect("invalid checkout config");
         assert_eq!(
             select_runtime_bundles_at("", checkout.path()),
@@ -274,11 +274,11 @@ mod tests {
     fn graph_manifests_match_the_builtin_roster() {
         let roster = crate::roles::builtin_roster();
         let mut standard: Vec<_> =
-            crate::roles::for_parent(&roster.specs, "decepticon", &["standard"])
+            crate::roles::for_parent(&roster.specs, "tecton", &["standard"])
                 .into_iter()
                 .map(|spec| spec.name.as_str())
                 .collect();
-        standard.extend(["decepticon", "soundwave", "autohunt"]);
+        standard.extend(["tecton", "soundwave", "autohunt"]);
         standard.sort_unstable();
         let mut expected = STANDARD_GRAPH_IDS.to_vec();
         expected.sort_unstable();
@@ -310,7 +310,7 @@ mod tests {
         assert!(plugins.require_admitted_plugins(true).is_ok());
         assert_eq!(
             plugins.require_admitted_plugins(false).unwrap_err(),
-            "plugins bundle requires an admitted OpenShell workspace; set DECEPTICON_OPENSHELL_ENDPOINT"
+            "plugins bundle requires an admitted OpenShell workspace; set TECTON_OPENSHELL_ENDPOINT"
         );
     }
 }

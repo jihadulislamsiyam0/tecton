@@ -9,11 +9,11 @@ from pathlib import Path
 
 FILES = ("docker-compose.yml", "config/litellm.yaml", ".env.example")
 SERVICES = {
-    "litellm": "decepticon-litellm",
-    "sandbox": "decepticon-sandbox",
-    "langgraph": "decepticon-langgraph",
-    "time-window-resumer": "decepticon-langgraph",
-    "skillogy": "decepticon-skillogy",
+    "litellm": "tecton-litellm",
+    "sandbox": "tecton-sandbox",
+    "langgraph": "tecton-langgraph",
+    "time-window-resumer": "tecton-langgraph",
+    "skillogy": "tecton-skillogy",
 }
 
 
@@ -61,7 +61,7 @@ def verify(root, record, rendered, tag, registry):
         image = definition.get("image", "")
         if (
             not definition.get("profiles")
-            and image.startswith(registry + "/decepticon-")
+            and image.startswith(registry + "/tecton-")
             and service not in SERVICES
         ):
             raise ValueError(f"unexpected default project image: {service}")

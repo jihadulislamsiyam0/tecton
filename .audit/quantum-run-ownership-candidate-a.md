@@ -95,7 +95,7 @@ authorization.
 
 ```text
 dqr1_<base32lower(sha256(
-  "decepticon.quantum.run.v1\0" || work_id || "\0" || intent_id || "\0" ||
+  "tecton.quantum.run.v1\0" || work_id || "\0" || intent_id || "\0" ||
   binding_digest || "\0" || runtime_generation || "\0" || qrun_id
 ))>
 ```

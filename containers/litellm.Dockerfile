@@ -35,19 +35,19 @@ RUN set -eu; \
     done; \
     test -n "$prisma_cli" || { echo "No working Prisma CLI and $engine_name for $target_arch" >&2; exit 1; }; \
     source_node_modules="$(dirname "$(dirname "$prisma_cli")")"; \
-    mkdir -p /opt/decepticon-prisma; \
-    mv "$source_node_modules" /opt/decepticon-prisma/node_modules; \
-    python /app/relocate_prisma_client.py "$source_node_modules" /opt/decepticon-prisma/node_modules; \
-    ln -s /opt/decepticon-prisma/node_modules/.bin/prisma /usr/local/bin/decepticon-prisma; \
-    test -x /opt/decepticon-prisma/node_modules/@prisma/engines/"$query_name"; \
-    ln -s /opt/decepticon-prisma/node_modules/@prisma/engines/"$query_name" /usr/local/bin/decepticon-query-engine; \
-    /usr/local/bin/decepticon-prisma --version; \
-    /opt/decepticon-prisma/node_modules/@prisma/engines/"$engine_name" --version; \
-    /usr/local/bin/decepticon-query-engine --version
+    mkdir -p /opt/tecton-prisma; \
+    mv "$source_node_modules" /opt/tecton-prisma/node_modules; \
+    python /app/relocate_prisma_client.py "$source_node_modules" /opt/tecton-prisma/node_modules; \
+    ln -s /opt/tecton-prisma/node_modules/.bin/prisma /usr/local/bin/tecton-prisma; \
+    test -x /opt/tecton-prisma/node_modules/@prisma/engines/"$query_name"; \
+    ln -s /opt/tecton-prisma/node_modules/@prisma/engines/"$query_name" /usr/local/bin/tecton-query-engine; \
+    /usr/local/bin/tecton-prisma --version; \
+    /opt/tecton-prisma/node_modules/@prisma/engines/"$engine_name" --version; \
+    /usr/local/bin/tecton-query-engine --version
 ENV PRISMA_OFFLINE_MODE=true \
-    PRISMA_CLI_PATH=/usr/local/bin/decepticon-prisma \
-    PRISMA_QUERY_ENGINE_BINARY=/usr/local/bin/decepticon-query-engine \
-    HOME=/tmp/decepticon-home
+    PRISMA_CLI_PATH=/usr/local/bin/tecton-prisma \
+    PRISMA_QUERY_ENGINE_BINARY=/usr/local/bin/tecton-query-engine \
+    HOME=/tmp/tecton-home
 
 COPY config/http_client.py /app/http_client.py
 COPY config/oauth_token_store.py /app/oauth_token_store.py

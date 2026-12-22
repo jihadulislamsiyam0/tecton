@@ -6,34 +6,34 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/BitterSecurity/Decepticon/clients/launcher/internal/ui"
+	"github.com/BitterSecurity/Tecton/clients/launcher/internal/ui"
 	"github.com/spf13/cobra"
 )
 
 var version = "dev"
 
 var rootCmd = &cobra.Command{
-	Use:   "decepticon",
+	Use:   "tecton",
 	Args:  cobra.ArbitraryArgs,
-	Short: "Decepticon — Autonomous Hacking Agent for Red Team",
+	Short: "Tecton — Autonomous Hacking Agent for Red Team",
 	Long: ui.RenderBanner() + "\n" + ui.Dim.Render("Autonomous Hacking Agent for Red Team") + `
 
 Start an authorized red-team session:
-  decepticon                        Boot services and open the conversation
+  tecton                        Boot services and open the conversation
                                     (first launch runs the onboard wizard)
-  decepticon --continue             Continue the latest session
-  decepticon --resume               Open the interactive session picker
-  decepticon --resume=<thread-id>   Resume a specific thread
+  tecton --continue             Continue the latest session
+  tecton --resume               Open the interactive session picker
+  tecton --resume=<thread-id>   Resume a specific thread
 
 Manage the stack and installation:
-  decepticon status                 Show running services (--json for scripts)
-  decepticon logs langgraph         Follow the agent service logs
-  decepticon doctor                 Diagnose the installation (--json for CI)
-  decepticon update                 Check for updates and apply them
-  decepticon stop                   Stop all services (a CLI exit keeps them
+  tecton status                 Show running services (--json for scripts)
+  tecton logs langgraph         Follow the agent service logs
+  tecton doctor                 Diagnose the installation (--json for CI)
+  tecton update                 Check for updates and apply them
+  tecton stop                   Stop all services (a CLI exit keeps them
                                     running so the next start is fast)
 
-Run 'decepticon <command> --help' for details on a command.`,
+Run 'tecton <command> --help' for details on a command.`,
 	CompletionOptions: cobra.CompletionOptions{
 		HiddenDefaultCmd: true,
 	},
@@ -70,5 +70,5 @@ func init() {
 	rootCmd.PersistentFlags().Bool("no-alt-screen", false, "Use native terminal scrollback instead of the fullscreen conversation")
 	rootCmd.PersistentFlags().BoolVar(&ui.DisableMouse, "no-mouse", false, "Disable terminal mouse capture")
 	rootCmd.Version = version
-	rootCmd.SetVersionTemplate(fmt.Sprintf("Decepticon %s\n", version))
+	rootCmd.SetVersionTemplate(fmt.Sprintf("Tecton %s\n", version))
 }

@@ -16,7 +16,7 @@ import (
 //
 //   - single-key APIs: key present, non-placeholder, and passing the
 //     same format floor ValidateAPIKeys applies at startup (a key the
-//     launcher would reject at `decepticon start` must not satisfy
+//     launcher would reject at `tecton start` must not satisfy
 //     onboarding either);
 //   - multi-field gateways (Bedrock, Vertex, Azure): every field the
 //     wizard collects, plus the Vertex service-account file on disk;
@@ -34,7 +34,7 @@ import (
 //     to log in later can cancel the wizard (Ctrl+C) — nothing is
 //     written until the gate passes.
 //
-// Method ids match decepticon_core AuthMethod values and the onboard
+// Method ids match tecton_core AuthMethod values and the onboard
 // wizard's method constants. Providers the wizard does not offer
 // (Cerebras, llama.cpp, …) are included so a hand-configured .env
 // using only one of them is recognized instead of being forced
@@ -89,22 +89,22 @@ var oauthProviders = []struct {
 	pathEnv   string // env var overriding the credential file path
 	relPath   string // default credential file, relative to home
 }{
-	{"anthropic_oauth", "DECEPTICON_AUTH_CLAUDE_CODE",
+	{"anthropic_oauth", "TECTON_AUTH_CLAUDE_CODE",
 		[]string{"ANTHROPIC_OAUTH_TOKEN"},
 		"CLAUDE_CODE_CREDENTIALS_PATH", ".claude/.credentials.json"},
-	{"openai_oauth", "DECEPTICON_AUTH_CHATGPT",
+	{"openai_oauth", "TECTON_AUTH_CHATGPT",
 		nil, // Codex has no env-token override; the file is the credential.
 		"CODEX_AUTH_PATH", ".codex/auth.json"},
-	{"google_oauth", "DECEPTICON_AUTH_GEMINI",
+	{"google_oauth", "TECTON_AUTH_GEMINI",
 		[]string{"GEMINI_ACCESS_TOKEN", "GEMINI_SESSION_COOKIES"},
 		"GEMINI_TOKENS_PATH", ".config/gemini/tokens.json"},
-	{"copilot_oauth", "DECEPTICON_AUTH_COPILOT",
+	{"copilot_oauth", "TECTON_AUTH_COPILOT",
 		[]string{"COPILOT_ACCESS_TOKEN", "COPILOT_REFRESH_TOKEN"},
 		"COPILOT_TOKENS_PATH", ".config/copilot/tokens.json"},
-	{"grok_oauth", "DECEPTICON_AUTH_GROK",
+	{"grok_oauth", "TECTON_AUTH_GROK",
 		[]string{"GROK_ACCESS_TOKEN", "GROK_SESSION_TOKEN"},
 		"GROK_TOKENS_PATH", ".config/grok/tokens.json"},
-	{"perplexity_oauth", "DECEPTICON_AUTH_PERPLEXITY",
+	{"perplexity_oauth", "TECTON_AUTH_PERPLEXITY",
 		[]string{"PERPLEXITY_ACCESS_TOKEN", "PERPLEXITY_SESSION_TOKEN"},
 		"PERPLEXITY_TOKENS_PATH", ".config/perplexity/tokens.json"},
 }

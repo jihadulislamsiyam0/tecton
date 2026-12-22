@@ -22,7 +22,7 @@ and creation time. It excludes the Work owner nonce because that value is a
 host-owned resource-ownership secret, not client state.
 
 The Work service owns an optional, already validated `PinnedSandboxImage` in
-its typed configuration. The binary parses `DECEPTICON_OPENSHELL_IMAGE` once at
+its typed configuration. The binary parses `TECTON_OPENSHELL_IMAGE` once at
 startup. A nonempty invalid value fails startup. An absent value leaves intake
 and read-only Work flows available, while execution-intent POST returns the
 stable `503 execution_not_configured` response without mutating WorkStore.
@@ -90,7 +90,7 @@ failed to compile because `ExecutionIntentView` and
 `router_with_execution_image` did not exist. Commit
 `4738977f15f1c59f40a2d4299e210e726e294c3a` added those public interfaces,
 stored `Option<PinnedSandboxImage>` in service state, passed the same option to
-TCP and OS-user local transport, and parsed `DECEPTICON_OPENSHELL_IMAGE` once
+TCP and OS-user local transport, and parsed `TECTON_OPENSHELL_IMAGE` once
 in `work_server`.
 
 Independent review then reproduced two transport-contract defects against the
@@ -112,23 +112,23 @@ is absent.
 
 Measured commands:
 
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_service_local`
+- `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_service_local`
   passed 16 tests after the review correction. This includes
   authentication-before-body, exact unknown-field JSON rejection, exact
   missing-Work JSON rejection, unconfigured no-mutation, replay and conflict,
   expired authorization mapping, side-effect-free recovery GET, invalid binary
   configuration, and the Linux local transport configuration path.
-- `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime --test work_execution_intent`
+- `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime --test work_execution_intent`
   passed 14 tests, including transaction concurrency, replay, v5 migration and
   v6 integrity checks.
-- `bash scripts/dev-rust.sh --focused clippy -p decepticon-quantum-runtime --lib --bins --tests -- -D warnings`
+- `bash scripts/dev-rust.sh --focused clippy -p tecton-quantum-runtime --lib --bins --tests -- -D warnings`
   passed. `cargo fmt` and `git diff --check` also passed.
-- `bash scripts/dev-rust.sh test -p decepticon-quantum-runtime` passed 489
+- `bash scripts/dev-rust.sh test -p tecton-quantum-runtime` passed 489
   library tests with 16 declared environment-dependent ignores. Every binary,
   integration, and documentation test passed.
 - Native Windows Rust 1.100.1 passed `work_service_local` 12/12. The run loaded
   Visual Studio 2022 Build Tools, reused
-  `C:\Users\catow\AppData\Local\decepticon-quantum-target`, used one job,
+  `C:\Users\catow\AppData\Local\tecton-quantum-target`, used one job,
   disabled incremental compilation and test debug information, and used
   offline dependencies. C: had 5,760,167,936 bytes free after the run.
 

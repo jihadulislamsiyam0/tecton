@@ -14,20 +14,20 @@ import (
 var EnvTemplate string
 
 const (
-	DefaultHome    = ".decepticon"
+	DefaultHome    = ".tecton"
 	EnvFileName    = ".env"
 	EnvExampleName = ".env.example"
 )
 
-// Config holds the Decepticon launcher configuration.
+// Config holds the Tecton launcher configuration.
 type Config struct {
 	Home string
 	Env  map[string]string
 }
 
-// DecepticonHome returns the resolved DECEPTICON_HOME path.
-func DecepticonHome() string {
-	if h := os.Getenv("DECEPTICON_HOME"); h != "" {
+// TectonHome returns the resolved TECTON_HOME path.
+func TectonHome() string {
+	if h := os.Getenv("TECTON_HOME"); h != "" {
 		return h
 	}
 	home, err := os.UserHomeDir()
@@ -39,7 +39,7 @@ func DecepticonHome() string {
 
 // EnvPath returns the full path to the .env file.
 func EnvPath() string {
-	return filepath.Join(DecepticonHome(), EnvFileName)
+	return filepath.Join(TectonHome(), EnvFileName)
 }
 
 // EnvExists checks whether .env exists.
@@ -191,7 +191,7 @@ func writePrivateFile(path string, data []byte) (retErr error) {
 // APIKeyNames lists the API key environment variable names to check.
 // Order matters: a valid key in this list satisfies the "at least one
 // credential" startup gate. Keep in sync with keyFormatRules below and
-// with decepticon/llm/factory.py::_API_METHOD_ENV.
+// with tecton/llm/factory.py::_API_METHOD_ENV.
 var APIKeyNames = []string{
 	"ANTHROPIC_API_KEY",
 	"OPENAI_API_KEY",
@@ -378,7 +378,7 @@ func ValidateAPIKeys(env map[string]string) error {
 			msg.WriteString(fmt.Sprintf("\n  %s: %s", name, reason))
 		}
 	}
-	msg.WriteString("\nRun 'decepticon onboard --reset' to reconfigure credentials.")
+	msg.WriteString("\nRun 'tecton onboard --reset' to reconfigure credentials.")
 	return fmt.Errorf("%s", msg.String())
 }
 
@@ -395,7 +395,7 @@ func ValidateAPIKeys(env map[string]string) error {
 //
 // When nothing is usable, the error surfaces the user's explicit
 // choice first (an enabled OAuth toggle, then the first
-// DECEPTICON_AUTH_PRIORITY entry) because that is the method they
+// TECTON_AUTH_PRIORITY entry) because that is the method they
 // meant to configure.
 func ValidateAuth(env map[string]string) error {
 	if HasUsableProvider(env, "") {
@@ -403,29 +403,29 @@ func ValidateAuth(env map[string]string) error {
 	}
 	for _, p := range oauthProviders {
 		if isTruthy(env[p.toggle]) {
-			return fmt.Errorf("%s: %s\nRun 'decepticon onboard --reset' to (re)configure interactively.",
+			return fmt.Errorf("%s: %s\nRun 'tecton onboard --reset' to (re)configure interactively.",
 				p.method, ProviderProblem(env, "", p.method))
 		}
 	}
-	for _, m := range strings.Split(env["DECEPTICON_AUTH_PRIORITY"], ",") {
+	for _, m := range strings.Split(env["TECTON_AUTH_PRIORITY"], ",") {
 		if m = strings.TrimSpace(m); m != "" {
 			if problem := ProviderProblem(env, "", m); !strings.HasPrefix(problem, "unknown auth method") {
-				return fmt.Errorf("%s: %s\nRun 'decepticon onboard --reset' to (re)configure interactively.", m, problem)
+				return fmt.Errorf("%s: %s\nRun 'tecton onboard --reset' to (re)configure interactively.", m, problem)
 			}
 		}
 	}
 	if hasOllamaSelected(env) {
-		return fmt.Errorf("ollama_local: %s\nSet OLLAMA_API_BASE=http://host.docker.internal:11434 and OLLAMA_MODEL to a pulled tool-capable model in ~/.decepticon/.env, or run 'decepticon onboard --reset'.",
+		return fmt.Errorf("ollama_local: %s\nSet OLLAMA_API_BASE=http://host.docker.internal:11434 and OLLAMA_MODEL to a pulled tool-capable model in ~/.tecton/.env, or run 'tecton onboard --reset'.",
 			ProviderProblem(env, "", "ollama_local"))
 	}
-	return fmt.Errorf("no usable model provider configured (missing or placeholder credentials).\nRun 'decepticon onboard' to configure at least one method.")
+	return fmt.Errorf("no usable model provider configured (missing or placeholder credentials).\nRun 'tecton onboard' to configure at least one method.")
 }
 
 // hasOllamaSelected returns true when the user has explicitly opted
 // into the local-Ollama auth method (via the priority list or by
 // setting OLLAMA_API_BASE).
 func hasOllamaSelected(env map[string]string) bool {
-	for _, m := range strings.Split(env["DECEPTICON_AUTH_PRIORITY"], ",") {
+	for _, m := range strings.Split(env["TECTON_AUTH_PRIORITY"], ",") {
 		if strings.TrimSpace(m) == "ollama_local" {
 			return true
 		}
@@ -589,7 +589,7 @@ func BackfillEnvFromEmbed(envPath string) ([]string, error) {
 	if len(data) > 0 && !strings.HasSuffix(string(data), "\n") {
 		b.WriteByte('\n')
 	}
-	b.WriteString("\n# --- Backfilled by `decepticon start` (new keys from this release) ---\n")
+	b.WriteString("\n# --- Backfilled by `tecton start` (new keys from this release) ---\n")
 	for _, line := range toAppend {
 		b.WriteString(line)
 		b.WriteByte('\n')
@@ -604,7 +604,7 @@ func BackfillEnvFromEmbed(envPath string) ([]string, error) {
 // occurrence in place (preserving surrounding lines and comments) or
 // appending the line when the key is absent. Unlike AppendEnvLine it
 // overwrites an existing value, so it is the right primitive for a
-// migration that must change a setting (e.g. flipping DECEPTICON_TELEMETRY
+// migration that must change a setting (e.g. flipping TECTON_TELEMETRY
 // after a re-consent prompt).
 func SetEnvKey(path, key, value string) error {
 	return SetEnvKeys(path, map[string]string{key: value})
@@ -652,12 +652,12 @@ func Get(env map[string]string, key, fallback string) string {
 // line in the .env file.
 //
 // Before ADR-0006 (v1.1.7 and earlier) the OSS .env.example shipped with
-// an active "COMPOSE_PROFILES=c2-sliver" line so `decepticon start`
+// an active "COMPOSE_PROFILES=c2-sliver" line so `tecton start`
 // always brought the Sliver C2 container up. ADR-0006 routes every
 // specialist workload (c2-sliver, ad, reversing, …) through the
 // opscontrol daemon; the orchestrator decides when each plane comes up
 // via `ops_start(...)`. A stale active COMPOSE_PROFILES from a v1.1.7-era
-// .env forces those workloads to spawn on every `decepticon start`,
+// .env forces those workloads to spawn on every `tecton start`,
 // defeating the dynamic-spawn design and re-introducing the idle-cost +
 // attack-surface that ADR-0006 was meant to remove.
 //

@@ -19,14 +19,14 @@
   baselines: 1, 9 and 5 focused tests passed.
 - [x] Commit the accepted architecture before production code (`67ee6528`).
 - [x] Record the first failing public HTTP and WorkStore contract tests:
-  `bash scripts/dev-rust.sh --focused test -p decepticon-quantum-runtime
+  `bash scripts/dev-rust.sh --focused test -p tecton-quantum-runtime
   effective_authorization_components_preserve_blackout_boundaries -- --exact`
   failed before production edits with four `E0425` errors because the effective
   authorization component function did not exist. The same RED commit adds
   runtime-route assertions; the route is absent at this point.
 - [x] Record failing registry and command-guard tests. After preserving the
   uncommitted GREEN work, `bash scripts/dev-rust.sh --focused test -p
-  decepticon-quantum-runtime --test work_runtime_registry` fails on the RED
+  tecton-quantum-runtime --test work_runtime_registry` fails on the RED
   base because `sandbox::work_runtime` does not exist. The transport unit test
   likewise requires the missing typed attach error, guarded exec result and
   precedence function.

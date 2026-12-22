@@ -38,7 +38,7 @@ must pass the same gates; a preview is not permission to skip verification.
 Source version fields in workspace `pyproject.toml` files and the CLI
 `package.json` file remain the `0.0.0` sentinel. The git tag supplies build-time
 versions; do not make unrelated version-bump commits. The three PyPI packages
-(`decepticon-core`, `decepticon`, `decepticon-sdk`) ship in lockstep with the OSS
+(`tecton-core`, `tecton`, `tecton-sdk`) ship in lockstep with the OSS
 launcher and versioned images; sibling dependency pins are stamped by CI.
 
 From 2.3.0 on, publication also requires the keyless Sigstore bundles
@@ -88,7 +88,7 @@ authorization to publish; follow the user's or maintainer's actual release scope
    disabled rule. Do not waive a failing required check to publish.
 3. **Actual local product.** Test launcher → engagement → service startup →
    interactive CLI on a separate installation. When releasing from WSL, run it
-   directly in WSL. Use separate `DECEPTICON_HOME`, Compose project/stack names,
+   directly in WSL. Use separate `TECTON_HOME`, Compose project/stack names,
    ports and synthetic database credentials. Never delete/reset a user's volumes
    or modify their installation to obtain a passing result. Use `make quality`
    and `make smoke`/`make dogfood` only against disposable resources.
@@ -122,7 +122,7 @@ authorization to publish; follow the user's or maintainer's actual release scope
 ## 4. Publication and change history
 
 1. Do not hand-edit [CHAGELOG.md](CHAGELOG.md) in feature PRs. Review the
-   [daily batch](https://github.com/BitterSecurity/Decepticon/actions/workflows/changelog-append.yml).
+   [daily batch](https://github.com/BitterSecurity/Tecton/actions/workflows/changelog-append.yml).
    When no sync PR is open it generates a review patch for pending changes
    without repository write access. Use one dedicated `docs(changelog): sync`
    PR against `main`, updating that PR rather than opening another. Regenerate
@@ -192,7 +192,7 @@ See [update-channels.md](docs/update-channels.md) for implemented behavior:
 - Pre-releases are explicitly installed and advance neither final channel.
 - Update checks offer **Update now / Skip**, with Skip selected. Non-interactive
   startup does not install automatically. Users can explicitly run
-  `decepticon update --channel latest`. Switching channels does not downgrade.
+  `tecton update --channel latest`. Switching channels does not downgrade.
 - Install matching launcher, images and configuration. Document migrations,
   backup/rollback compatibility and supported prior versions when applicable;
   ordinary compatible updates must not require deleting credentials or volumes.
@@ -253,7 +253,7 @@ warning fallback. `image-digests.txt` records manifest digests for immutable ima
 pins, covering the published platforms:
 
 ```yaml
-image: ghcr.io/bittersecurity/decepticon-litellm@sha256:<digest>
+image: ghcr.io/bittersecurity/tecton-litellm@sha256:<digest>
 ```
 
 ## Submodules

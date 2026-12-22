@@ -1,6 +1,6 @@
 # Getting Started
 
-The installer selects a [published OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest),
+The installer selects a [published OSS release](https://github.com/BitterSecurity/Tecton/releases/latest),
 not the source on `main`. Use the guide at your installed version's tag for the
 matching commands. See [version history](../CHAGELOG.md) for unreleased changes.
 
@@ -11,7 +11,7 @@ matching commands. See [version history](../CHAGELOG.md) for unreleased changes.
   - **Tier-mapped API keys** (works out of the box): Anthropic, OpenAI, Google Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM
   - **Local LLM**: Ollama (`OLLAMA_API_BASE` + `OLLAMA_MODEL`)
   - **Subscription OAuth** (no per-token billing): Claude Max/Pro/Team, ChatGPT Pro/Plus/Team, Gemini Advanced, Microsoft Copilot Pro, xAI SuperGrok, Perplexity Pro
-  - **Other providers** (Groq, Cohere, Together, Fireworks, Perplexity API, Azure, AWS Bedrock, Replicate, custom OpenAI-compatible gateway): supported via `DECEPTICON_MODEL` / `DECEPTICON_LITELLM_MODELS` ad-hoc registration
+  - **Other providers** (Groq, Cohere, Together, Fireworks, Perplexity API, Azure, AWS Bedrock, Replicate, custom OpenAI-compatible gateway): supported via `TECTON_MODEL` / `TECTON_LITELLM_MODELS` ad-hoc registration
 
 That's it. Everything else runs inside containers.
 
@@ -22,20 +22,20 @@ That's it. Everything else runs inside containers.
 Download and read the installer, then run the reviewed file:
 
 ```bash
-curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
-less /tmp/decepticon-install.sh
-bash /tmp/decepticon-install.sh
+curl -fsSL https://tecton.red/install -o /tmp/tecton-install.sh
+less /tmp/tecton-install.sh
+bash /tmp/tecton-install.sh
 ```
 
-This installs the `decepticon` CLI to your system. The shortcut
-`curl -fsSL https://decepticon.red/install | bash` skips that review.
+This installs the `tecton` CLI to your system. The shortcut
+`curl -fsSL https://tecton.red/install | bash` skips that review.
 
 ---
 
 ## Configure
 
 ```bash
-decepticon onboard
+tecton onboard
 ```
 
 The interactive setup wizard guides you through:
@@ -48,7 +48,7 @@ The interactive setup wizard guides you through:
 
 For detailed provider setup including OAuth configuration, see [Setup Guide](setup-guide.md).
 
-Configuration is saved to `~/.decepticon/.env`. Run `decepticon onboard --reset` to reconfigure.
+Configuration is saved to `~/.tecton/.env`. Run `tecton onboard --reset` to reconfigure.
 
 ---
 
@@ -56,7 +56,7 @@ Configuration is saved to `~/.decepticon/.env`. Run `decepticon onboard --reset`
 
 **Terminal CLI** (default):
 ```bash
-decepticon
+tecton
 ```
 
 Starts the core management and sandbox services, then opens the interactive terminal UI. Specialist services such as the C2 server start on demand.
@@ -65,7 +65,7 @@ Starts the core management and sandbox services, then opens the interactive term
 
 ## First Real Engagement
 
-1. Launch Decepticon (`decepticon`).
+1. Launch Tecton (`tecton`).
 2. In the CLI, choose **New engagement**, enter its name, in-scope targets and exclusions, then review the normalized scope. Optional discovery suggestions are included only when selected. The launcher writes the machine RoE and opens Red. No prewritten scope file or Plan session is required for this path. For an existing engagement with missing scope, import a reviewed RoE with `/scope import <file> --confirm`. There is no separate `/mode red approve` command.
 3. Direct approved Red does not require planning documents. Use `/plan` (or `/mode plan`) explicitly for optional Soundwave discussion and planning, then send your planning message; publication leaves you in Plan. See [engagement workflow](engagement-workflow.md) and [RoE provisioning](roe-provisioning.md).
 4. Use `/mode plan`, `/mode red`, or `/mode blue` within the CLI session, or the web live-view selector. Red runs specialist operations under the approved RoE; Blue investigation needs a connected local sensor.
@@ -76,7 +76,7 @@ entries. The web form has a separate stricter root-URL/IP-range validator;
 its constraints are not the CLI's target contract. See
 [engagement workflow](engagement-workflow.md) and [RoE provisioning](roe-provisioning.md).
 
-> **Important**: Only run Decepticon against systems you own or have explicit written authorization to test. See the disclaimer in the main README.
+> **Important**: Only run Tecton against systems you own or have explicit written authorization to test. See the disclaimer in the main README.
 
 ### Find your way around the chat
 
@@ -108,7 +108,7 @@ for aliases and Blue sensor commands.
 ## Stopping Services
 
 ```bash
-decepticon stop     # Stop all services, keep data
+tecton stop     # Stop all services, keep data
 make clean          # Stop + remove all volumes (resets everything)
 ```
 
@@ -117,10 +117,10 @@ make clean          # Stop + remove all volumes (resets everything)
 ## Check Service Status
 
 ```bash
-decepticon status        # Show running services
-decepticon logs          # Follow LangGraph logs (default)
-decepticon logs litellm  # Follow a specific service's logs
-decepticon kg-health     # Diagnose the Neo4j knowledge graph
+tecton status        # Show running services
+tecton logs          # Follow LangGraph logs (default)
+tecton logs litellm  # Follow a specific service's logs
+tecton kg-health     # Diagnose the Neo4j knowledge graph
 ```
 
 ---
@@ -134,4 +134,4 @@ decepticon kg-health     # Diagnose the Neo4j knowledge graph
 | Agent roles and middleware | [Agents](agents.md) |
 | Model profiles and fallback chain | [Models](models.md) |
 | Engagement workflow (RoE → Execution) | [Engagement Workflow](engagement-workflow.md) |
-| Contributing to Decepticon | [Contributing](contributing.md) |
+| Contributing to Tecton | [Contributing](contributing.md) |

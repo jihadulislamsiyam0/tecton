@@ -22,8 +22,8 @@ def render_config(base: Path, output: Path, graphs_json: str, required: str) -> 
             raise ValueError("graph names and specifications must be nonempty strings")
         if name == "autobot" and spec == "autobot.agent.autobot:graph":
             spec = "./scripts/blue_autobot_graph.py:graph"
-        if spec.startswith("./decepticon/"):
-            spec = f"./packages/decepticon/{spec.removeprefix('./')}"
+        if spec.startswith("./tecton/"):
+            spec = f"./packages/tecton/{spec.removeprefix('./')}"
         normalized[name] = spec
     config["graphs"] = normalized
     output.write_text(json.dumps(config, separators=(",", ":")), encoding="utf-8")

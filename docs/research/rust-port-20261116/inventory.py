@@ -19,10 +19,10 @@ with tarfile.open(fileobj=io.BytesIO(archive)) as tree:
     }
 
 groups = {
-    "core": "packages/decepticon-core/decepticon_core/",
-    "framework": "packages/decepticon/decepticon/",
-    "sandbox": "packages/decepticon/decepticon_sandbox/",
-    "sdk": "packages/decepticon-sdk/decepticon_sdk/",
+    "core": "packages/tecton-core/tecton_core/",
+    "framework": "packages/tecton/tecton/",
+    "sandbox": "packages/tecton/tecton_sandbox/",
+    "sdk": "packages/tecton-sdk/tecton_sdk/",
     "launcher": "clients/launcher/",
     "cli": "clients/cli/src/",
     "streaming": "clients/shared/streaming/src/",

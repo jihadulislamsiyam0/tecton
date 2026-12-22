@@ -12,12 +12,12 @@
 </a>
 
 <div align="center">
-  <img src="assets/logo_banner.png" alt="Decepticon Logo">
+  <img src="assets/logo_banner.png" alt="Tecton Logo">
 </div>
 
-<h1 align="center">Decepticon — Autonomous Red Team Agent</h1>
+<h1 align="center">Tecton — Autonomous Red Team Agent</h1>
 
-> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Decepticon/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.
+> **What you can install:** The [latest final OSS release](https://github.com/BitterSecurity/Tecton/releases/latest) provides the terminal CLI and its Docker Compose stack. The Rust runtime is an opt-in source preview. The desktop app is not released, and there is no mobile app. Neither is part of the current OSS installer.
 
 <p align="center"><i>"Another AI hacker? Let us guess — it runs nmap and writes a report."</i></p>
 
@@ -26,40 +26,40 @@
 <a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/15987?theme=dark"/>
-    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Decepticon | Trendshift repository" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Tecton | Trendshift repository" width="250" height="55"/>
   </picture>
 </a>
 <a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity/Decepticon | Trendshift daily" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity/Tecton | Trendshift daily" width="250" height="55"/>
   </picture>
 </a>
 <a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FDecepticon | Trendshift" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FTecton | Trendshift" width="250" height="55"/>
   </picture>
 </a>
 
 <br/>
 
-<a href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">
+<a href="https://github.com/BitterSecurity/Tecton/blob/main/LICENSE">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue" alt="License: Apache 2.0"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/BitterSecurity/Tecton?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/license/BitterSecurity/Tecton?style=for-the-badge&amp;color=blue" alt="License: Apache 2.0"/>
   </picture>
 </a>
-<a href="https://github.com/BitterSecurity/Decepticon/stargazers">
+<a href="https://github.com/BitterSecurity/Tecton/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow" alt="Stargazers"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/BitterSecurity/Tecton?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/stars/BitterSecurity/Tecton?style=for-the-badge&amp;color=yellow" alt="Stargazers"/>
   </picture>
 </a>
-<a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors">
+<a href="https://github.com/BitterSecurity/Tecton/graphs/contributors">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange" alt="Contributors"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/BitterSecurity/Tecton?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/contributors/BitterSecurity/Tecton?style=for-the-badge&amp;color=orange" alt="Contributors"/>
   </picture>
 </a>
 
@@ -71,16 +71,16 @@
     <img src="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="Join us on Discord"/>
   </picture>
 </a>
-<a href="https://decepticon.red">
+<a href="https://tecton.red">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="Website"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-tecton.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Website-tecton.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="Website"/>
   </picture>
 </a>
-<a href="https://docs.decepticon.red">
+<a href="https://docs.tecton.red">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="Documentation"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.tecton.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Docs-docs.tecton.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="Documentation"/>
   </picture>
 </a>
 </div>
@@ -98,15 +98,15 @@
 
 Product priority, in order. A later item does not ship ahead of an earlier one. Status is the public source state, not a release date.
 
-1. **Port Decepticon to Rust.** In progress. The installable release is still the Python CLI and Compose stack. The Rust runtime is an opt-in source preview.
-2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Default Compose still uses Python LangGraph. The [public scoreboard](docs/v3-parity.md) stays open until every gate is met.
+1. **Port Tecton to Rust.** In progress. The installable release is still the Python CLI and Compose stack. The Rust runtime is an opt-in source preview.
+2. **Migrate the agent runtime to Quantum Agent.** The same cutover as the Rust port, not a second rewrite. Tracked as the [v3.0.0 parity gate](https://github.com/BitterSecurity/Tecton/issues/1254). Default Compose still uses Python LangGraph. The [public scoreboard](docs/v3-parity.md) stays open until every gate is met.
 3. **Release the desktop app.** The Tauri work shell in `clients/desktop` attaches to the Rust `work_server`. It is not in the installer. The current OSS runtime does not yet answer intake turns or authorize a run from that shell.
 4. **Release the mobile app.** Not started in the public tree. There is no `clients/mobile` directory and no mobile repository.
-5. **Integrate Decepticon and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Rust Quantum server does not yet register `autobot` ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
+5. **Integrate Tecton and AutoBot.** A non-human, AI-native security system. The mechanism is continuous offensive and defensive interaction, not a one-shot report. [AutoBot](https://github.com/BitterSecurity/AutoBot) is a separate pre-release project. The Rust Quantum server does not yet register `autobot` ([#1301](https://github.com/BitterSecurity/Tecton/issues/1301)).
 
 The interactive preview below is a site preview. It is not the OSS installer, and it is not a release ahead of the desktop app.
 
-**[Open the site preview](https://decepticon.red/#workspace-preview)**
+**[Open the site preview](https://tecton.red/#workspace-preview)**
 
 ### Site preview
 
@@ -114,7 +114,7 @@ The interactive preview below is a site preview. It is not the OSS installer, an
   <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
 </div>
 
-![Decepticon workspace replay](assets/web-preview/01-workspace.png)
+![Tecton workspace replay](assets/web-preview/01-workspace.png)
 
 ![Operation plan in the sample workspace](assets/web-preview/02-operation-plan.png)
 
@@ -135,14 +135,14 @@ Supported on macOS (Apple Silicon + Intel), Linux (amd64 + arm64), and Windows (
 Download and read the installer, then run the reviewed file:
 
 ```bash
-curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
-less /tmp/decepticon-install.sh
-bash /tmp/decepticon-install.sh
-decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
-decepticon           # Start the core stack and drop into the terminal CLI
+curl -fsSL https://tecton.red/install -o /tmp/tecton-install.sh
+less /tmp/tecton-install.sh
+bash /tmp/tecton-install.sh
+tecton onboard   # Interactive setup wizard (provider, API key, model profile)
+tecton           # Start the core stack and drop into the terminal CLI
 ```
 
-The shortcut `curl -fsSL https://decepticon.red/install | bash` runs the remote script without a review step. Use it only after you trust that endpoint.
+The shortcut `curl -fsSL https://tecton.red/install | bash` runs the remote script without a review step. Use it only after you trust that endpoint.
 
 The default start brings up the local core services (LiteLLM, PostgreSQL,
 Neo4j, Skillogy, LangGraph, and sandbox) and launches the terminal CLI.
@@ -153,19 +153,19 @@ Specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra) start on demand.
 Download and inspect the installer before running it:
 
 ```powershell
-$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
-Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
+$installer = Join-Path $env:TEMP 'tecton-install.ps1'
+Invoke-WebRequest https://tecton.red/install.ps1 -OutFile $installer
 $installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
 $installerSource
 ```
 
 After reviewing the displayed script, keep the same PowerShell session open and
-run that same reviewed script text, then start Decepticon:
+run that same reviewed script text, then start Tecton:
 
 ```powershell
 & ([scriptblock]::Create($installerSource))
-decepticon onboard
-decepticon
+tecton onboard
+tecton
 ```
 
 → **[Quick start](docs/getting-started.md)** · **[Full setup walkthrough](docs/setup-guide.md)**
@@ -202,15 +202,15 @@ and [upgrade behavior](docs/cli-experience.md#upgrade-behavior).
 
 ### Use from Claude Code or Codex
 
-After starting Decepticon, register its MCP server in your coding agent:
+After starting Tecton, register its MCP server in your coding agent:
 
 ```bash
-claude mcp add --scope user decepticon -- decepticon mcp serve
-codex mcp add decepticon -- decepticon mcp serve
+claude mcp add --scope user tecton -- tecton mcp serve
+codex mcp add tecton -- tecton mcp serve
 ```
 
 Use the command for the coding agent you have installed, then run
-`decepticon skill install` to add the operator guide to both agents. See the
+`tecton skill install` to add the operator guide to both agents. See the
 [external agent guide](docs/integrations/external-agents.md) for the Agent Skill,
 tool workflow, and source installation path.
 
@@ -219,11 +219,11 @@ tool workflow, and source installation path.
 Building on top of the agents — a product, a research integration, or a custom orchestrator? Install the SDK from PyPI:
 
 ```bash
-pip install decepticon              # core SDK
-pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
+pip install tecton              # core SDK
+pip install "tecton[neo4j]"     # + the knowledge-graph attack-chain tools
 ```
 
-`decepticon` is a **client SDK**: it ships the agent factories, middleware, tools, and skills, and routes LLM calls and sandbox execution to runtime services over HTTP (`DECEPTICON_LLM__PROXY_URL`, `SANDBOX_URL`). Running agents still needs those services — use the Docker stack above, or point the URLs at your own equivalents. See **[Decepticon as a library](docs/library-usage.md)** for the factory override surface, declarative `PluginBundle` plugins, and the safety gate.
+`tecton` is a **client SDK**: it ships the agent factories, middleware, tools, and skills, and routes LLM calls and sandbox execution to runtime services over HTTP (`TECTON_LLM__PROXY_URL`, `SANDBOX_URL`). Running agents still needs those services — use the Docker stack above, or point the URLs at your own equivalents. See **[Tecton as a library](docs/library-usage.md)** for the factory override surface, declarative `PluginBundle` plugins, and the safety gate.
 
 ---
 
@@ -248,11 +248,11 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 
 ---
 
-## What is Decepticon?
+## What is Tecton?
 
 The "AI + hacking" space is full of demos that run nmap and print a report. That's not what this is.
 
-**Decepticon is a professional autonomous Red Team agent.** It executes realistic attack chains — reconnaissance, exploitation, privilege escalation, lateral movement, C2 — the way a real adversary would, not the way a scanner does.
+**Tecton is a professional autonomous Red Team agent.** It executes realistic attack chains — reconnaissance, exploitation, privilege escalation, lateral movement, C2 — the way a real adversary would, not the way a scanner does.
 
 Every Red engagement starts with an operator-approved target and RoE. Optional Plan mode adds Soundwave's discussion and seven planning documents alongside the read-only RoE. The execution orchestrator owns OPPLAN; Plan is not required for Red.
 
@@ -260,25 +260,25 @@ Every Red engagement starts with an operator-approved target and RoE. Optional P
 
 ---
 
-## Why Decepticon?
+## Why Tecton?
 
-**Real kill chains, not checkbox scans.** Decepticon reads an OPPLAN and pursues objectives through whatever path opens up — pivoting, adapting, chaining techniques.
+**Real kill chains, not checkbox scans.** Tecton reads an OPPLAN and pursues objectives through whatever path opens up — pivoting, adapting, chaining techniques.
 
-**Interactive shells, actually.** Real offensive tools are interactive (`msfconsole`, `sliver-client`, `evil-winrm`). Decepticon runs every command inside persistent tmux sessions with automatic prompt detection — so when a tool drops into an interactive prompt, the agent sends follow-up commands without workarounds.
+**Interactive shells, actually.** Real offensive tools are interactive (`msfconsole`, `sliver-client`, `evil-winrm`). Tecton runs every command inside persistent tmux sessions with automatic prompt detection — so when a tool drops into an interactive prompt, the agent sends follow-up commands without workarounds.
 
-**Hardened sandbox isolation.** All commands run inside a Kali Linux sandbox on a dedicated operational network (`sandbox-net`), separate from the management plane (`decepticon-net`). LangGraph drives the sandbox via the Docker socket. → **[Architecture](docs/architecture.md)**
+**Hardened sandbox isolation.** All commands run inside a Kali Linux sandbox on a dedicated operational network (`sandbox-net`), separate from the management plane (`tecton-net`). LangGraph drives the sandbox via the Docker socket. → **[Architecture](docs/architecture.md)**
 
-**Offense serves defense.** The planned [Offensive Vaccine](docs/offensive-vaccine.md) loop turns findings into defense improvements through an attack → defend → verify cycle. The Decepticon and AutoBot system that closes that loop is priority 5, after the Rust port, the Quantum Agent runtime, the desktop app, and the mobile app.
+**Offense serves defense.** The planned [Offensive Vaccine](docs/offensive-vaccine.md) loop turns findings into defense improvements through an attack → defend → verify cycle. The Tecton and AutoBot system that closes that loop is priority 5, after the Rust port, the Quantum Agent runtime, the desktop app, and the mobile app.
 
 ---
 
 ## Architecture
 
 <div align="center">
-  <img src="assets/decepticon_infra.svg" alt="Decepticon Infrastructure" width="680">
+  <img src="assets/tecton_infra.svg" alt="Tecton Infrastructure" width="680">
 </div>
 
-Two-network design. The **always-on** management plane (LiteLLM, PostgreSQL, Skillogy, LangGraph) and the always-on sandbox plane stay up across the whole engagement; everything else is **dynamic-spawn** — specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) come up only when the orchestrator calls `ops_start(...)` (see [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Networks: management on `decepticon-net`; sandbox + C2 server + targets on `sandbox-net`. Neo4j is dual-homed so the agent (on management) can persist findings written from inside the sandbox.
+Two-network design. The **always-on** management plane (LiteLLM, PostgreSQL, Skillogy, LangGraph) and the always-on sandbox plane stay up across the whole engagement; everything else is **dynamic-spawn** — specialist workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) come up only when the orchestrator calls `ops_start(...)` (see [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Networks: management on `tecton-net`; sandbox + C2 server + targets on `sandbox-net`. Neo4j is dual-homed so the agent (on management) can persist findings written from inside the sandbox.
 
 → **[Architecture deep dive](docs/architecture.md)** · **[Knowledge graph](docs/knowledge-graph.md)**
 
@@ -296,7 +296,7 @@ Orchestration · Reconnaissance · Exploitation · Post-Exploitation · Vulnerab
 
 ## Models & Providers
 
-Tier-based, credentials-aware fallback chain. You declare which credentials you have in priority order; Decepticon builds the primary→fallback chain at every tier from there.
+Tier-based, credentials-aware fallback chain. You declare which credentials you have in priority order; Tecton builds the primary→fallback chain at every tier from there.
 
 | Profile | Tier per agent | Use case |
 |---------|----------------|----------|
@@ -307,7 +307,7 @@ Tier-based, credentials-aware fallback chain. You declare which credentials you 
 **Tier-mapped providers**: Anthropic, OpenAI, Google Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, Ollama (local).
 **Subscription OAuth**: Claude Max/Pro/Team, ChatGPT Pro/Plus/Team, Gemini Advanced, Copilot Pro, SuperGrok, Perplexity Pro.
 
-Configure via `decepticon onboard`. → **[Full model reference & fallback examples](docs/models.md)**
+Configure via `tecton onboard`. → **[Full model reference & fallback examples](docs/models.md)**
 
 ---
 
@@ -317,7 +317,7 @@ Configure via `decepticon onboard`. → **[Full model reference & fallback examp
 |-------|-----|
 | Installation and first engagement | [Getting Started](docs/getting-started.md) |
 | Complete setup, OAuth and providers | [Setup Guide](docs/setup-guide.md) |
-| Coding-agent CLI wrapper | [Decepticon skill](skills/decepticon/SKILL.md) |
+| Coding-agent CLI wrapper | [Tecton skill](skills/tecton/SKILL.md) |
 | Documentation and repository map | [Documentation index](docs/README.md) |
 | All CLI commands and keyboard shortcuts | [CLI Reference](docs/cli-reference.md) |
 | All `make` targets | [Makefile Reference](docs/makefile-reference.md) |
@@ -332,19 +332,19 @@ Configure via `decepticon onboard`. → **[Full model reference & fallback examp
 | End-to-end engagement workflow | [Engagement Workflow](docs/engagement-workflow.md) |
 | Offensive Vaccine loop | [Offensive Vaccine](docs/offensive-vaccine.md) |
 | Release history | [Changelog](CHAGELOG.md) |
-| Contributing to Decepticon | [Contributing](docs/contributing.md) |
+| Contributing to Tecton | [Contributing](docs/contributing.md) |
 
 ---
 
 ## Contributing
 
-First PR? [Request a vouch](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request)
+First PR? [Request a vouch](https://github.com/BitterSecurity/Tecton/discussions/new?category=vouch-request)
 in your own words before investing time. [Wait for approval](CONTRIBUTING.md#first-time-contributors)
 before opening a PR, including a draft.
 
 ```bash
-git clone https://github.com/BitterSecurity/Decepticon.git
-cd Decepticon
+git clone https://github.com/BitterSecurity/Tecton.git
+cd Tecton
 make dogfood  # Full OSS UX (launcher → onboard → CLI) on local code
 make dev      # Backend hot-reload (compose watch) — daily dev loop
 ```
@@ -373,15 +373,15 @@ Do not use this project on any system or network without explicit written author
 
 ## Acknowledgements
 
-Thanks to the maintainers and contributors of the projects Decepticon builds on,
+Thanks to the maintainers and contributors of the projects Tecton builds on,
 integrates, and learns from.
 
-| Project | Role in Decepticon |
+| Project | Role in Tecton |
 |---------|--------------------|
 | [REA](https://github.com/morluto/rea) and [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | Optional reverse engineering workload and evidence-backed binary analysis. [Integration details](docs/features/rea-reversing.md). |
 | [Deep Agents](https://github.com/langchain-ai/deepagents) and [LangGraph](https://github.com/langchain-ai/langgraph) | Agent harness, orchestration, streaming and persistent execution state. |
 | [LiteLLM](https://github.com/BerriAI/litellm) | Model gateway and provider routing. |
-| [insane-search](https://github.com/fivetaku/insane-search) | Upstream engine adapted for sandbox web access. [Adaptation notice](packages/decepticon/decepticon_sandbox/web/NOTICE.md). |
+| [insane-search](https://github.com/fivetaku/insane-search) | Upstream engine adapted for sandbox web access. [Adaptation notice](packages/tecton/tecton_sandbox/web/NOTICE.md). |
 | [Playwright](https://github.com/microsoft/playwright) | Browser automation for web investigation. |
 | [Caddy](https://github.com/caddyserver/caddy) and [Fluent Bit](https://github.com/fluent/fluent-bit) | Local Blue sensor ingress and log collection. [Blue Cell architecture](docs/features/blue-cell.md). |
 | [Ink](https://github.com/vadimdemedes/ink), [Bubble Tea](https://github.com/charmbracelet/bubbletea) and [Huh](https://github.com/charmbracelet/huh) | Interactive CLI rendering and launcher forms. |

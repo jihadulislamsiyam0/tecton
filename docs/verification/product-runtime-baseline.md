@@ -12,17 +12,17 @@ subordinate and cannot complete the whole-product goal.
 ## Local contract gates
 
 ```bash
-uv run pytest -q packages/decepticon/tests/unit/benchmark/test_product_runtime.py
-uv run ruff check benchmark/product_runtime packages/decepticon/tests/unit/benchmark/test_product_runtime.py
-uv run basedpyright benchmark/product_runtime packages/decepticon/tests/unit/benchmark/test_product_runtime.py
+uv run pytest -q packages/tecton/tests/unit/benchmark/test_product_runtime.py
+uv run ruff check benchmark/product_runtime packages/tecton/tests/unit/benchmark/test_product_runtime.py
+uv run basedpyright benchmark/product_runtime packages/tecton/tests/unit/benchmark/test_product_runtime.py
 ```
 
 The stable evidence commands are:
 
 ```bash
-python -m benchmark.product_runtime doctor --implementation benchmark/product_runtime/implementations/python-langgraph.v1.json --scenario benchmark/product_runtime/scenarios/stage0-v1.json --source-root "$PWD" --launcher /absolute/path/to/decepticon --allow-dirty
-python -m benchmark.product_runtime baseline --implementation benchmark/product_runtime/implementations/python-langgraph.v1.json --scenario benchmark/product_runtime/scenarios/stage0-v1.json --source-root "$PWD" --launcher /absolute/path/to/decepticon --image-bundle /absolute/path/to/images.tar --allow-dirty --output /new/absolute/diagnostic-root
-python -m benchmark.product_runtime baseline --implementation benchmark/product_runtime/implementations/python-langgraph.v1.json --scenario benchmark/product_runtime/scenarios/stage0-v1.json --source-root "$PWD" --launcher /absolute/path/to/decepticon --warmups 1 --trials 5 --output /new/absolute/task-root
+python -m benchmark.product_runtime doctor --implementation benchmark/product_runtime/implementations/python-langgraph.v1.json --scenario benchmark/product_runtime/scenarios/stage0-v1.json --source-root "$PWD" --launcher /absolute/path/to/tecton --allow-dirty
+python -m benchmark.product_runtime baseline --implementation benchmark/product_runtime/implementations/python-langgraph.v1.json --scenario benchmark/product_runtime/scenarios/stage0-v1.json --source-root "$PWD" --launcher /absolute/path/to/tecton --image-bundle /absolute/path/to/images.tar --allow-dirty --output /new/absolute/diagnostic-root
+python -m benchmark.product_runtime baseline --implementation benchmark/product_runtime/implementations/python-langgraph.v1.json --scenario benchmark/product_runtime/scenarios/stage0-v1.json --source-root "$PWD" --launcher /absolute/path/to/tecton --warmups 1 --trials 5 --output /new/absolute/task-root
 python -m benchmark.product_runtime verify --run /absolute/path/to/run
 python -m benchmark.product_runtime summarize --run /absolute/path/to/run --output /absolute/path/to/receipt.json
 ```

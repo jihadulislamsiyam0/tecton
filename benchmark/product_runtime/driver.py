@@ -178,7 +178,7 @@ def probe_mcp_stdio(command: list[str], *, env: dict[str, str], timeout: float) 
                 "params": {
                     "protocolVersion": "2025-06-18",
                     "capabilities": {},
-                    "clientInfo": {"name": "decepticon-stage0", "version": "1"},
+                    "clientInfo": {"name": "tecton-stage0", "version": "1"},
                 },
             }
         )
@@ -207,8 +207,8 @@ def probe_mcp_stdio(command: list[str], *, env: dict[str, str], timeout: float) 
             or not names
             or len(names) != len(set(names))
             or not {
-                "decepticon_engagement_status",
-                "decepticon_list_engagements",
+                "tecton_engagement_status",
+                "tecton_list_engagements",
             }.issubset(names)
         ):
             raise BaselineDriverError("MCP negotiated identity or tool inventory is invalid")
@@ -1112,7 +1112,7 @@ def probe_resumer_service(
     expected_command = (
         "python",
         "-m",
-        "decepticon.cli",
+        "tecton.cli",
         "time-window-resume",
         "--watch",
         "--url",
@@ -1343,7 +1343,7 @@ class ProductTrialDriver:
         request: TrialRequest,
         replay: StrictReplayServer,
     ) -> Path:
-        home = request.task_root / "decepticon-home"
+        home = request.task_root / "tecton-home"
         home.mkdir(mode=0o700)
         for filename in TASK_READONLY_FILES:
             target = home / filename
@@ -1361,20 +1361,20 @@ class ProductTrialDriver:
         os.chmod(star_prompt_sentinel, 0o400)
         env_text = "\n".join(
             [
-                "DECEPTICON_AUTH_PRIORITY=custom_openai_api",
+                "TECTON_AUTH_PRIORITY=custom_openai_api",
                 f"CUSTOM_OPENAI_API_BASE={replay.base_url}",
                 "CUSTOM_OPENAI_API_KEY=stage0-local-replay-key-00000000",
                 "CUSTOM_OPENAI_MODEL=stage0",
-                "DECEPTICON_MODEL_OVERRIDE=custom/stage0",
-                "DECEPTICON_TELEMETRY=off",
-                "DECEPTICON_OPENSHELL_IMAGE=ghcr.io/bittersecurity/decepticon-sandbox:dev",
+                "TECTON_MODEL_OVERRIDE=custom/stage0",
+                "TECTON_TELEMETRY=off",
+                "TECTON_OPENSHELL_IMAGE=ghcr.io/bittersecurity/tecton-sandbox:dev",
                 "DO_NOT_TRACK=1",
-                f"DECEPTICON_HOME={home}",
+                f"TECTON_HOME={home}",
                 "LITELLM_MASTER_KEY=sk-stage0-master-0000000000000000",
                 "LITELLM_SALT_KEY=sk-stage0-salt-000000000000000000",
                 "POSTGRES_PASSWORD=stage0-postgres",
                 "NEO4J_PASSWORD=stage0-neo4j",
-                "DECEPTICON_STARTUP_TIMEOUT_SECONDS=600",
+                "TECTON_STARTUP_TIMEOUT_SECONDS=600",
             ]
         )
         env_file = home / ".env"
@@ -1429,7 +1429,7 @@ class ProductTrialDriver:
                     "acceptance_criteria": ["The mission boundary is recorded."],
                     "priority": 1,
                     "status": "completed",
-                    "owner": "decepticon",
+                    "owner": "tecton",
                     "blocked_by": [],
                     "evidence_refs": ["/workspace/plan/mission.md"],
                 },
@@ -1466,11 +1466,11 @@ class ProductTrialDriver:
         host_home.mkdir(mode=0o700, exist_ok=True)
         return {
             "HOME": str(host_home),
-            "DECEPTICON_HOME": str(identity.home),
-            "DECEPTICON_STACK_NAME": identity.stack_name,
-            "DECEPTICON_COMPOSE_PROJECT": identity.project,
-            "DECEPTICON_STAGE0_RUN_ID": identity.run_id,
-            "DECEPTICON_VERSION": "dev",
+            "TECTON_HOME": str(identity.home),
+            "TECTON_STACK_NAME": identity.stack_name,
+            "TECTON_COMPOSE_PROJECT": identity.project,
+            "TECTON_STAGE0_RUN_ID": identity.run_id,
+            "TECTON_VERSION": "dev",
             "AUTO_UPDATE": "false",
             "DO_NOT_TRACK": "1",
         }
@@ -1621,7 +1621,7 @@ class ProductTrialDriver:
             with measurement.phase("representative_task"):
                 attach.submit(RED_WORKLOAD_PROMPT)
                 attach.read_until(scenario.expected.final_text, timeout=300)
-                red_thread = api.find_thread(engagement=identity.engagement, assistant="decepticon")
+                red_thread = api.find_thread(engagement=identity.engagement, assistant="tecton")
                 red_evidence = api.require_final(
                     thread=red_thread, final_text=scenario.expected.final_text
                 )
@@ -1782,11 +1782,11 @@ class ProductTrialDriver:
         cleanup.cleanup_complete = True
         try:
             token = uuid.uuid4().hex
-            home_path = request.task_root / "decepticon-home"
+            home_path = request.task_root / "tecton-home"
             identity = StackIdentity(
                 run_id=f"stage0-{token[:16]}",
                 stack_name=f"stage0-{token[:8]}",
-                project=f"decepticon-stage0-{token[:8]}",
+                project=f"tecton-stage0-{token[:8]}",
                 engagement=f"stage0-target-{token[:8]}",
                 home=home_path,
                 compose_files=(home_path / "docker-compose.yml",),

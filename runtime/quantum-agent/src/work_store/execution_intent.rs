@@ -810,7 +810,7 @@ mod tests {
         let end = now + Duration::minutes(1);
         let (_home, store, work_id, request) = approved_clock_work(now, end).await;
         let image = PinnedSandboxImage::parse(
-            "ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         )
         .unwrap();
         let mut samples = [now, end].into_iter();
@@ -838,7 +838,7 @@ mod tests {
         let end = now + Duration::minutes(1);
         let (_home, store, work_id, request) = approved_clock_work(now, end).await;
         let original_image = PinnedSandboxImage::parse(
-            "ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         )
         .unwrap();
         let mut live_samples = [now, now].into_iter();
@@ -850,7 +850,7 @@ mod tests {
             .unwrap();
 
         let changed_image = PinnedSandboxImage::parse(
-            "ghcr.io/bittersecurity/decepticon-sandbox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "ghcr.io/bittersecurity/tecton-sandbox@sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
         )
         .unwrap();
         let replayed = store
@@ -870,7 +870,7 @@ mod tests {
         let end = now + Duration::minutes(1);
         let (_home, store, work_id, request) = approved_clock_work(now, end).await;
         let image = PinnedSandboxImage::parse(
-            "ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+            "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
         )
         .unwrap();
         let mut live_clock = || now;

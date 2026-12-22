@@ -1,15 +1,15 @@
 use chrono::{Duration, Utc};
-use decepticon_quantum_runtime::sandbox::admission::VerifiedRuntime;
-use decepticon_quantum_runtime::sandbox::work_reconciliation::{
+use tecton_quantum_runtime::sandbox::admission::VerifiedRuntime;
+use tecton_quantum_runtime::sandbox::work_reconciliation::{
     ObservedSandbox, ObservedWorkspace, OpenShellWorkBoundary, ReconcileFailure, ReconcileOutcome,
     ReconcileRetryReason, WorkSandboxBoundary, WorkSandboxInventory, WorkSandboxTarget,
     openshell_reconciliation_runner, reconcile_once,
 };
-use decepticon_quantum_runtime::work_service::{
+use tecton_quantum_runtime::work_service::{
     ReconciliationRunner, SandboxAdmissionView, WorkExecutionRuntime, WorkRuntimeRegistry,
     WorkRuntimeView,
 };
-use decepticon_quantum_runtime::work_store::{
+use tecton_quantum_runtime::work_store::{
     ApprovalPreview, ExpectedTurn, PinnedSandboxImage, SandboxAttentionReason, SandboxBinding,
     SandboxBindingInput, SandboxReconciliationClaimOutcome, SandboxReconciliationState, ScopeDraft,
     StartExecution, WorkId, WorkStore, WorkStoreError,
@@ -27,7 +27,7 @@ use std::sync::Arc;
 use std::time::{Duration as StdDuration, Instant};
 use tokio::task::JoinHandle;
 
-const IMAGE: &str = "ghcr.io/bittersecurity/decepticon-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
+const IMAGE: &str = "ghcr.io/bittersecurity/tecton-sandbox@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa";
 const HTTP_SECRET: [u8; 32] = [0x55; 32];
 
 #[cfg(target_os = "linux")]
@@ -46,13 +46,13 @@ impl WorkServerProcess {
             .arg(home)
             .arg("--port")
             .arg("0")
-            .env("DECEPTICON_OPENSHELL_ENDPOINT", endpoint)
-            .env_remove("DECEPTICON_OPENSHELL_IMAGE")
+            .env("TECTON_OPENSHELL_ENDPOINT", endpoint)
+            .env_remove("TECTON_OPENSHELL_IMAGE")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::inherit());
         if let Some(image) = image {
-            command.env("DECEPTICON_OPENSHELL_IMAGE", image);
+            command.env("TECTON_OPENSHELL_IMAGE", image);
         }
         let mut child = command
             .spawn()
@@ -123,7 +123,7 @@ async fn serve_admission_http(
     let task = tokio::spawn(async move {
         axum::serve(
             listener,
-            decepticon_quantum_runtime::work_service::router_with_execution_runtime(
+            tecton_quantum_runtime::work_service::router_with_execution_runtime(
                 store,
                 HTTP_SECRET,
                 execution,
@@ -252,7 +252,7 @@ async fn pending_work_with_image(sandbox_image: &str) -> PendingWork {
 async fn claim(
     store: &WorkStore,
     id: &WorkId,
-) -> decepticon_quantum_runtime::work_store::SandboxReconciliationClaim {
+) -> tecton_quantum_runtime::work_store::SandboxReconciliationClaim {
     match store.claim_sandbox_reconciliation(id).await.unwrap() {
         SandboxReconciliationClaimOutcome::Claimed(claim) => claim,
         SandboxReconciliationClaimOutcome::Admitted(_) => panic!("unexpected admitted binding"),
@@ -323,7 +323,7 @@ async fn needs_attention_reason_is_stable_and_preserves_the_attempt() {
 }
 
 fn binding_input(
-    claim: &decepticon_quantum_runtime::work_store::SandboxReconciliationClaim,
+    claim: &tecton_quantum_runtime::work_store::SandboxReconciliationClaim,
 ) -> SandboxBindingInput {
     let (workspace_name, sandbox_name) = claim.resource_names();
     SandboxBindingInput {
@@ -763,14 +763,14 @@ async fn cleanup_live_owned(
 #[ignore = "requires retained OpenShell 0.1.12 and digest-pinned sandbox image"]
 async fn live_reconciliation_creates_binds_replays_and_cleans_owned_resources() {
     assert_eq!(
-        std::env::var("DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
+        std::env::var("TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
         Ok("1"),
-        "set DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
+        "set TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
     );
     let endpoint =
-        std::env::var("DECEPTICON_OPENSHELL_ENDPOINT").expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
     let image =
-        std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect retained OpenShell gateway");
@@ -914,14 +914,14 @@ async fn live_reconciliation_creates_binds_replays_and_cleans_owned_resources() 
 #[ignore = "requires retained OpenShell 0.1.12 and digest-pinned sandbox image"]
 async fn live_http_admission_restarts_replays_and_cleans_owned_resources() {
     assert_eq!(
-        std::env::var("DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
+        std::env::var("TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
         Ok("1"),
-        "set DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
+        "set TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
     );
     let endpoint =
-        std::env::var("DECEPTICON_OPENSHELL_ENDPOINT").expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
     let image =
-        std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect retained OpenShell gateway");
@@ -958,7 +958,7 @@ async fn live_http_admission_restarts_replays_and_cleans_owned_resources() {
         .default_headers({
             let mut headers = reqwest::header::HeaderMap::new();
             headers.insert(
-                "x-decepticon-work-auth",
+                "x-tecton-work-auth",
                 data_encoding::HEXLOWER
                     .encode(&HTTP_SECRET)
                     .parse()
@@ -1090,14 +1090,14 @@ async fn live_http_admission_restarts_replays_and_cleans_owned_resources() {
 #[ignore = "requires retained OpenShell 0.1.12 and digest-pinned sandbox image"]
 async fn live_http_runtime_reattaches_the_same_managed_daemon_and_cleans_owned_resources() {
     assert_eq!(
-        std::env::var("DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
+        std::env::var("TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
         Ok("1"),
-        "set DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
+        "set TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
     );
     let endpoint =
-        std::env::var("DECEPTICON_OPENSHELL_ENDPOINT").expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
     let image =
-        std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let client = OpenShellClient::connect(ClientConfig::new(endpoint))
         .await
         .expect("connect retained OpenShell gateway");
@@ -1143,7 +1143,7 @@ async fn live_http_runtime_reattaches_the_same_managed_daemon_and_cleans_owned_r
     let headers = {
         let mut headers = reqwest::header::HeaderMap::new();
         headers.insert(
-            "x-decepticon-work-auth",
+            "x-tecton-work-auth",
             data_encoding::HEXLOWER
                 .encode(&HTTP_SECRET)
                 .parse()
@@ -1351,14 +1351,14 @@ async fn live_http_runtime_reattaches_the_same_managed_daemon_and_cleans_owned_r
 #[ignore = "requires retained OpenShell 0.1.12 and digest-pinned sandbox image"]
 async fn live_work_server_process_restart_reopens_store_and_reattaches_runtime() {
     assert_eq!(
-        std::env::var("DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
+        std::env::var("TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST").as_deref(),
         Ok("1"),
-        "set DECEPTICON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
+        "set TECTON_OPENSHELL_RECONCILIATION_LIVE_TEST=1"
     );
     let endpoint =
-        std::env::var("DECEPTICON_OPENSHELL_ENDPOINT").expect("set DECEPTICON_OPENSHELL_ENDPOINT");
+        std::env::var("TECTON_OPENSHELL_ENDPOINT").expect("set TECTON_OPENSHELL_ENDPOINT");
     let image =
-        std::env::var("DECEPTICON_OPENSHELL_IMAGE").expect("set DECEPTICON_OPENSHELL_IMAGE");
+        std::env::var("TECTON_OPENSHELL_IMAGE").expect("set TECTON_OPENSHELL_IMAGE");
     let cleanup_client = OpenShellClient::connect(ClientConfig::new(endpoint.clone()))
         .await
         .expect("connect retained OpenShell gateway");
@@ -1372,7 +1372,7 @@ async fn live_work_server_process_restart_reopens_store_and_reattaches_runtime()
     let headers = {
         let mut headers = reqwest::header::HeaderMap::new();
         headers.insert(
-            "x-decepticon-work-auth",
+            "x-tecton-work-auth",
             data_encoding::HEXLOWER
                 .encode(&HTTP_SECRET)
                 .parse()

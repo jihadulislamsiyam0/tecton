@@ -41,4 +41,4 @@ cases each passed five additional runs.
 
 This qualifies offline workspace file backup and restore on the measured Linux
 filesystem. Checkpoint and database migration and end-to-end rollback remain
-separate gates under [#1254](https://github.com/BitterSecurity/Decepticon/issues/1254).
+separate gates under [#1254](https://github.com/BitterSecurity/Tecton/issues/1254).

@@ -2892,7 +2892,7 @@ mod tests {
         .await
         .unwrap();
         let image = PinnedSandboxImage::parse(&format!(
-            "registry.example/decepticon@sha256:{}",
+            "registry.example/tecton@sha256:{}",
             "55".repeat(32)
         ))
         .unwrap();
@@ -3813,9 +3813,9 @@ mod tests {
         let tuple = active.saver().get_tuple(&config).await.unwrap().unwrap();
         assert_eq!(tuple.checkpoint.id, "checkpoint-1");
         assert_eq!(tuple.pending_writes.len(), 1);
-        assert_eq!(tuple.metadata["decepticon"]["run_id"], run.id.to_string());
+        assert_eq!(tuple.metadata["tecton"]["run_id"], run.id.to_string());
         assert_eq!(
-            tuple.metadata["decepticon"]["attempt_id"],
+            tuple.metadata["tecton"]["attempt_id"],
             dispatch.attempt_id().to_string()
         );
         assert!(
@@ -4267,8 +4267,8 @@ mod tests {
     async fn attestation_seals_the_composite_frontier_and_ancestor_closure_atomically() {
         use crate::work_store::QuantumCheckpointSelection;
 
-        const REOPEN_CHILD_HOME: &str = "DECEPTICON_QUANTUM_SAVER_REOPEN_CHILD_HOME";
-        const REOPEN_CHILD_RUN: &str = "DECEPTICON_QUANTUM_SAVER_REOPEN_CHILD_RUN";
+        const REOPEN_CHILD_HOME: &str = "TECTON_QUANTUM_SAVER_REOPEN_CHILD_HOME";
+        const REOPEN_CHILD_RUN: &str = "TECTON_QUANTUM_SAVER_REOPEN_CHILD_RUN";
         const TEST_NAME: &str = "work_store::quantum_run::tests::attestation_seals_the_composite_frontier_and_ancestor_closure_atomically";
         if let (Ok(home), Ok(run_id)) = (
             std::env::var(REOPEN_CHILD_HOME),

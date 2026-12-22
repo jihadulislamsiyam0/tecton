@@ -32,7 +32,7 @@
     "opscontrol-notification"
   ],
   "roles": {
-    "decepticon": [
+    "tecton": [
       "engagement-context",
       "time-window",
       "hitl-approval",

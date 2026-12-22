@@ -1,4 +1,4 @@
-//! Admitted OpenShell session transport for the managed Decepticon daemon bridge.
+//! Admitted OpenShell session transport for the managed Tecton daemon bridge.
 
 use std::future::Future;
 use std::sync::Arc;
@@ -14,7 +14,7 @@ use crate::work_store::{RuntimeAttachError, RuntimeConflict};
 const MAX_MESSAGE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_DOWNLOAD_RESPONSE_BYTES: usize = 24 * 1024 * 1024;
 const MANAGED_BRIDGE: &str =
-    "/usr/local/lib/decepticon-sandbox/decepticon_sandbox/server/session_client.py";
+    "/usr/local/lib/tecton-sandbox/tecton_sandbox/server/session_client.py";
 const SESSION_PATHS: &[&str] = &[
     "/healthz",
     "/execute",

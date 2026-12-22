@@ -16,11 +16,11 @@ on:
   workflow_dispatch:
     inputs:
       candidate_image:
-        description: 'Optional immutable GHCR Decepticon LiteLLM image digest'
+        description: 'Optional immutable GHCR Tecton LiteLLM image digest'
         required: false
         type: string
       candidate_source_sha:
-        description: 'Optional exact Decepticon source SHA for a local-only candidate build'
+        description: 'Optional exact Tecton source SHA for a local-only candidate build'
         required: false
         type: string
       candidate_uid:
@@ -63,7 +63,7 @@ jobs:
             [[ $CANDIDATE_SHA =~ ^[0-9a-f]{40}$ && -z $CANDIDATE ]]
           fi
           if [[ -n $CANDIDATE ]]; then
-            [[ $CANDIDATE =~ ^ghcr\.io/bittersecurity/decepticon-litellm@sha256:[0-9a-f]{64}$ ]]
+            [[ $CANDIDATE =~ ^ghcr\.io/bittersecurity/tecton-litellm@sha256:[0-9a-f]{64}$ ]]
           fi
           if [[ -n $CANDIDATE || -n $CANDIDATE_SHA ]]; then
             [[ $CANDIDATE_UID =~ ^[1-9][0-9]*$ ]]
@@ -72,7 +72,7 @@ jobs:
         if: env.CANDIDATE == '' && env.CANDIDATE_SHA == ''
         run: |
           set -euo pipefail
-          image=ghcr.io/bittersecurity/decepticon-litellm:2.2.2
+          image=ghcr.io/bittersecurity/tecton-litellm:2.2.2
           docker pull "$image"
           docker image inspect "$image" --format '{{json .RepoDigests}}'
           id=$(docker image inspect "$image" --format '{{.Id}}')
@@ -85,12 +85,12 @@ jobs:
           file: containers/litellm.Dockerfile
           load: true
           push: false
-          tags: decepticon-litellm:uid-qualification
+          tags: tecton-litellm:uid-qualification
       - name: Qualify reviewed Dockerfile image
         if: env.CANDIDATE == '' && env.CANDIDATE_SHA == ''
         run: |
           set -euo pipefail
-          id=$(docker image inspect decepticon-litellm:uid-qualification --format '{{.Id}}')
+          id=$(docker image inspect tecton-litellm:uid-qualification --format '{{.Id}}')
           python3 scripts/maintenance/qualify_litellm_uid.py "$id" --expected-uid 10001 --expected-arch "$ARCH" --credential-layout managed
       - name: Qualify optional immutable registry candidate
         if: env.CANDIDATE != ''
@@ -115,13 +115,13 @@ jobs:
           file: candidate-src/containers/litellm.Dockerfile
           load: true
           push: false
-          tags: decepticon-litellm:uid-candidate
+          tags: tecton-litellm:uid-candidate
       - name: Qualify the locally built candidate
         if: env.CANDIDATE_SHA != ''
         run: |
           set -euo pipefail
           [[ $(git -C candidate-src rev-parse HEAD) == "$CANDIDATE_SHA" ]]
-          id=$(docker image inspect decepticon-litellm:uid-candidate --format '{{.Id}}')
+          id=$(docker image inspect tecton-litellm:uid-candidate --format '{{.Id}}')
           python3 scripts/maintenance/qualify_litellm_uid.py "$id" --expected-uid "$CANDIDATE_UID" \
             --expected-arch "$ARCH" --credential-layout managed \
             --config candidate-src/config/litellm.yaml

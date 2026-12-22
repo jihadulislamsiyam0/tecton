@@ -215,7 +215,7 @@ fn truthy(value: &Value) -> bool {
 fn internal_human(message: &Value) -> bool {
     messages::msg_type(message) == "human"
         && message
-            .pointer("/additional_kwargs/decepticon_internal")
+            .pointer("/additional_kwargs/tecton_internal")
             .and_then(Value::as_bool)
             .unwrap_or(false)
 }
