@@ -1,74 +1,66 @@
-# Tecton
-
 <p align="center">
-  <img src="assets/logo_banner.png" alt="Tecton" width="720">
+  <img src="assets/tecton-banner.svg" alt="Tecton - Autonomous Offensive Security" width="100%">
 </p>
 
 <p align="center">
-  <strong>An open-source, autonomous offensive-security platform for authorized red-team engagements.</strong>
+  <strong>Tecton is an open-source autonomous offensive-security platform for authorized red-team engagements.</strong>
 </p>
 
 <p align="center">
-  <a href="README_KO.md">한국어</a>
-  · <a href="https://tecton.red">Website</a>
-  · <a href="https://docs.tecton.red">Documentation</a>
-  · <a href="https://discord.gg/TZUYsZgrRG">Discord</a>
+  <a href="README.md">English</a>
+  · <a href="README_KO.md">한국어</a>
+  · <a href="https://github.com/jihadulislamsiyam0/tecton">Repository</a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/jihadulislamsiyam0/tecton/stargazers"><img src="https://img.shields.io/github/stars/jihadulislamsiyam0/tecton?style=for-the-badge" alt="GitHub stars"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge" alt="Apache 2.0 license"></a>
+  <a href="https://github.com/jihadulislamsiyam0/tecton/stargazers"><img src="https://img.shields.io/github/stars/jihadulislamsiyam0/tecton?style=for-the-badge&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-blue?style=for-the-badge" alt="Apache 2.0 license"></a>
+  <a href="https://github.com/jihadulislamsiyam0/tecton/actions"><img src="https://img.shields.io/github/actions/workflow/status/jihadulislamsiyam0/tecton/ci.yml?style=for-the-badge&amp;label=CI" alt="CI status"></a>
 </p>
 
 > [!IMPORTANT]
-> Tecton is moving from a Python/Go/TypeScript transition stack to native Rust
-> services. The source run remains the most complete public edition. Legacy
-> Python and Docker surfaces are retained while the Rust migration reaches
-> feature and parity gates.
+> Tecton is in active migration. The source edition and Docker Compose stack
+> are the most complete public surface. Native Rust components, the Tauri shell,
+> and mobile work do not represent the same release stage.
 
-## Current editions
+## Edition status
 
-| Edition | Status | What it provides |
+| Edition | Status | Public surface |
 | --- | --- | --- |
-| **Source edition** | Available | Full Docker Compose stack, terminal CLI, onboarding, agents, sandbox, and operational tooling |
-| **Rust runtime** | In active migration | Native Quantum Agent, scanner, and web fetcher components under `runtime/` |
-| **Desktop shell** | Development | A Tauri shell under `clients/desktop` that is not yet a published installer |
-| **Mobile edition** | Planned | No public source or installer is currently available |
+| **Source edition** | Available | Docker Compose, terminal CLI, onboarding, agents, and sandbox |
+| **Rust runtime** | In active migration | Quantum Agent, native scanner, and native web fetcher |
+| **Desktop edition** | Development | Tauri shell under `clients/desktop`; not a published installer |
+| **Mobile edition** | Planned | No public source or installer |
 
-The interactive website preview is separate from the OSS installer and does not
-represent a desktop or mobile release.
+The interactive website and preview assets are product demonstrations. They
+are not installers or release claims.
 
-## What Tecton does
+## What Tecton provides
 
-Tecton coordinates authorized offensive-security work as an engagement rather
-than as a collection of isolated scanners.
+- **Operator-approved engagements** with Rules of Engagement and operation plans.
+- **Real kill-chain workflows** across recon, exploitation, lateral movement,
+  post-exploitation, and reporting.
+- **Interactive offensive tools** in persistent tmux sessions, including tools
+  that enter command prompts.
+- **Specialist agents** for domain, cloud, identity, reversing, vulnerability,
+  and analytical work.
+- **Two-plane isolation** for management and a dedicated Kali sandbox network.
+- **Evidence retention** through the engagement work store and knowledge graph.
+- **Credential-aware models** with tier profiles and provider fallback.
 
-- **Plans and executes against objectives** using operator-approved Rules of
-  Engagement and an operation plan.
-- **Runs interactive offensive tools** in persistent sessions, including tools
-  that require a prompt or follow-up input.
-- **Uses specialist agents** for reconnaissance, exploitation,
-  post-exploitation, vulnerability research, cloud and identity work,
-  reversing, and analysis.
-- **Isolates operations** across a management plane and a dedicated Kali sandbox
-  network.
-- **Preserves engagement evidence** in the work store and knowledge graph.
-- **Supports multiple model providers** through a credentials-aware fallback
-  chain.
+Tecton adapts to the evidence and approved objectives instead of acting as a
+one-shot nmap-and-report wrapper.
 
-Tecton is not a scanner wrapper. It pursues an approved objective, adapts
-between techniques, and records how a finding was reached.
+## Quick start
 
-## Start from source
-
-### Prerequisites
+### Requirements
 
 - Docker with Docker Compose v2
 - Git
-- A supported host: macOS, Linux, or Windows with WSL2
-- An authorized target and Rules of Engagement
+- macOS, Linux, or Windows with WSL2
+- Written authorization and Rules of Engagement
 
-Clone and start the local stack:
+Clone this repository and start the source stack:
 
 ```bash
 git clone https://github.com/jihadulislamsiyam0/tecton.git
@@ -76,7 +68,7 @@ cd tecton
 ./tecton.sh
 ```
 
-Useful lifecycle commands:
+Lifecycle commands:
 
 ```bash
 ./tecton.sh smoke
@@ -85,164 +77,125 @@ Useful lifecycle commands:
 ./tecton.sh clean
 ```
 
-The source launcher builds the Go launcher and local images, starts the
-Docker Compose services, opens onboarding, and launches the terminal CLI.
+The launcher builds the local launcher and images, starts Docker Compose,
+opens onboarding, and launches the terminal CLI.
 
-### Legacy transition installer
+## Package installers
 
-The legacy Python/Compose installer is a transition release, not the native
-Rust edition. Inspect the installer before execution.
-
-**macOS, Linux, and WSL2**
-
-```bash
-curl -fsSL https://tecton.red/install -o /tmp/tecton-install.sh
-less /tmp/tecton-install.sh
-bash /tmp/tecton-install.sh
-
-tecton onboard
-tecton
-```
-
-**Native Windows PowerShell**
-
-```powershell
-$installer = Join-Path $env:TEMP 'tecton-install.ps1'
-$source = Invoke-WebRequest 'https://tecton.red/install.ps1'
-$installerSource = $source.Content
-$installerSource
-& ([scriptblock]::Create($installerSource))
-
-tecton onboard
-tecton
-```
-
-> Reviewing and approving remote commands is the safest installer workflow.
-> Do not pipe an installer directly to a shell without inspecting it.
+No repository-owned package installer is published in this edition yet. Until
+an installer and immutable release artifact are added, use the source workflow
+above and review all scripts before execution.
 
 ## Rust migration
 
-The native Rust workspace is under `runtime/`:
+Native Rust sources live under `runtime/`:
 
-- `runtime/quantum-agent` - Quantum Agent runtime, operation plans, work store,
-  artifacts, engagement utilities, evidence, reporting, research, and workflow
-  support.
-- `runtime/sandbox-scanner` - Native Rust scanning binary.
-- `runtime/sandbox-web` - Native Rust web fetcher with WAF detection and
-  session pooling.
+- `runtime/quantum-agent` - Quantum Agent runtime, OPPLAN, work store,
+  artifacts, engagement utilities, evidence, reporting, and workflows.
+- `runtime/sandbox-scanner` - native Rust scanning binary.
+- `runtime/sandbox-web` - native Rust web fetcher with WAF detection.
 
-The desktop Tauri shell is under `clients/desktop/src-tauri`. The Python
-framework and SDK packages remain in `packages/` until migration parity gates
-are complete.
+The Tauri shell is under `clients/desktop/src-tauri`. The Python framework and
+SDK remain under `packages/` until migration parity is complete.
 
-Follow the implementation state in the
-[Rust migration roadmap](docs/architecture/rust-migration-roadmap.md) and the
-[v3 parity record](docs/v3-parity.md).
+- [Rust migration roadmap](docs/architecture/rust-migration-roadmap.md)
+- [Rust v3 parity record](docs/v3-parity.md)
 
-## Use the terminal
+## Terminal experience
 
-```text
-/help       Show commands and keyboard shortcuts
-/model      Choose or inspect a model profile
-/status     Inspect the current session and connections
-/plan       Enter optional Plan mode
-/mode red   Use Red operations
-/mode blue  Use Blue investigation
-/sessions   Browse saved conversations
-/resume     Continue a saved session
-/new        Start a fresh conversation without changing authorization
-/quit       Leave the terminal CLI
-```
+| Command | Purpose |
+| --- | --- |
+| `/help` | Show commands and shortcuts |
+| `/model` | Select or inspect a model profile |
+| `/status` | Inspect session and service state |
+| `/plan` | Enter optional Plan mode |
+| `/mode red` | Use Red operations |
+| `/mode blue` | Use Blue investigation |
+| `/sessions` | Browse saved conversations |
+| `/resume` | Continue paused work |
+| `/new` | Start a fresh conversation |
+| `/quit` | Leave the terminal CLI |
 
-Enter sends a message. Shift+Enter, Alt+Enter, or Ctrl+J inserts a line.
-Use `/plan` for planning documents and `/mode blue` for a defensive
-investigation.
+Enter sends input. Shift+Enter, Alt+Enter, or Ctrl+J inserts a line.
+Esc closes focused UI first and can pause active work.
 
 See the complete [CLI reference](docs/cli-reference.md).
 
-## Connect a coding agent
+## Coding-agent integration
 
-After starting Tecton, register its MCP server:
+Register Tecton with Claude Code or Codex after starting the services:
 
 ```bash
 claude mcp add --scope user tecton -- tecton mcp serve
 codex mcp add tecton -- tecton mcp serve
-```
-
-Then add the operator guide:
-
-```bash
 tecton skill install
 ```
 
-See the [external agent integration guide](docs/integrations/external-agents.md).
+Read [the external-agent integration guide](docs/integrations/external-agents.md).
 
-## Use Tecton as a library
+## Library integration
 
 ```bash
 pip install tecton
 pip install "tecton[neo4j]"
 ```
 
-The SDK package provides agent factories, middleware, tools, plugins, and skills.
-It routes model and sandbox work to running Tecton services. Read
-[Tecton as a library](docs/library-usage.md) for the integration model.
+The Python SDK provides agent factories, middleware, tools, plugins, and skills.
+Running agents still require the Tecton services or compatible local endpoints.
+
+See [Tecton as a library](docs/library-usage.md).
 
 ## Architecture
 
 <p align="center">
-  <img src="assets/tecton_infra.svg" alt="Tecton infrastructure" width="680">
+  <img src="assets/tecton_infra.svg" alt="Tecton management and sandbox architecture" width="680">
 </p>
-
-Tecton separates the always-on management plane from the operational sandbox:
 
 - `tecton-net` carries LiteLLM, PostgreSQL, Neo4j, LangGraph, Skillogy, and
   management services.
-- `sandbox-net` carries the Kali sandbox, C2 services, and authorized targets.
-- Neo4j is reachable from both planes so the agent can preserve evidence while
-  execution remains isolated in the sandbox.
-- Specialist workloads are started dynamically only when an engagement calls
-  for them.
+- `sandbox-net` carries the Kali sandbox and authorized target environment.
+- Specialist workloads start dynamically only when the engagement requests
+  them.
+- Neo4j remains reachable across the two-plane architecture to preserve
+  engagement findings.
 
-Read the [architecture overview](docs/architecture.md) and
+Read [the architecture overview](docs/architecture.md) and
 [engagement workflow](docs/engagement-workflow.md).
 
 ## Models
 
-Tecton supports provider fallback profiles that can select models by agent tier:
+Tecton builds primary and fallback chains from the credentials available to the
+operator.
 
-| Profile | Behavior | Best for |
+| Profile | Agent tiers | Use case |
 | --- | --- | --- |
-| `eco` | High for core planners and execution, lower for recon and auxiliary work | Standard production use |
-| `max` | High tier for every agent | High-value engagements |
-| `test` | Low tier for every agent | Development and CI |
+| `eco` | High for core work, lower for recon and auxiliary agents | Standard production use |
+| `max` | High for every agent | High-value engagements |
+| `test` | Low for every agent | Development and CI |
 
-Supported provider surfaces include Anthropic, OpenAI, Google Gemini, MiniMax,
-DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, and local Ollama. Credential
-fallback and OAuth providers are configured with `tecton onboard`.
-
-See [Models and provider configuration](docs/models.md).
+Configure providers and credentials with `tecton onboard`. See
+[the model reference](docs/models.md).
 
 ## Documentation
 
 | Topic | Documentation |
 | --- | --- |
 | Installation | [Getting started](docs/getting-started.md) |
-| Complete setup | [Setup guide](docs/setup-guide.md) |
-| Terminal usage | [CLI reference](docs/cli-reference.md) |
-| Operating engagements | [Engagement workflow](docs/engagement-workflow.md) |
+| Setup | [Setup guide](docs/setup-guide.md) |
+| Terminal | [CLI reference](docs/cli-reference.md) |
+| Engagements | [Engagement workflow](docs/engagement-workflow.md) |
 | Rules of Engagement | [RoE provisioning](docs/roe-provisioning.md) |
-| Agent and middleware system | [Agents](docs/agents.md) |
+| Agents | [Agent roster](docs/agents.md) |
 | Architecture | [Architecture](docs/architecture.md) |
 | Knowledge graph | [Knowledge graph](docs/knowledge-graph.md) |
 | Skills | [Skills](docs/skills.md) |
-| Extension architecture | [Extension contract](docs/design/extension-contract.md) |
-| Testing and contribution | [Contributing](docs/contributing.md) |
+| Extensions | [Extension contract](docs/design/extension-contract.md) |
+| Contributing | [Contributing](docs/contributing.md) |
 | Documentation map | [Documentation index](docs/README.md) |
 
 ## Benchmarks
 
-Tecton publishes benchmark evidence for the XBOW validation suite.
+Published XBOW validation results:
 
 | Difficulty | Pass rate |
 | --- | --- |
@@ -251,46 +204,31 @@ Tecton publishes benchmark evidence for the XBOW validation suite.
 | Level 3 | 7 / 8 (87.5%) |
 | Overall | 102 / 104 (98.08%) |
 
-See the [benchmark results](benchmark/results/README.md), [comparison](docs/benchmark-comparison.md),
-and [methodology](benchmark/README.md).
+See [the benchmark results](benchmark/results/README.md),
+[comparison](docs/benchmark-comparison.md), and [benchmark index](benchmark/README.md).
 
 ## Contributing
-
-Before opening a pull request:
-
-1. Request approval for first-time contribution work.
-2. Create a focused branch or task worktree.
-3. Run the relevant local checks.
-4. Use the repository pull request protections and review process.
 
 ```bash
 git clone https://github.com/jihadulislamsiyam0/tecton.git
 cd tecton
-make dogfood  # Full source UX
-make dev      # Development stack
+make dogfood
+make dev
 ```
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) and the
-[contributor guide](docs/contributing.md).
+[contributor guide](docs/contributing.md). Use the repository review and branch
+protection process for every change.
 
-## Safety and authorization
+## Safety
 
-Use Tecton only on systems and networks where you have explicit authorization
-from the owner. Never add an unauthorized target to an engagement, and preserve
-the Rules of Engagement used for every run.
+Use Tecton only on systems and networks for which you have explicit authorization.
+Preserve the Rules of Engagement for every run.
 
 You are responsible for how you use this software. The authors and contributors
 assume no liability for misuse.
 
 ## License
 
-Tecton is licensed under [Apache-2.0](LICENSE).
-
-## Acknowledgements
-
-Tecton builds on and integrates open-source projects including LangGraph,
-LiteLLM, Neo4j, Playwright, Caddy, Fluent Bit, REA/Ghidra, and the security
-knowledge datasets maintained by the broader community.
-
-Third-party licenses and adaptation notices remain applicable:
-[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Licensed under [Apache-2.0](LICENSE). Third-party license notices remain
+applicable; see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
