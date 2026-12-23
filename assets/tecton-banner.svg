@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="320" viewBox="0 0 1440 320" role="img" aria-labelledby="title description">
+  <title id="title">Tecton</title>
+  <desc id="description">Tecton autonomous offensive security platform banner</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080b14"/>
+      <stop offset="0.55" stop-color="#11182a"/>
+      <stop offset="1" stop-color="#22102f"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ff1744"/>
+      <stop offset="1" stop-color="#9d67ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="320" rx="24" fill="url(#background)"/>
+  <g opacity="0.16" stroke="#aab4d4" stroke-width="1">
+    <path d="M0 80H1440M0 160H1440M0 240H1440"/>
+    <path d="M180 0V320M360 0V320M540 0V320M720 0V320M900 0V320M1080 0V320M1260 0V320"/>
+  </g>
+  <path d="M118 116L184 78L250 116V192L184 230L118 192Z" fill="none" stroke="url(#accent)" stroke-width="10"/>
+  <path d="M184 78V230M118 116L250 192M250 116L118 192" fill="none" stroke="#f4f6ff" stroke-width="5" opacity="0.9"/>
+  <circle cx="184" cy="154" r="22" fill="#ff1744"/>
+  <circle cx="184" cy="154" r="8" fill="#080b14"/>
+  <text x="310" y="176" fill="#f7f8ff" font-family="Arial, Helvetica, sans-serif" font-size="112" font-weight="800" letter-spacing="8">TECTON</text>
+  <rect x="314" y="210" width="720" height="8" rx="4" fill="url(#accent)"/>
+  <text x="314" y="258" fill="#b9c1da" font-family="Arial, Helvetica, sans-serif" font-size="28" letter-spacing="4">AUTONOMOUS OFFENSIVE SECURITY</text>
+</svg>

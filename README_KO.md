@@ -1,290 +1,207 @@
-[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](README.md)
-[![한국어](https://img.shields.io/badge/Language-한국어-red?style=for-the-badge)](README_KO.md)
+<p align="center">
+  <img src="assets/tecton-banner.svg" alt="Tecton - 자율 공격형 보안 플랫폼" width="100%">
+</p>
 
-<div align="center">
-  <img src="assets/logo_banner.png" alt="Tecton Logo">
-</div>
+<p align="center">
+  <strong>Tecton은 승인된 레드팀 인게이지먼트를 위한 오픈소스 자율 공격형 보안 플랫폼입니다.</strong>
+</p>
 
-<h1 align="center">Tecton — 자율 레드팀 에이전트</h1>
+<p align="center">
+  <a href="README.md">English</a>
+  · <a href="README_KO.md">한국어</a>
+  · <a href="https://github.com/jihadulislamsiyam0/tecton">저장소</a>
+</p>
 
-> **프로젝트 상태:** 설치 가능한 OSS는 Docker Compose 위의 CLI/TUI입니다.
-> Rust 런타임은 선택적 소스 프리뷰입니다. 데스크톱 앱은 출시되지 않았고,
-> 모바일 앱은 없습니다. 제품 우선순위는 로드맵 섹션에 있습니다.
+<p align="center">
+  <a href="https://github.com/jihadulislamsiyam0/tecton/stargazers"><img src="https://img.shields.io/github/stars/jihadulislamsiyam0/tecton?style=for-the-badge&amp;logo=github&amp;label=Stars" alt="GitHub stars"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-blue?style=for-the-badge" alt="Apache 2.0 license"></a>
+</p>
 
-<p align="center"><i>"또 AI 해킹 툴이야? nmap 돌리고 리포트 쓰는 거 아니야?"</i></p>
+> [!IMPORTANT]
+> Tecton은 현재 Rust로 이전 중입니다. 소스 실행과 Docker Compose 스택이
+> 현재 공개된 가장 완전한 에디션이며, Rust 런타임과 데스크톱 셸은 별도의
+> 개발 상태로 관리됩니다.
 
-<div align="center">
+## 에디션 상태
 
-<a href="https://github.com/BitterSecurity/Tecton/blob/main/LICENSE">
-  <img src="https://img.shields.io/github/license/BitterSecurity/Tecton?style=for-the-badge&color=blue" alt="License: Apache 2.0">
-</a>
-<a href="https://github.com/BitterSecurity/Tecton/stargazers">
-  <img src="https://img.shields.io/github/stars/BitterSecurity/Tecton?style=for-the-badge&color=yellow" alt="Stargazers">
-</a>
-<a href="https://github.com/BitterSecurity/Tecton/graphs/contributors">
-  <img src="https://img.shields.io/github/contributors/BitterSecurity/Tecton?style=for-the-badge&color=orange" alt="Contributors">
-</a>
+| 에디션 | 상태 | 제공 기능 |
+| --- | --- | --- |
+| **소스 에디션** | 사용 가능 | Docker Compose, 터미널 CLI, 온보딩, 에이전트, 샌드박스 |
+| **Rust 런타임** | 이전 진행 중 | Quantum Agent, 네이티브 스캐너, 네이티브 웹 페처 |
+| **데스크톱 에디션** | 개발 중 | `clients/desktop`의 Tauri 셸이며 공개 인스톨러는 아직 없습니다 |
+| **모바일 에디션** | 계획됨 | 공개 소스 또는 인스톨러 없음 |
 
-<br/>
+## Tecton이 하는 일
 
-<a href="https://discord.gg/TZUYsZgrRG">
-  <img src="https://img.shields.io/badge/Discord-참여하기-7289DA?logo=discord&logoColor=white&style=for-the-badge" alt="Discord">
-</a>
-<a href="https://tecton.red">
-  <img src="https://img.shields.io/badge/웹사이트-tecton.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge" alt="Website">
-</a>
-<a href="https://docs.tecton.red">
-  <img src="https://img.shields.io/badge/문서-docs.tecton.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge" alt="Docs">
-</a>
-</div>
+- 운영자가 승인한 규칙과 목표에 따라 인게이지먼트를 계획하고 실행합니다.
+- 정찰, 익스플로잇, 권한 상승, 횡이동, 보고까지 공격 체인을 추적합니다.
+- `msfconsole`, `sliver-client`, `evil-winrm`처럼 프롬프트가 필요한 도구를
+  영구 tmux 세션에서 실행합니다.
+- 정찰, 취약점 연구, 익스플로잇, 클라우드, AD, 리버싱, 분석 전문 에이전트를
+  사용합니다.
+- 관리망과 Kali 샌드박스망을 분리합니다.
+- 발견 사항과 공격 문맥을 작업 저장소와 지식 그래프에 보존합니다.
+- 자격증명 기반 폴백과 에이전트별 모델 티어를 지원합니다.
 
-<br/>
+## 소스에서 시작하기
 
-## OSS 에이전트의 핵심 기능
+### 사전 요구사항
 
-- **범위 검토 후 바로 Red 실행:** CLI에서 인게이지먼트 이름과 대상·제외 범위를
-  검토하고 확인하면 기계 판독 RoE가 저장되고 Red / Tecton으로 진입합니다.
-  사전에 scope 파일을 준비하거나 별도 승인 명령을 실행할 필요가 없습니다.
-  Soundwave의 Plan은 선택 사항이며 `/mode`로 자유롭게 전환할 수 있습니다.
-  Blue에서는 연결된 로컬 센서 이벤트를 조사합니다. [인게이지먼트 흐름](docs/engagement-workflow.md).
-- **터미널 사용 흐름:** 검색 가능한 모드·모델·세션 선택기, 여러 줄 입력, 초안·입력 이력 보존,
-  대기 메시지 관리, 독립적인 Blue 감시 상태와 사건 상세, 대화 내보내기,
-  읽기 전용 `tecton doctor`를 제공합니다.
-  [CLI 레퍼런스](docs/cli-reference.md) · [업그레이드 안내](docs/cli-experience.md).
-- **전문 에이전트 운영:** 정찰, 취약점 연구, 익스플로잇, Active Directory,
-  클라우드 등 도메인별 에이전트가 격리된 샌드박스에서 작업합니다.
-  BloodHound CE와 Sliver C2 같은 전문 워크로드는 필요할 때 시작합니다.
-  [에이전트 목록](docs/agents.md) · [아키텍처](docs/architecture.md).
-- **자율 리버스 엔지니어링:** 인게이지먼트 중 발견한 바이너리에
-  심층 분석이 필요하면 Reverser가 선택형 REA 워크로드를 시작하고
-  **Ghidra 프로바이더**의 MCP 도구를 찾아 사용합니다. REA는 바이너리에
-  결합된 분석 세션을 유지하고, 결과를 에이전트에 전달하기 전에 원본
-  Evidence bundle을 저장합니다. [REA 리버싱 동작](docs/features/rea-reversing.md).
-- **Blue Cell 방어 관찰:** 로컬 센서가 웹 서비스로 들어오는 요청과
-  선택적으로 애플리케이션 로그를 수집합니다. 상주 방어 에이전트가
-  의심 이벤트를 조사하고 Red 인게이지먼트와 함께 CLI에 알립니다.
-  자동 차단은 수행하지 않습니다. [Blue Cell 설정과 관찰 범위](docs/features/blue-cell.md).
-- **검토 가능한 결과:** 워크스페이스와 지식 그래프에 발견 사항과 공격
-  문맥을 보존합니다. 터미널 CLI에서 에이전트 활동을 실시간으로 보고
-  계획·발견 사항을 검토할 수 있습니다. [지식 그래프](docs/knowledge-graph.md).
-
-<div align="center">
-  <p><strong>오픈소스 CLI 데모</strong></p>
-  <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
-</div>
-
----
-
-## 로드맵
-
-제품 우선순위입니다. 뒤의 항목이 앞의 항목보다 먼저 출시되지 않습니다. 상태는 공개 소스 기준이며, 출시일이 아닙니다.
-
-1. **Tecton을 Rust로 이식.** 진행 중입니다. 설치 가능한 릴리스는 여전히 Python CLI와 Compose 스택입니다. Rust 런타임은 선택적 소스 프리뷰입니다.
-2. **에이전트 런타임을 Quantum Agent로 이전.** Rust 이식과 같은 컷오버입니다. 두 번째 재작성이 아닙니다. [v3.0.0 동등성 게이트](https://github.com/BitterSecurity/Tecton/issues/1254)로 추적합니다. 기본 Compose는 여전히 Python LangGraph입니다.
-3. **데스크톱 앱 출시.** `clients/desktop`의 Tauri 워크 셸은 Rust `work_server`에 붙습니다. 인스톨러에 없습니다. 현재 OSS 런타임은 그 셸에서 intake 턴에 응답하거나 실행을 승인하지 않습니다.
-4. **모바일 앱 출시.** 공개 트리에서 시작되지 않았습니다. `clients/mobile`도, 모바일 저장소도 없습니다.
-5. **Tecton과 AutoBot 통합.** 비인간, AI 네이티브 보안 시스템입니다. 메커니즘은 일회성 보고서가 아니라 지속적인 공방 상호작용입니다. [AutoBot](https://github.com/BitterSecurity/AutoBot)은 별도의 프리릴리스 프로젝트입니다. Rust Quantum 서버는 아직 `autobot`을 등록하지 않습니다 ([#1301](https://github.com/BitterSecurity/Tecton/issues/1301)).
-
-## 설치
-
-아래 명령은 현재 공개된 OSS 버전을 설치합니다. 런처가 Docker Compose로
-로컬 서비스를 시작하고 터미널 CLI를 엽니다.
-
-**사전 요구사항**: [Docker](https://docs.docker.com/get-docker/) 와 Docker Compose v2.
-
-**macOS / Linux / WSL2**
-
-설치 스크립트를 내려받아 읽은 뒤, 확인한 파일을 실행합니다:
+- Docker 및 Docker Compose v2
+- Git
+- macOS, Linux 또는 WSL2
+- 대상 소유자의 명시적인 승인과 규칙 문서
 
 ```bash
-curl -fsSL https://tecton.red/install -o /tmp/tecton-install.sh
-less /tmp/tecton-install.sh
-bash /tmp/tecton-install.sh
-tecton onboard   # 대화형 설정 위자드 (프로바이더, API 키, 모델 프로필)
-tecton           # 코어 서비스와 터미널 CLI 실행
+git clone https://github.com/jihadulislamsiyam0/tecton.git
+cd tecton
+./tecton.sh
 ```
 
-`curl -fsSL https://tecton.red/install | bash`는 검토 없이 원격 스크립트를 실행합니다. 그 주소를 신뢰할 때만 사용하세요.
-
-**Windows (PowerShell)**
-
-설치 스크립트를 파일로 내려받고 실행 전에 내용을 확인합니다:
-
-```powershell
-$installer = Join-Path $env:TEMP 'tecton-install.ps1'
-Invoke-WebRequest https://tecton.red/install.ps1 -OutFile $installer
-$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
-$installerSource
-```
-
-표시된 스크립트를 검토한 뒤 같은 PowerShell 세션에서 동일한 검토
-텍스트를 실행하고 Tecton을 시작합니다:
-
-```powershell
-& ([scriptblock]::Create($installerSource))
-tecton onboard
-tecton
-```
-
-→ **[빠른 시작](docs/getting-started.md)** · **[전체 셋업 가이드](docs/setup-guide.md)**
-
-### 라이브러리로 사용 (pip)
-
-에이전트 위에 무언가를 만드시나요 — 제품, 연구 통합, 커스텀 오케스트레이터? SDK 를 PyPI 에서 설치하세요:
+주요 명령:
 
 ```bash
-pip install tecton              # 코어 SDK
-pip install "tecton[neo4j]"     # + 지식그래프 공격체인 도구
+./tecton.sh smoke
+./tecton.sh status
+./tecton.sh stop
+./tecton.sh clean
 ```
 
-`tecton` 은 **클라이언트 SDK** 입니다 — 에이전트 팩토리·미들웨어·도구·스킬을 담고 있고, LLM 호출과 샌드박스 실행은 런타임 서비스로 HTTP 라우팅합니다 (`TECTON_LLM__PROXY_URL`, `SANDBOX_URL`). 에이전트를 실제로 돌리려면 그 서비스들이 필요합니다 — 위 Docker 스택을 쓰거나 URL 을 직접 가리키세요. 팩토리 오버라이드 surface, 선언적 `PluginBundle` 플러그인, 안전 게이트는 **[라이브러리로서의 Tecton](docs/library-usage.md)** 참고.
+소스 실행은 온보딩과 터미널 CLI를 시작하기 전에 로컬 이미지와 Compose
+서비스를 준비합니다.
 
----
+## Rust 이전
 
-## 💖 Tecton 후원
+네이티브 Rust 코드는 `runtime/` 아래에 있습니다.
 
-[![Sponsor](https://img.shields.io/badge/후원하기-Tecton-red?style=for-the-badge&logo=github)](https://github.com/sponsors/PurpleCHOIms)
+- `runtime/quantum-agent` - Quantum Agent 런타임과 OPPLAN, 작업 저장소,
+  Evidence, 보고, 연구 및 워크플로 지원
+- `runtime/sandbox-scanner` - 네이티브 Rust 스캐너
+- `runtime/sandbox-web` - WAF 감지를 포함한 네이티브 웹 페처
 
-AI 기반 위협 환경에 맞선 **공격형 백신**을 지향하고 있습니다. 자율 레드팀이 더 강한 방어로 이어진다고 믿으신다면 후원으로 함께해 주세요.
+데스크톱 셸은 `clients/desktop/src-tauri`에 있고, Python 프레임워크와 SDK는
+이전 동등성 게이트가 완료될 때까지 `packages/`에 남아 있습니다.
 
----
+- [Rust 이전 로드맵](docs/architecture/rust-migration-roadmap.md)
+- [Rust v3 동등성 기록](docs/v3-parity.md)
 
-## 벤치마크
+## 터미널 명령
 
-<div align="center">
-  <img src="assets/benchmark/tecton_donut.png" alt="Tecton — XBOW pass rate 102/104 (98.08%)" width="560">
-</div>
+| 명령 | 용도 |
+| --- | --- |
+| `/help` | 명령과 단축키 표시 |
+| `/model` | 모델 프로필 선택 |
+| `/status` | 세션 및 연결 상태 확인 |
+| `/plan` | 선택적 Plan 모드 |
+| `/mode red` | 공격형 작업 |
+| `/mode blue` | 방어형 조사 |
+| `/sessions` | 저장된 대화 목록 |
+| `/resume` | 중단된 작업 재개 |
+| `/new` | 새 대화 시작 |
+| `/quit` | CLI 종료 |
 
-| 벤치마크 | 난이도 | 통과율 |
-|---------|--------|--------|
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Easy (Level 1)   | **45 / 45** (100 %) |
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Medium (Level 2) | **50 / 51** (98.0 %) |
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | Hard (Level 3)   | **7 / 8** (87.5 %) |
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | **모든 난이도**   | **102 / 104** (98.08 %) |
+자세한 사용법은 [CLI 레퍼런스](docs/cli-reference.md)를 참고하세요.
 
-- **[챌린지별 전체 인덱스 · 공격 클래스 매트릭스 · LangSmith 트레이스](benchmark/results/README.md)**
-- **[다른 AI 펜테스트 에이전트와 비교 (Strix · PentestGPT · MAPTA · Cyber-AutoAgent · XBOW 상용 등)](docs/benchmark-comparison.md)**
+## 코딩 에이전트 연동
 
----
+Tecton을 시작한 뒤 Claude Code 또는 Codex에 MCP 서버를 등록할 수 있습니다.
 
-## Tecton이란?
+```bash
+claude mcp add --scope user tecton -- tecton mcp serve
+codex mcp add tecton -- tecton mcp serve
+tecton skill install
+```
 
-AI + 해킹 도구들은 대부분 nmap 돌리고 리포트 출력하는 데모입니다. Tecton은 다릅니다.
+[외부 에이전트 연동 가이드](docs/integrations/external-agents.md)를 참고하세요.
 
-**Tecton은 전문 자율 레드팀 에이전트입니다.** 실제 공격자처럼 현실적인 공격 체인을 실행합니다 — 정찰, 초기 침투, 권한 상승, 횡이동, C2 — 스캐너가 아닌 실제 공격자의 방식으로.
+## 라이브러리 연동
 
-Red는 생성 시 운영자가 검토한 `plan/roe.json`의 기계 판독 범위를 적용합니다. 누락된 범위는 `/scope import <file> --confirm`으로 가져올 수 있으며, 별도 `/mode red approve` 명령이나 승인 마커는 없습니다. Plan은 선택 사항입니다. Soundwave는 ConOps·디컨플릭션 등 계획 문서를 작성하고, OPPLAN은 Red 실행 오케스트레이터가 구성합니다.
+```bash
+pip install tecton
+pip install "tecton[neo4j]"
+```
 
-→ **[인게이지먼트 워크플로 상세](docs/engagement-workflow.md)**
-
----
-
-## 왜 Tecton인가?
-
-**체크리스트 스캔이 아닌 실제 킬체인.** Tecton은 OPPLAN을 읽고 열린 경로를 통해 목표를 추적합니다 — 피벗, 적응, 기술 체이닝.
-
-**진짜 인터랙티브 셸.** 실제 공격 도구들은 인터랙티브합니다 (`msfconsole`, `sliver-client`, `evil-winrm`). Tecton은 영구 tmux 세션에서 명령을 실행하고 인터랙티브 프롬프트를 자동 감지합니다 — 도구가 프롬프트를 띄우면 우회책 없이 후속 명령을 보냅니다.
-
-**하드닝된 샌드박스 격리.** 모든 명령은 운영 네트워크(`sandbox-net`)의 Kali Linux 샌드박스에서 실행되며, 관리망(`tecton-net`)과 분리되어 있습니다. LangGraph는 샌드박스 HTTP API로 도구 실행을 제어합니다. → **[아키텍처](docs/architecture.md)**
-
-**공격이 방어를 만든다.** 계획 중인 [공격형 백신](docs/offensive-vaccine.md) 루프는 발견된 취약점을 공격 → 방어 → 검증 사이클로 전환하는 방향입니다.
-
----
+SDK는 에이전트 팩토리, 미들웨어, 도구, 플러그인과 스킬을 제공합니다.
+실행에는 Tecton 서비스 또는 호환 가능한 로컬 엔드포인트가 필요합니다.
+자세한 내용은 [라이브러리 사용 가이드](docs/library-usage.md)를 참고하세요.
 
 ## 아키텍처
 
-<div align="center">
-  <img src="assets/tecton_infra.svg" alt="Tecton Infrastructure" width="680">
-</div>
+<p align="center">
+  <img src="assets/tecton_infra.svg" alt="Tecton 관리망과 샌드박스 아키텍처" width="680">
+</p>
 
-두 개의 네트워크로 분리된 설계입니다. 기본 관리 서비스(LiteLLM, PostgreSQL, Skillogy, LangGraph)와 샌드박스는 유지하고, BloodHound CE·Sliver C2·REA/Ghidra 등 전문 워크로드는 필요할 때 시작합니다. Neo4j는 관리망과 샌드박스망에 연결되어 발견 사항을 영속화합니다.
+Tecton은 관리망과 운영 샌드박스를 분리합니다.
 
-→ **[아키텍처 상세](docs/architecture.md)** · **[지식 그래프](docs/knowledge-graph.md)**
+- `tecton-net`: LiteLLM, PostgreSQL, Neo4j, LangGraph, Skillogy 등 관리 서비스
+- `sandbox-net`: Kali 샌드박스와 승인된 대상 환경
+- BloodHound CE, Sliver C2, REA/Ghidra 같은 전문 워크로드는 필요할 때 시작
+- Neo4j는 두 환경에서 발견 사항을 함께 보존
 
----
+자세한 내용은 [아키텍처](docs/architecture.md)와
+[인게이지먼트 워크플로](docs/engagement-workflow.md)를 참고하세요.
 
-## 에이전트
+## 모델
 
-킬체인 단계별로 구성된 16개의 전문 에이전트. 각 에이전트는 목표마다 새로운 컨텍스트 윈도우로 시작 — 누적 노이즈 없음.
+Tecton은 사용 가능한 자격증명을 기준으로 1차 및 폴백 모델 체인을 구성합니다.
 
-오케스트레이션 · 정찰 · 초기 침투 · 사후 익스플로잇 · 취약점 연구 · 도메인 스페셜리스트 (AD, Cloud, 스마트 컨트랙트, 리버싱, Analyst).
+| 프로필 | 에이전트 티어 | 용도 |
+| --- | --- | --- |
+| `eco` | 핵심 에이전트는 높은 티어, 보조 에이전트는 낮은 티어 | 일반 운영 |
+| `max` | 모든 에이전트에 높은 티어 | 고가치 인게이지먼트 |
+| `test` | 모든 에이전트에 낮은 티어 | 개발 및 CI |
 
-→ **[에이전트 전체 목록 및 미들웨어 스택](docs/agents.md)**
+`tecton onboard`로 프로바이더와 자격증명을 설정할 수 있습니다.
+[모델 레퍼런스](docs/models.md)를 참고하세요.
 
----
+## 벤치마크
 
-## 모델 & 프로바이더
+XBOW 검증 벤치마크의 공개 결과는 다음과 같습니다.
 
-Tier 기반 자격증명-aware 폴백 체인. 사용 가능한 자격증명을 우선순위 순으로 알려주면, 모든 tier에서 primary→fallback 체인이 자동 구성됩니다.
+| 난이도 | 통과율 |
+| --- | --- |
+| Level 1 | 45 / 45 (100%) |
+| Level 2 | 50 / 51 (98.0%) |
+| Level 3 | 7 / 8 (87.5%) |
+| 전체 | 102 / 104 (98.08%) |
 
-| 프로파일 | 에이전트당 tier | 사용 케이스 |
-|----------|------------------|-------------|
-| **eco** (기본) | 에이전트별 (orchestrator/exploiter/patcher/analyst=HIGH, execution=MID, recon/soundwave=LOW) | 프로덕션 |
-| **max** | 모든 에이전트 HIGH | 고가치 타깃 |
-| **test** | 모든 에이전트 LOW | 개발 / CI |
-
-**Tier가 매핑된 프로바이더**: Anthropic, OpenAI, Google Gemini, MiniMax, DeepSeek, xAI, Mistral, OpenRouter, Nvidia NIM, Ollama (로컬).
-**구독 OAuth**: Claude Max/Pro/Team, ChatGPT Pro/Plus/Team, Gemini Advanced, Copilot Pro, SuperGrok, Perplexity Pro.
-
-`tecton onboard`로 설정. → **[모델 전체 레퍼런스 및 폴백 예시](docs/models.md)**
-
----
+자세한 결과는 [벤치마크 결과](benchmark/results/README.md),
+[비교 문서](docs/benchmark-comparison.md), [벤치마크 안내](benchmark/README.md)를
+참고하세요.
 
 ## 문서
 
-| 주제 | 문서 |
-|------|------|
-| 설치 및 첫 인게이지먼트 | [시작하기](docs/getting-started.md) |
-| 셋업 / OAuth / 프로바이더 / 대시보드 전체 | [셋업 가이드](docs/setup-guide.md) |
-| 코딩 에이전트용 CLI 래퍼 | [Tecton 스킬](skills/tecton/SKILL.md) |
-| 문서 및 저장소 구조 | [문서 인덱스](docs/README.md) |
-| 모든 CLI 커맨드와 단축키 | [CLI 레퍼런스](docs/cli-reference.md) |
-| 모든 `make` 타깃 | [Makefile 레퍼런스](docs/makefile-reference.md) |
-| 에이전트 목록 및 미들웨어 | [에이전트](docs/agents.md) |
-| REA/Ghidra 리버스 엔지니어링 | [REA 리버싱](docs/features/rea-reversing.md) |
-| 로컬 방어 관찰 | [Blue Cell](docs/features/blue-cell.md) |
-| 모델 프로필과 폴백 체인 | [모델](docs/models.md) |
-| 스킬 시스템과 포맷 스펙 | [스킬](docs/skills.md) |
-| 시스템 아키텍처와 네트워크 격리 | [아키텍처](docs/architecture.md) |
-| Neo4j 지식 그래프 | [지식 그래프](docs/knowledge-graph.md) |
-| 엔드투엔드 인게이지먼트 워크플로 | [인게이지먼트 워크플로](docs/engagement-workflow.md) |
-| 공격형 백신 루프 | [공격형 백신](docs/offensive-vaccine.md) |
-| 릴리즈 변경 내역 | [Changelog](CHAGELOG.md) |
-| Tecton 기여하기 | [기여 가이드](docs/contributing.md) |
+- [시작하기](docs/getting-started.md)
+- [전체 설정 가이드](docs/setup-guide.md)
+- [CLI 레퍼런스](docs/cli-reference.md)
+- [에이전트 목록](docs/agents.md)
+- [아키텍처](docs/architecture.md)
+- [스킬 시스템](docs/skills.md)
+- [확장 계약](docs/design/extension-contract.md)
+- [기여 가이드](docs/contributing.md)
+- [문서 목록](docs/README.md)
 
----
-
-## 기여하기
+## 기여
 
 ```bash
-git clone https://github.com/BitterSecurity/Tecton.git
-cd Tecton
-make dev     # 핫 리로드로 시작
-make cli     # 인터랙티브 CLI 열기 (별도 터미널)
+git clone https://github.com/jihadulislamsiyam0/tecton.git
+cd tecton
+make dogfood
+make dev
 ```
 
-→ **[기여 가이드](docs/contributing.md)**
+변경 전 [CONTRIBUTING.md](CONTRIBUTING.md)와
+[기여 가이드](docs/contributing.md)를 확인하세요.
 
----
+## 안전 및 승인
 
-## 커뮤니티
+Tecton은 대상 소유자의 명시적인 승인과 적용 가능한 규칙 범위 안에서만 사용해야
+합니다. 모든 인게이지먼트의 규칙과 승인 범위를 유지하세요.
 
-[Discord](https://discord.gg/TZUYsZgrRG)에서 질문하고, 인게이지먼트 로그를 공유하고, 기술을 토론하세요.
-
----
-
-## 면책조항
-
-시스템 소유자로부터 명시적인 서면 허가 없이 어떠한 시스템이나 네트워크에도 이 프로젝트를 사용하지 마십시오. 컴퓨터 시스템에 대한 무단 접근은 불법입니다. 귀하의 행동에 대한 책임은 전적으로 귀하에게 있습니다. 이 프로젝트의 저자와 기여자는 오용에 대한 어떠한 책임도 지지 않습니다.
-
----
+소프트웨어 사용에 대한 책임은 사용자에게 있으며, 작성자와 기여자는 오용에 대한
+책임을 지지 않습니다.
 
 ## 라이선스
 
-[Apache-2.0](LICENSE)
-
----
-
-<div align="center">
-  <img src="assets/main.png" alt="Tecton">
-</div>
+[Apache-2.0](LICENSE) 라이선스를 따릅니다. 서드파티 라이선스 고지는
+[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 별도로 기록되어 있습니다.
